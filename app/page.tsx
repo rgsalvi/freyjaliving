@@ -7,6 +7,7 @@ import { Portrait } from "@/components/portrait";
 import { StayExplorer } from "@/components/stay-explorer";
 import { ensoVilla, firstFloorOpening, marigold } from "@/content/homes";
 import { enquiryPath, site } from "@/content/site";
+import { pilots } from "@/content/pilots";
 import { team } from "@/content/women";
 import { siteUrl } from "@/lib/site-url";
 
@@ -243,6 +244,16 @@ export default function HomePage() {
             local roads, free to use while you stay. When you’d rather be
             driven, we’ll help you arrange a car with a police-verified driver.
           </p>
+          {pilots.show && (
+            <p>
+              And from {pilots.starts}, local women on our team will take you
+              around by bike, free, between 7am and 7pm.{" "}
+              <Link href="/the-freyja-way#pilots">
+                See Goa with our bike pilots
+              </Link>
+              .
+            </p>
+          )}
           <Link href="/living-with-us#explore" className="text-link">
             Getting around
           </Link>

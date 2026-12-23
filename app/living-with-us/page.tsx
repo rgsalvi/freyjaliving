@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Closing } from "@/components/closing";
 import { MilestoneGift } from "@/components/milestone-gift";
 import { Photo } from "@/components/photo";
+import { pilots } from "@/content/pilots";
 
 export const metadata: Metadata = {
   title: "Living With Us",
@@ -136,24 +137,25 @@ export default function LivingPage() {
         <div className="chapter wrap">
           <div>
             <h2>The freedom to go where you want.</h2>
+            {pilots.show && (
+              <p>
+                From {pilots.starts}, our{" "}
+                <Link href="/the-freyja-way#pilots">women bike pilots</Link>{" "}
+                will take you around between 7am and 7pm. The rides will be
+                free, and only for Freyja guests. We’re starting with two bikes,
+                so tell us when you’d like to go and we’ll do our best to fit
+                you in.
+              </p>
+            )}
             <p>
-              From 7am to 7pm, our{" "}
-              <Link href="/the-freyja-way#pilots">women pilots</Link> can take
-              you around on the back of a bike. They’re local, they ride only
-              for Freyja guests, and the rides are free. We only have a couple
-              of bikes, so tell us when you’d like to go and we’ll do our best
-              to fit you in.
+              There are low-speed e-bikes for the quiet roads nearby, with a
+              helmet for every ride. They’re free to use while you stay. For an
+              evening out, or a day further away, we can arrange a car and a
+              driver.
             </p>
             <p>
-              Rather ride yourself? There are low-speed e-bikes for the quiet
-              roads nearby, with a helmet for every ride. They’re free to use
-              while you stay. For an evening out, or a day further away, we can
-              arrange a car and a driver.
-            </p>
-            <p>
-              Always wear a helmet, with a pilot or on your own, and never ride
-              after drinking. A car and driver cost extra, so ask us for a
-              price.
+              Always wear a helmet, and never ride after drinking. A car and
+              driver cost extra, so ask us for a price.
             </p>
             <p>
               Coming on your own wheels? Both homes have ample parking for bikes

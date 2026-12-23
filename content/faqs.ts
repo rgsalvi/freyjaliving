@@ -6,6 +6,7 @@ import {
   rateText,
   stayOption,
 } from "./homes";
+import { pilots } from "./pilots";
 import { site } from "./site";
 import { cancellationTerms, checkIn, checkOut, drugsPolicy } from "./policies";
 
@@ -123,8 +124,12 @@ export const faqGroups: FaqGroup[] = [
         id: "getting-around",
         question: "How can I get around?",
         answer: [
-          "From 7am to 7pm, our women pilots can take you around on the back of a bike. The rides are free and only for Freyja guests. We only have a couple of bikes, so tell us when you would like to go and we will do our best to fit you in. Always wear a helmet.",
-          "We also keep low-speed e-bikes and helmets for local roads, and they are free for you to use. For an evening out, or a day further away, we can help you hire a car and driver. That costs extra, so ask us for a price.",
+          ...(pilots.show
+            ? [
+                `From ${pilots.starts}, our women bike pilots will take you around between 7am and 7pm. The rides will be free, and only for Freyja guests. We are starting with two bikes, so tell us when you would like to go and we will do our best to fit you in. Always wear a helmet.`,
+              ]
+            : []),
+          "We keep low-speed e-bikes and helmets for local roads, and they are free for you to use. For an evening out, or a day further away, we can help you hire a car and driver. That costs extra, so ask us for a price.",
           "On an e-bike, always wear a helmet, follow traffic rules, never ride after drinking, and lock the bike when you park it.",
         ],
       },
