@@ -20,8 +20,8 @@ export default function TermsPage() {
         is an enquiry. It doesn’t reserve a space or commit you to a stay.
       </p>
       <p>
-        When bookings open, you’ll pay the full amount when you book. Refunds
-        are explained in{" "}
+        When bookings open, you’ll pay the full amount when you book. Refunds,
+        changes of date and the rules for every stay are in{" "}
         <Link href="/cancellation-and-house-rules">
           Cancellation and house rules
         </Link>

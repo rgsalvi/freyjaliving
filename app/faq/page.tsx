@@ -16,7 +16,12 @@ export default function FaqPage() {
       <section className="page-intro wrap">
         <h1>What would you like to know?</h1>
         <p className="lead">
-          If your question isn’t here, <Link href="/contact">ask us</Link>.
+          If your question isn’t here, <Link href="/contact">ask us</Link>. You
+          can also read our{" "}
+          <Link href="/cancellation-and-house-rules">
+            cancellation terms and house rules
+          </Link>{" "}
+          in full.
         </p>
       </section>
       <div className="wrap faq">
