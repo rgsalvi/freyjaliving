@@ -1,19 +1,40 @@
-/**
- * Every lifestyle photograph on the site. All are illustrative: none shows a
- * Freyja home or guest, and none may be used as if it did.
- */
 export type Photo = {
   file: string;
   alt: string;
-  creator: string;
-  source: string;
   /** Which part of the picture to keep when it is cropped. */
   focus?: string;
 };
 
+type StockPhoto = Photo & { creator: string; source: string };
+
 const pexels = "https://www.pexels.com/photo";
 
-export const photos = {
+/** Photographs of the homes themselves. */
+const homePhotos = {
+  ensoVeranda: {
+    file: "enso-veranda.jpg",
+    alt: "The veranda at Enso Villa, with blue walls and doors, patterned floor tiles and tall trees beyond the railing",
+    focus: "50% 72%",
+  },
+  ensoDoor: {
+    file: "enso-door.jpg",
+    alt: "Blue double doors under a white arch at Enso Villa, behind a white railing",
+  },
+  ensoLivingRoom: {
+    file: "enso-living-room.jpg",
+    alt: "A bright living room at Enso Villa with a blue sofa and two armchairs, and a dining table and kitchen behind them",
+  },
+  ensoBalconyRoom: {
+    file: "enso-balcony-room.jpg",
+    alt: "A white room at Enso Villa with blue doors open to a balcony, a tall white cupboard and a kitchen beyond",
+  },
+} satisfies Record<string, Photo>;
+
+/**
+ * Illustrative photographs. None shows a Freyja home or guest, and none may be
+ * used as if it did.
+ */
+export const stockPhotos = {
   callByTheWindow: {
     file: "call-by-the-window.jpg",
     alt: "A woman in a pink floral top laughing on a phone call, her laptop on her knees and green hills behind her",
@@ -107,12 +128,6 @@ export const photos = {
     creator: "Ericson Fernandes",
     source: `${pexels}/village-with-pier-on-river-in-forest-19115418/`,
   },
-  choraoRiver: {
-    file: "chorao-river.jpg",
-    alt: "A river winding between green banks in Chorao, Goa",
-    creator: "Ericson Fernandes",
-    source: `${pexels}/trees-by-creek-19115419/`,
-  },
   anjunaBoats: {
     file: "anjuna-boats.jpg",
     alt: "Wooden fishing boats on the sand below palm trees in Anjuna, Goa",
@@ -162,6 +177,8 @@ export const photos = {
     source: `${pexels}/tranquil-river-scene-with-boats-in-siolim-goa-33064602/`,
     focus: "82% 50%",
   },
-} satisfies Record<string, Photo>;
+} satisfies Record<string, StockPhoto>;
+
+export const photos = { ...homePhotos, ...stockPhotos };
 
 export type PhotoName = keyof typeof photos;
