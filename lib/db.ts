@@ -39,6 +39,7 @@ export function tables() {
     bookings: `${schema}.bookings`,
     bedNights: `${schema}.bed_nights`,
     signIns: `${schema}.sign_ins`,
+    gifts: `${schema}.gifts`,
   };
 }
 
@@ -57,7 +58,7 @@ export async function database() {
 }
 
 async function createTables(sql: Transaction) {
-  const { schema, bookings, bedNights, signIns } = tables();
+  const { schema, bookings, bedNights, signIns, gifts } = tables();
   await sql`select pg_advisory_xact_lock(7410)`;
   await sql`create schema if not exists ${sql(schema)}`;
   await sql`
@@ -112,5 +113,15 @@ async function createTables(sql: Transaction) {
       kind text not null check (kind in ('link', 'session')),
       created_at timestamptz not null default now(),
       expires_at timestamptz not null
+    )`;
+  // The gift's name is kept as she chose it, in case the menu changes later.
+  await sql`
+    create table if not exists ${sql(gifts)} (
+      booking_id integer not null references ${sql(bookings)} (id),
+      instagram text not null,
+      name text not null,
+      gift text not null,
+      picks integer not null default 1,
+      primary key (booking_id, instagram)
     )`;
 }

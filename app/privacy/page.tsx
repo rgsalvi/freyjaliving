@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { holdMinutes } from "@/content/booking";
-import { site } from "@/content/site";
+import { hasGifts } from "@/content/sharing";
+import { isBookingOpen, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -65,6 +66,15 @@ export default function PrivacyPage() {
           <p>
             One cookie remembers the space you chose while you finish. It lasts{" "}
             {holdMinutes} minutes.
+          </p>
+        </>
+      )}
+      {isBookingOpen && hasGifts && (
+        <>
+          <h2>When you pick a welcome gift</h2>
+          <p>
+            We keep your name, your Instagram name and the gift you picked with
+            the booking, so that we can find your post and have the gift ready.
           </p>
         </>
       )}

@@ -85,7 +85,7 @@ async function isOffered(id: string, from = arrival, to = departure) {
 
 async function clear() {
   const sql = await database();
-  await sql`truncate ${sql(tables().bookings)}, ${sql(tables().bedNights)}`;
+  await sql`truncate ${sql(tables().bookings)}, ${sql(tables().bedNights)}, ${sql(tables().gifts)}`;
 }
 
 /** Looks at the bookings themselves, without trusting the code that made them. */

@@ -1861,6 +1861,24 @@ li:nth-child(4n + 3) > .portrait {
   margin-bottom: 0;
 }
 
+.gift-form {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+.gift-form[hidden] {
+  display: none;
+}
+
+.gift-form > :not(.button) {
+  width: 100%;
+}
+
+.manage-gift {
+  display: block;
+}
+
 .share-caption {
   margin-bottom: 1.25rem;
   padding: 1rem 1.25rem;

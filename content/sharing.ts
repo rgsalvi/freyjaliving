@@ -1,11 +1,33 @@
 import { site } from "./site";
 
+export type Gift = { name: string; note: string; isOffered: boolean };
+
 /**
- * What a guest gets for sharing that she's coming. The wording is used in her
- * confirmation email and on /coming-to-freyja. Set it to null to stop offering
- * a gift.
+ * What a guest can choose from when she shares that she's coming. The menu shows
+ * on /coming-to-freyja and in her confirmation email. Add a gift here, or set
+ * `isOffered` to false to take one off. With nothing on offer, guests are still
+ * invited to share, without a gift.
  */
-export const welcomeGift: string | null = "a little welcome gift";
+const allGifts: Gift[] = [
+  {
+    name: "A surf lesson",
+    note: "With Prana in Mandrem. We’ll find a day that suits you and the sea.",
+    isOffered: true,
+  },
+  {
+    name: "Three local beers",
+    note: "Some of Goa’s best, cold in your fridge. For guests aged 21 and over.",
+    isOffered: true,
+  },
+  {
+    name: "Fresh tarts",
+    note: "From the woman who bakes our morning tarts, with your name on the box.",
+    isOffered: true,
+  },
+];
+
+export const gifts = allGifts.filter(({ isOffered }) => isOffered);
+export const hasGifts = gifts.length > 0;
 
 export const sharingPath = "/coming-to-freyja";
 
@@ -23,7 +45,7 @@ export const instagramName = site.contact.instagram
  */
 export const caption = [
   "Next stop, Freyja. I’m off to Goa to do good work, slow down a little and make some room for myself.",
-  [instagramName, "#FreyjaLiving", welcomeGift && "#freegift"]
+  [instagramName, "#FreyjaLiving", hasGifts && "#freegift"]
     .filter(Boolean)
     .join(" "),
 ].join("\n\n");

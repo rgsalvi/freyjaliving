@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Suspense } from "react";
+import { GiftForm, GiftFormFromAddress } from "@/components/gift-form";
 import { SharePost } from "@/components/share-post";
 import {
+  hasGifts,
   instagramName,
   isSharingOpen,
   post,
-  welcomeGift,
 } from "@/content/sharing";
 
 export const metadata: Metadata = {
@@ -22,21 +24,21 @@ export default function ComingToFreyjaPage() {
           {isSharingOpen ? (
             <>
               Here’s a post for your Instagram. Share it and tag {instagramName}
-              {welcomeGift && `, and we’ll have ${welcomeGift} waiting for you`}
-              .
+              {hasGifts && ", then pick a welcome gift from us"}.
             </>
           ) : (
             <>
               Once booking opens, guests can share this post on Instagram and
               tag {instagramName}
-              {welcomeGift && ` to get ${welcomeGift}`}.
+              {hasGifts && ", then pick a welcome gift from us"}.
             </>
           )}
         </p>
         {!isSharingOpen && (
           <p className="test-note">
-            This is a preview, so the buttons don’t work yet and there’s no gift
-            for sharing it.
+            This is a preview, so the post can’t be shared yet.
+            {hasGifts &&
+              " Gifts start with real bookings, and a test booking doesn’t earn one."}
           </p>
         )}
       </section>
@@ -50,7 +52,13 @@ export default function ComingToFreyjaPage() {
           className="share-picture"
           priority
         />
-        <SharePost />
+        <SharePost>
+          {hasGifts && (
+            <Suspense fallback={<GiftForm />}>
+              <GiftFormFromAddress />
+            </Suspense>
+          )}
+        </SharePost>
       </section>
     </>
   );

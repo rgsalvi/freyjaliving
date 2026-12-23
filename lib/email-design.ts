@@ -64,6 +64,8 @@ export type Part =
       type: "share";
       title: string;
       text: string;
+      /** The menu she can pick from, if there is one. */
+      gifts: { name: string; note: string }[];
       link: Link;
       isPreview: boolean;
     };
@@ -192,7 +194,19 @@ function partHtml(part: Part): string {
           `<div style="font-family:${display};font-size:23px;line-height:1.25;font-weight:500;color:${colour.wine};padding-bottom:8px;">${escapeHtml(part.title)}</div>` +
           paragraph(multiline(part.text), "margin:0 0 16px;font-size:15px;") +
           button(part.link, "0") +
-          "</td></tr>",
+          "</td></tr>" +
+          (part.gifts.length
+            ? `<tr><td colspan="2" class="gifts" style="padding:0 24px 22px;">${table(
+                part.gifts
+                  .map(({ name, note }) =>
+                    row(
+                      `<div style="font-family:${display};font-size:19px;line-height:1.3;font-weight:500;color:${colour.wine};">${escapeHtml(name)}</div><div style="${small}">${escapeHtml(note)}</div>`,
+                      `padding:11px 0;border-top:1px solid ${colour.line};`,
+                    ),
+                  )
+                  .join(""),
+              )}</td></tr>`
+            : ""),
         `margin:6px 0 26px;background-color:${colour.ivory};border-radius:${sweep};`,
         `bgcolor="${colour.ivory}"`,
       );
@@ -310,7 +324,7 @@ function partText(part: Part): string | null {
     case "button":
       return `${part.link.label}: ${part.link.href}`;
     case "share":
-      return `${part.title}\n${part.text}\n${part.link.label}: ${part.link.href}`;
+      return `${part.title}\n${part.text}\n${part.gifts.map(({ name, note }) => `- ${name}. ${note}\n`).join("")}${part.link.label}: ${part.link.href}`;
     case "actions":
       return null;
   }
@@ -404,6 +418,7 @@ function toHtml({
 .stack:last-child{padding-bottom:22px !important}
 .stack img{width:200px !important;margin:0 auto !important}
 .stack table{margin:0 auto !important}
+.gifts{padding:0 20px 16px !important}
 }
 </style>
 </head>
