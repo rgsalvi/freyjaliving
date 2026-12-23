@@ -97,6 +97,34 @@ export default function FreyjaWayPage() {
         </div>
       </section>
 
+      <section id="pilots" className="chapter-band">
+        <div className="chapter wrap">
+          <div>
+            <h2>See Goa with a woman who knows it.</h2>
+            <p className="lead">
+              The best way to know a place is to go with someone who lives
+              there.
+            </p>
+          </div>
+          <div>
+            <p>
+              Our bike pilots are local women who know these roads, the quiet
+              turnings and the places worth stopping for. You don’t need to ride
+              or drive. From 7am to 7pm, you can hop on behind one of them, and
+              the ride is free.
+            </p>
+            <p>
+              They ride only for Freyja guests, and they’re on our team, with a
+              salary. Women taking women where they want to go is our own small
+              version of Freyja’s chariot.
+            </p>
+            <Link href="/living-with-us#explore" className="text-link">
+              How the rides work
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="chariot">
         <div className="wrap chariot-grid">
           <Image
