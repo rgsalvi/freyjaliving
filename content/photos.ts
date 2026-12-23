@@ -14,12 +14,12 @@ export type Photo = {
 const pexels = "https://www.pexels.com/photo";
 
 export const photos = {
-  workingAtHome: {
-    file: "working-at-home.jpg",
-    alt: "A woman in a striped jumper drinking from a cup as she reads her laptop",
-    creator: "William Fortunato",
-    source: `${pexels}/ethnic-lady-working-remotely-on-laptop-with-cup-of-drink-6392975/`,
-    focus: "46% 50%",
+  callByTheWindow: {
+    file: "call-by-the-window.jpg",
+    alt: "A woman in a pink floral top laughing on a phone call, her laptop on her knees and green hills behind her",
+    creator: "Hindustani Lens",
+    source: `${pexels}/smiling-brunette-woman-sitting-and-talking-on-phone-18766134/`,
+    focus: "50% 22%",
   },
   takingNotes: {
     file: "taking-notes.jpg",
