@@ -1,0 +1,460 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { ManageForm } from "@/components/manage-form";
+import { MissedPayments } from "@/components/missed-payments";
+import { beds, spaces } from "@/content/booking";
+import { homes } from "@/content/homes";
+import { bookingUrl, needsTeamEmail, placeName } from "@/lib/booking-emails";
+import { listBookings, type Booking } from "@/lib/bookings";
+import { addDays, nightsBetween, parseDate } from "@/lib/enquiry";
+import { requireManager } from "@/lib/manager";
+import { isRazorpayReady, isTestMode } from "@/lib/razorpay";
+import { formatDate, money, refundPercent, todayInIndia } from "@/lib/stays";
+import {
+  addBooking,
+  cancel,
+  changeDates,
+  leave,
+  resendConfirmation,
+  retryRefund,
+} from "./actions";
+
+export const metadata: Metadata = {
+  title: "Your Bookings",
+  robots: { index: false, follow: false },
+};
+
+const daysShown = 28;
+
+export default function ManagePage({ searchParams }: PageProps<"/manage">) {
+  return (
+    <div className="manage wrap page-end">
+      <Suspense fallback={<h1>Your bookings</h1>}>
+        <Bookings searchParams={searchParams} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function Bookings({
+  searchParams,
+}: Pick<PageProps<"/manage">, "searchParams">) {
+  await requireManager();
+
+  const today = todayInIndia();
+  const { from } = await searchParams;
+  const start =
+    typeof from === "string" && parseDate(from) !== null ? from : today;
+  const { current, cancelled } = await listBookings(
+    start < today ? start : today,
+  );
+  const upcoming = current.filter(
+    ({ status, departure }) => status !== "hold" && departure > today,
+  );
+
+  return (
+    <>
+      <MissedPayments />
+      <div className="manage-head">
+        <h1>Your bookings</h1>
+        <form action={leave}>
+          <button className="link-button">Sign out</button>
+        </form>
+      </div>
+      {isTestMode() && (
+        <p className="test-note">
+          {isRazorpayReady()
+            ? "Razorpay is in test mode. These are practice bookings, kept apart from real ones."
+            : "Razorpay isn’t connected yet. These are practice bookings, and won’t carry over."}
+        </p>
+      )}
+      <Calendar bookings={current} start={start} today={today} />
+
+      <section>
+        <h2>Coming up</h2>
+        {upcoming.length ? (
+          <ul className="manage-list">
+            {upcoming.map((booking) => (
+              <BookingItem key={booking.id} booking={booking} today={today} />
+            ))}
+          </ul>
+        ) : (
+          <p>No bookings yet.</p>
+        )}
+      </section>
+
+      <section>
+        <h2>Add a booking or close a space</h2>
+        <p>
+          Use this for a stay you’ve agreed by phone or WhatsApp, or to close a
+          space for repairs. Nothing is charged.
+        </p>
+        <AddForm />
+      </section>
+
+      {cancelled.length > 0 && (
+        <section>
+          <h2>Cancelled</h2>
+          <ul className="manage-list">
+            {cancelled.map((booking) => (
+              <CancelledItem key={booking.id} booking={booking} />
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}
+
+function Calendar({
+  bookings,
+  start,
+  today,
+}: {
+  bookings: Booking[];
+  start: string;
+  today: string;
+}) {
+  const days = Array.from({ length: daysShown }, (_, day) =>
+    addDays(start, day),
+  );
+  const end = addDays(start, daysShown);
+  const weekday = new Intl.DateTimeFormat("en-IN", {
+    weekday: "short",
+    timeZone: "UTC",
+  });
+  return (
+    <section>
+      <div className="manage-head">
+        <h2>
+          {formatDate(start)} to {formatDate(addDays(end, -1))}
+        </h2>
+        <nav className="actions" aria-label="Calendar">
+          <Link href={`/manage?from=${addDays(start, -daysShown)}`}>
+            Earlier
+          </Link>
+          <Link href="/manage">Today</Link>
+          <Link href={`/manage?from=${end}`}>Later</Link>
+        </nav>
+      </div>
+      <div
+        className="calendar"
+        tabIndex={0}
+        role="region"
+        aria-label="Calendar of beds"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Bed</th>
+              {days.map((day) => (
+                <th
+                  key={day}
+                  scope="col"
+                  data-today={day === today || undefined}
+                >
+                  <span>{weekday.format(parseDate(day)!)}</span>
+                  {Number(day.slice(8))}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          {homes.map((home) => (
+            <tbody key={home.slug}>
+              <tr>
+                <th scope="rowgroup" colSpan={daysShown + 1}>
+                  <span>{home.name}</span>
+                </th>
+              </tr>
+              {beds
+                .filter((bed) => bed.home === home)
+                .map((bed) => (
+                  <tr key={bed.id}>
+                    <th scope="row">{bed.name}</th>
+                    {bedCells(bed.id, bookings, start, end)}
+                  </tr>
+                ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p className="field-hint">
+        Each box is one night. Lined boxes are closed, and coral ones are held
+        for someone who is paying now.
+      </p>
+    </section>
+  );
+}
+
+function bedCells(bed: string, bookings: Booking[], start: string, end: string) {
+  const cells = [];
+  for (let day = start; day < end; ) {
+    const night = day;
+    const booking = bookings.find(
+      (item) =>
+        item.beds.includes(bed) &&
+        item.arrival <= night &&
+        item.departure > night,
+    );
+    const until = booking
+      ? booking.departure < end
+        ? booking.departure
+        : end
+      : addDays(day, 1);
+    cells.push(
+      booking ? (
+        <td
+          key={day}
+          colSpan={nightsBetween(day, until)!}
+          data-status={booking.status}
+        >
+          {booking.status === "blocked" ? (
+            <span>{booking.name || "Closed"}</span>
+          ) : booking.status === "hold" ? (
+            <span>Paying</span>
+          ) : (
+            <a href={`#${booking.reference}`}>{booking.name}</a>
+          )}
+        </td>
+      ) : (
+        <td key={day} />
+      ),
+    );
+    day = until;
+  }
+  return cells;
+}
+
+function BookingItem({ booking, today }: { booking: Booking; today: string }) {
+  const { id, name, email, phone, message, arrival, departure, total } =
+    booking;
+  const isBlock = booking.status === "blocked";
+  const byPolicy = Math.round((total * refundPercent(arrival, today)) / 100);
+  return (
+    <li id={booking.reference}>
+      <div>
+        <h3>{isBlock ? `Closed${name ? `: ${name}` : ""}` : name}</h3>
+        <p>
+          {placeName(booking)}
+          <br />
+          {formatDate(arrival)} to {formatDate(departure)},{" "}
+          {nightsBetween(arrival, departure)} nights
+        </p>
+        {!isBlock && (
+          <p>
+            {booking.reference}
+            {booking.women && `, ${booking.women === 1 ? "1 woman" : `${booking.women} women`}`}
+            , {total ? `${money(total)} paid` : "added by hand"}
+          </p>
+        )}
+        {(email || phone) && (
+          <p>
+            {email && <a href={`mailto:${email}`}>{email}</a>}
+            {email && phone && <br />}
+            {phone && <a href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a>}
+          </p>
+        )}
+        {message && <p className="manage-message">{message}</p>}
+        {email && !booking.emailed_at && (
+          <p className="field-error">
+            Her confirmation email hasn’t been sent. You can send it again under
+            “Change or cancel”.
+          </p>
+        )}
+        {needsTeamEmail(booking) && (
+          <p className="field-error">
+            Your own email about this booking hasn’t been sent.
+          </p>
+        )}
+      </div>
+      <details>
+        <summary>Change or cancel</summary>
+        {!isBlock && email && (
+          <>
+            <p>
+              <a href={bookingUrl(booking)}>See what she sees</a>
+            </p>
+            <ManageForm
+              action={resendConfirmation}
+              label={
+                needsTeamEmail(booking)
+                  ? "Send both emails again"
+                  : "Send her confirmation again"
+              }
+              quiet
+            >
+              <input type="hidden" name="id" value={id} />
+            </ManageForm>
+          </>
+        )}
+        <ManageForm action={changeDates} label="Change dates">
+          <input type="hidden" name="id" value={id} />
+          <Dates id={`move-${id}`} arrival={arrival} departure={departure} />
+          {total > 0 && (
+            <p className="field-hint">
+              This doesn’t charge or refund any difference in price.
+            </p>
+          )}
+        </ManageForm>
+        <ManageForm
+          action={cancel}
+          label={isBlock ? "Open this space again" : "Cancel this booking"}
+        >
+          <input type="hidden" name="id" value={id} />
+          {total > 0 && (
+            <div className="field">
+              <label htmlFor={`refund-${id}`}>Refund</label>
+              <select id={`refund-${id}`} name="refund">
+                <option value="policy">
+                  By your cancellation terms: {money(byPolicy)}
+                </option>
+                <option value="full">Everything: {money(total)}</option>
+                <option value="none">Nothing</option>
+              </select>
+            </div>
+          )}
+          {!isBlock && (
+            <label className="check">
+              <input type="checkbox" required />
+              <span>
+                Yes, cancel it{total > 0 && " and send this refund"}. This can’t
+                be undone.
+              </span>
+            </label>
+          )}
+        </ManageForm>
+      </details>
+    </li>
+  );
+}
+
+function CancelledItem({ booking }: { booking: Booking }) {
+  const { refund_amount, refund_status, refund_problem } = booking;
+  return (
+    <li>
+      <div>
+        <h3>{booking.name || "Closed space"}</h3>
+        <p>
+          {booking.reference}, {placeName(booking)}
+          <br />
+          {formatDate(booking.arrival)} to {formatDate(booking.departure)}
+        </p>
+        {refund_amount > 0 && (
+          <p className={refund_status === "sent" ? undefined : "field-error"}>
+            {refund_status === "sent"
+              ? `${money(refund_amount)} refunded`
+              : `${money(refund_amount)} not refunded yet. ${refund_problem ?? ""}`}
+          </p>
+        )}
+      </div>
+      {refund_amount > 0 && refund_status !== "sent" && (
+        <ManageForm action={retryRefund} label="Send the refund">
+          <input type="hidden" name="id" value={booking.id} />
+        </ManageForm>
+      )}
+    </li>
+  );
+}
+
+function AddForm() {
+  return (
+    <ManageForm action={addBooking} label="Add to the calendar">
+      <div className="counts">
+        <label className="chip">
+          <input type="radio" name="kind" value="confirmed" defaultChecked />A
+          booking
+        </label>
+        <label className="chip">
+          <input type="radio" name="kind" value="blocked" />
+          Closed
+        </label>
+      </div>
+      <div className="field">
+        <label htmlFor="place">Space</label>
+        <select id="place" name="place">
+          {homes.map((home) => (
+            <optgroup key={home.slug} label={home.name}>
+              {spaces
+                .filter((space) => space.home === home)
+                .flatMap((space) =>
+                  space.places.map((place, index) => (
+                    <option key={place.name} value={`${space.id}|${index}`}>
+                      {place.name}
+                    </option>
+                  )),
+                )}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+      <Dates id="add" />
+      <div className="field-pair">
+        <Text name="name" label="Guest’s name, or why it’s closed" />
+        <Text name="phone" label="Phone (optional)" type="tel" />
+      </div>
+      <Text
+        name="email"
+        label="Email (optional). We’ll send a confirmation here."
+        type="email"
+      />
+      <Text name="message" label="Note (optional)" />
+    </ManageForm>
+  );
+}
+
+function Dates({
+  id,
+  arrival,
+  departure,
+}: {
+  id: string;
+  arrival?: string;
+  departure?: string;
+}) {
+  return (
+    <div className="field-pair">
+      <Text
+        id={`${id}-arrival`}
+        name="arrival"
+        label="Arriving"
+        type="date"
+        value={arrival}
+      />
+      <Text
+        id={`${id}-departure`}
+        name="departure"
+        label="Leaving"
+        type="date"
+        value={departure}
+      />
+    </div>
+  );
+}
+
+function Text({
+  name,
+  label,
+  id = `add-${name}`,
+  type = "text",
+  value,
+}: {
+  name: string;
+  label: string;
+  id?: string;
+  type?: string;
+  value?: string;
+}) {
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <input
+        id={id}
+        name={name}
+        type={type}
+        defaultValue={value}
+        required={type === "date"}
+      />
+    </div>
+  );
+}

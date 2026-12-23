@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { holdMinutes } from "@/content/booking";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -28,9 +30,29 @@ export default function PrivacyPage() {
       <p>
         We use it to reply to you and to plan the stay you asked about. The form
         reaches us as an email, sent by a delivery service called Resend. This
-        website doesn’t keep its own copy. If you write to us on WhatsApp,
+        website doesn’t keep its own copy of these forms. If you write to us on WhatsApp,
         WhatsApp’s own privacy terms apply as well.
       </p>
+      {site.status === "booking" && (
+        <>
+          <h2>When you book</h2>
+          <p>
+            We keep your name, email address, phone number, dates, the space you
+            chose, what you paid and anything you wrote to us. They’re in our
+            booking database, so that we can welcome you, answer you and keep
+            the records the law asks for.
+          </p>
+          <p>
+            Razorpay takes the payment and gives it back if there’s a refund.
+            You give your card or bank details to Razorpay, not to us, and
+            Razorpay’s own privacy policy applies. We never see or keep them.
+          </p>
+          <p>
+            While you pay, one cookie remembers which space we’re holding for
+            you. It lasts {holdMinutes} minutes.
+          </p>
+        </>
+      )}
       <h2>Cookies and tracking</h2>
       <p>
         This website doesn’t set advertising or analytics cookies. Our hosting

@@ -6,6 +6,7 @@ import {
   rateText,
   stayOption,
 } from "./homes";
+import { site } from "./site";
 import { cancellationTerms, checkIn, checkOut, drugsPolicy } from "./policies";
 
 export type Faq = { question: string; answer: string[] };
@@ -132,7 +133,9 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Can I book now?",
         answer: [
-          `Marigold opens ${marigold.opening.when} and Enso Villa ${ensoVilla.opening.when}. You can register your interest with the dates and space you have in mind. It is an enquiry, not a booking, so it costs nothing and commits you to nothing.`,
+          site.status === "booking"
+            ? `Yes. Choose your dates to see what’s free, then pay in full to book. Marigold opens ${marigold.opening.when} and Enso Villa ${ensoVilla.opening.when}.`
+            : `Marigold opens ${marigold.opening.when} and Enso Villa ${ensoVilla.opening.when}. You can register your interest with the dates and space you have in mind. It is an enquiry, not a booking, so it costs nothing and commits you to nothing.`,
         ],
       },
       {
@@ -146,7 +149,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "When would I pay?",
         answer: [
-          "You pay the full amount when you book. Registering your interest is free.",
+          `You pay the full amount when you book. ${site.status === "booking" ? "Razorpay takes the payment, and we never see your card details." : "Registering your interest is free."}`,
         ],
       },
       {

@@ -11,6 +11,13 @@ const otherHosts = [
 ];
 
 const nextConfig: NextConfig = {
+  // Previews show booking, so it can be tried there. The live site shows it only
+  // when NEXT_PUBLIC_BOOKING is "on".
+  env: {
+    NEXT_PUBLIC_BOOKING:
+      process.env.NEXT_PUBLIC_BOOKING ||
+      (process.env.VERCEL_ENV === "preview" ? "on" : "off"),
+  },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

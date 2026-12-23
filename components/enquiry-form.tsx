@@ -10,7 +10,7 @@ import {
 } from "react";
 import { sendEnquiry, type EnquiryState } from "@/app/actions";
 import { site, whatsappLinkWith } from "@/content/site";
-import type { EnquiryErrors, EnquiryField } from "@/lib/enquiry";
+import type { EnquiryErrors } from "@/lib/enquiry";
 
 /** Sends the form and shows the outcome. Used by both enquiry forms. */
 export function EnquiryForm({
@@ -120,7 +120,7 @@ export function Field({
   error,
   children,
 }: {
-  name: EnquiryField;
+  name: string;
   label: string;
   hint?: string;
   error?: string;
@@ -157,7 +157,7 @@ export function FieldError({
   name,
   error,
 }: {
-  name: EnquiryField;
+  name: string;
   error?: string;
 }) {
   return error ? (
