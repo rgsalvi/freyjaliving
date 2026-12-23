@@ -312,7 +312,7 @@ export const announceGift = (booking: Booking, pick: GiftPick) =>
         {
           type: "rows",
           rows: [
-            ["Gift", pick.gift],
+            ["Gift", pick.detail ? `${pick.gift} (${pick.detail})` : pick.gift],
             ["For", pick.name],
             ["Instagram", `@${pick.instagram}`],
           ],

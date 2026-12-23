@@ -115,10 +115,11 @@ describe("booking emails", () => {
   });
 
   it("tells the team which gift a guest picked", async () => {
-    const pick = { name: "Meera", instagram: "meera.w", gift: "A surf lesson" };
+    const pick = { name: "Meera", instagram: "meera.w", gift: "A Goa phone cover", detail: "Pixel <9>" };
     await announceGift(booking, pick);
-    expect(sent[0].subject).toBe("Test: A surf lesson for Meera, FL-TEST12");
+    expect(sent[0].subject).toBe("Test: A Goa phone cover for Meera, FL-TEST12");
     expect(sent[0].text).toContain("Instagram: @meera.w");
+    expect(sent[0].text).toContain("Gift: A Goa phone cover (Pixel <9>)");
     expect(sent[0].text).toContain("no gift to give");
     expect(sent[0].html).toContain('href="https://www.instagram.com/meera.w/"');
   });
