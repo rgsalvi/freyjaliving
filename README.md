@@ -33,7 +33,7 @@ Guests choose dates and a space on `/book`, pay in full through Razorpay, and ge
 
 Do this first with Razorpay's test keys and only for Vercel's **Preview** environment, so the live site doesn't change.
 
-1. In Vercel, open **Storage**, create a **Neon** Postgres database and connect it to this project. That sets `DATABASE_URL`. The tables are created the first time they are needed.
+1. In Vercel, open **Storage**, create a **Neon** Postgres database in **Singapore** and connect it to this project. That sets `DATABASE_URL`. The site's server code runs in Singapore too (`vercel.json`), so keep the two together. The tables are created the first time they are needed.
 2. In Razorpay, switch to **Test mode**, create API keys, and add them in Vercel as `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`.
 3. In Resend, verify `freyjaliving.com` and set `ENQUIRY_FROM_EMAIL` to an address on it. Without this, guests don't get their confirmation emails.
 4. Set `NEXT_PUBLIC_BOOKING` to `on`, make sure `RESEND_API_KEY` is set for the same environment, and redeploy.
