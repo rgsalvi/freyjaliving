@@ -72,6 +72,28 @@ export const photos = {
     alt: "A woman walking down a sunlit, palm-lined road in Goa",
     creator: "Rishu Bhosale",
     source: `${pexels}/woman-walking-on-sunlit-palm-lined-street-in-goa-35646187/`,
+    focus: "50% 64%",
+  },
+  panajiStreet: {
+    file: "panaji-street.jpg",
+    alt: "A woman in an orange dress twirling down a street of painted houses in Panaji, Goa",
+    creator: "Samar Mourya",
+    source: `${pexels}/a-woman-in-orange-dress-running-on-street-11438873/`,
+    focus: "60% 50%",
+  },
+  calanguteRoad: {
+    file: "calangute-road.jpg",
+    alt: "A quiet road lined with tall palms in Calangute, Goa",
+    creator: "Bhagath J Prakash",
+    source: `${pexels}/palm-trees-under-blue-sky-14184291/`,
+    focus: "50% 80%",
+  },
+  vagatorBeach: {
+    file: "vagator-beach.jpg",
+    alt: "The bay and green headland at Vagator Beach, Goa",
+    creator: "Rohit Sharma",
+    source: `${pexels}/beach-and-hill-on-sea-coast-20717139/`,
+    focus: "50% 70%",
   },
   siolimRiver: {
     file: "siolim-river.jpg",
