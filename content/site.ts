@@ -1,15 +1,18 @@
-export type SiteStatus = "opening-soon" | "taking-requests";
+export type SiteStatus = "opening-soon" | "taking-requests" | "booking";
 
 /**
  * "opening-soon": visitors register their interest.
  * "taking-requests": visitors ask for specific dates and the team confirms by
- * reply. Neither mode takes a payment or confirms a booking by itself.
+ * reply. Neither of these takes a payment or confirms a booking by itself.
+ * "booking": visitors book and pay online. NEXT_PUBLIC_BOOKING turns this on.
  */
-const status: SiteStatus = "opening-soon";
+const status: SiteStatus =
+  process.env.NEXT_PUBLIC_BOOKING === "on" ? "booking" : "opening-soon";
 
 const ctaLabels: Record<SiteStatus, string> = {
   "opening-soon": "Register your interest",
   "taking-requests": "Request your stay",
+  booking: "Book your stay",
 };
 
 export const site = {

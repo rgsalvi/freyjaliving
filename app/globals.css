@@ -1579,6 +1579,280 @@ input[type="checkbox"] {
   }
 }
 
+/* Booking, receipts and the bookings page */
+
+.link-button {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--brick);
+  font: 500 1.0625rem/1.65 var(--body);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--wine);
+}
+
+.test-note {
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--gold);
+  color: var(--wine);
+  font-weight: 500;
+}
+
+.price-line {
+  margin-bottom: 1.5rem;
+}
+
+.price-line strong {
+  color: var(--wine);
+  font-weight: 600;
+}
+
+.summary-note {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.booking-summary .summary-total,
+.summary-list .summary-total {
+  border-top: 2px solid var(--wine);
+  color: var(--wine);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.summary-total dt {
+  color: inherit;
+}
+
+.receipt {
+  display: grid;
+  gap: 3rem;
+  width: 100%;
+  margin-block: 1.5rem;
+}
+
+.receipt h2 {
+  margin-bottom: 1rem;
+}
+
+.receipt h2,
+.receipt ~ h2 {
+  font-size: 1.875rem;
+}
+
+.summary-list > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.summary-list > div:not(.summary-total) dt {
+  color: var(--ink-soft);
+}
+
+.long-id {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 56.25rem) {
+  .receipt {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+}
+
+.manage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  padding-top: 3rem;
+}
+
+.manage section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.manage h1 {
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem);
+}
+
+.manage h2 {
+  font-size: 1.875rem;
+}
+
+.manage h3 {
+  color: var(--wine);
+  font-size: 1.1875rem;
+}
+
+.manage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+.manage-form {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  width: 100%;
+  max-width: 36rem;
+}
+
+.manage-form > :is(.field, .field-pair) {
+  width: 100%;
+}
+
+.manage-list > li {
+  display: grid;
+  gap: 1rem 4rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.manage-list > li > div {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.manage-list summary {
+  padding-block: 0.5rem;
+  color: var(--brick);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.manage-list details[open] {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.manage-list details .manage-form + .manage-form {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.manage-message {
+  padding-left: 1rem;
+  border-left: 3px solid var(--coral);
+  white-space: pre-line;
+}
+
+@media (min-width: 56.25rem) {
+  .manage-list > li {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.calendar {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+
+.calendar table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  width: calc(11rem + 28 * 2.75rem);
+  min-width: 100%;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.calendar :is(th, td) {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.25rem;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  font-weight: 400;
+}
+
+.calendar thead th span {
+  display: block;
+  color: var(--ink-soft);
+}
+
+.calendar tr > th:first-child {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  width: 11rem;
+  padding-inline: 0.75rem;
+  border-left: 0;
+  background: var(--paper);
+  text-align: left;
+}
+
+.calendar tbody th[colspan] {
+  background: var(--blush);
+  color: var(--wine);
+  font-weight: 600;
+}
+
+.calendar th[colspan] span {
+  position: sticky;
+  left: 0.75rem;
+}
+
+.calendar [data-today] {
+  background: var(--gold);
+}
+
+.calendar td[data-status] {
+  overflow: hidden;
+  padding-inline: 0.5rem;
+  background: var(--wine);
+  color: var(--ivory);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar td[data-status] a {
+  color: inherit;
+}
+
+.calendar td[data-status="blocked"] {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--blush) 0 0.375rem,
+    var(--paper) 0.375rem 0.75rem
+  );
+  color: var(--ink);
+}
+
+.calendar td[data-status="hold"] {
+  background: var(--coral);
+  color: var(--wine);
+}
+
+@media (max-width: 40rem) {
+  .calendar table {
+    width: calc(8.5rem + 28 * 2.75rem);
+  }
+
+  .calendar tr > th:first-child {
+    width: 8.5rem;
+  }
+}
+
 /* Movement, only for people who are happy with it */
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,0 +1,113 @@
+import postgres from "postgres";
+import { isTestMode } from "./razorpay";
+
+const asText = {
+  to: 1082,
+  from: [1082],
+  serialize: (value: string) => value,
+  parse: (value: string) => value,
+};
+
+function connect(url: string) {
+  return postgres(url, {
+    max: 3,
+    idle_timeout: 20,
+    connect_timeout: 10,
+    // Needed for Neon's pooled connections.
+    prepare: false,
+    onnotice: () => {},
+    // Dates stay as "2027-01-15" instead of becoming a time in some time zone.
+    types: { date: asText },
+  });
+}
+
+type Sql = ReturnType<typeof connect>;
+export type Transaction = postgres.TransactionSql<{ date: string }>;
+
+const shared = globalThis as { freyjaDb?: { sql: Sql; ready: Set<string> } };
+
+export const isDatabaseReady = () => Boolean(process.env.DATABASE_URL);
+
+/**
+ * Bookings made with Razorpay's test keys are kept in their own tables, so they
+ * never take a real space.
+ */
+export function tables() {
+  const schema = isTestMode() ? "booking_test" : "booking_live";
+  return {
+    schema,
+    bookings: `${schema}.bookings`,
+    bedNights: `${schema}.bed_nights`,
+    signIns: `${schema}.sign_ins`,
+  };
+}
+
+/** Connects, and creates the tables the first time. */
+export async function database() {
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error("Set DATABASE_URL in Vercel.");
+  shared.freyjaDb ??= { sql: connect(url), ready: new Set() };
+  const { sql, ready } = shared.freyjaDb;
+  const { schema } = tables();
+  if (!ready.has(schema)) {
+    await sql.begin(createTables);
+    ready.add(schema);
+  }
+  return sql;
+}
+
+async function createTables(sql: Transaction) {
+  const { schema, bookings, bedNights, signIns } = tables();
+  await sql`select pg_advisory_xact_lock(7410)`;
+  await sql`create schema if not exists ${sql(schema)}`;
+  await sql`
+    create table if not exists ${sql(bookings)} (
+      id integer generated always as identity primary key,
+      reference text not null unique,
+      token text not null unique,
+      status text not null
+        check (status in ('hold', 'confirmed', 'blocked', 'expired', 'cancelled')),
+      space text,
+      place text not null,
+      beds text[] not null,
+      arrival date not null,
+      departure date not null check (departure > arrival),
+      women integer,
+      name text,
+      email text,
+      phone text,
+      message text,
+      per_night integer not null default 0,
+      subtotal integer not null default 0,
+      gst_percent integer not null default 0,
+      gst integer not null default 0,
+      total integer not null default 0,
+      order_id text unique,
+      payment_id text unique,
+      paid_at timestamptz,
+      refund_amount integer not null default 0,
+      refund_id text,
+      refund_status text check (refund_status in ('pending', 'sent', 'failed')),
+      refund_problem text,
+      visitor text,
+      expires_at timestamptz,
+      emailed_at timestamptz,
+      cancelled_at timestamptz,
+      created_at timestamptz not null default now()
+    )`;
+  // The key means no bed can ever be given to two bookings on the same night.
+  await sql`
+    create table if not exists ${sql(bedNights)} (
+      bed text not null,
+      night date not null,
+      booking_id integer not null references ${sql(bookings)} (id),
+      primary key (bed, night)
+    )`;
+  await sql`
+    create table if not exists ${sql(signIns)} (
+      hash text primary key,
+      kind text not null check (kind in ('link', 'session')),
+      created_at timestamptz not null default now(),
+      expires_at timestamptz not null
+    )`;
+}

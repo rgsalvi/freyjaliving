@@ -1,6 +1,7 @@
 "use server";
 
 import { site } from "@/content/site";
+import { sendEmail } from "@/lib/email";
 import {
   enquiryEmail,
   isEmail,
@@ -29,9 +30,8 @@ export async function sendEnquiry(
   if (!result.ok) return { status: "invalid", errors: result.errors };
 
   const email = enquiryEmail(result.enquiry);
-  const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.ENQUIRY_TO_EMAIL || site.contact.email;
-  if (!apiKey || !to) {
+  if (!process.env.RESEND_API_KEY || !to) {
     console.error(
       "Enquiry not sent: set RESEND_API_KEY in Vercel.",
     );
@@ -44,25 +44,13 @@ export async function sendEnquiry(
   }
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from:
-          process.env.ENQUIRY_FROM_EMAIL ||
-          "Freyja Living <onboarding@resend.dev>",
-        to: [to],
-        ...email,
-        ...(isEmail(result.enquiry.contact) && {
-          reply_to: result.enquiry.contact,
-        }),
-      }),
-      signal: AbortSignal.timeout(10_000),
+    await sendEmail({
+      to,
+      ...email,
+      replyTo: isEmail(result.enquiry.contact)
+        ? result.enquiry.contact
+        : undefined,
     });
-    if (!response.ok) throw new Error(`Resend answered ${response.status}`);
     return { status: "sent" };
   } catch (error) {
     console.error("Enquiry not sent:", error);
