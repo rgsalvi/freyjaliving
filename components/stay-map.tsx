@@ -45,15 +45,11 @@ export function StayMap({ stay }: { stay: StayOption }) {
         <h3>Bedroom two</h3>
         <ul>{each("Twin bed", 2, 2)}</ul>
       </section>
-      <section className="stay-map-wide">
-        <h3>One for each woman</h3>
-        <ul className="four">
-          {each("Place to work", 0, 4)}
-        </ul>
-      </section>
+
       <section className="stay-map-wide">
         <h3>For the whole apartment</h3>
-        <ul>
+        <ul className="three">
+          <Space name="Work area" access={common} />
           <Space name="Living room" access={common} />
           <Space name="Kitchen" access={common} />
         </ul>

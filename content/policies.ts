@@ -31,7 +31,7 @@ export const houseRules = [
   },
   {
     title: "Work calls",
-    text: "Take calls wherever you’re comfortable. If you can, choose your desk or a balcony, wear headphones, and step out of a shared bedroom when someone is resting. Your housemates will appreciate it.",
+    text: "Take calls wherever you’re comfortable. If you can, choose a work area or a balcony, wear headphones, and step out of a shared bedroom when someone is resting. Your housemates will appreciate it.",
   },
   {
     title: "Respect for each other",

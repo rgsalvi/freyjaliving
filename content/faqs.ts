@@ -83,14 +83,14 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is the internet and work setup?",
         answer: [
-          "Every guest has a place to work. At Enso Villa, there is a desk for each of you. At Marigold, the master bedroom has two desks, and guests in the other bedroom work at the dining table. Every place has a charging dock and a good lamp. The Wi-Fi is fast, with a second connection ready if the first one drops.",
+          "Both homes have dedicated work areas, with charging docks and good lamps. At Marigold, guests share one and use it as they need it. At Enso Villa, there is a desk for each of you. The Wi-Fi is fast, with a second connection ready if the first one drops.",
           "Backup power covers the whole property except the air conditioning and refrigerators. In a power cut, the Wi-Fi and every socket keep working, so your laptop does too.",
         ],
       },
       {
         question: "Can I work late or take calls?",
         answer: [
-          "Freyja is built for women with real working days, and calls are part of that. Take them wherever you are comfortable. If you can, choose your desk or a balcony, wear headphones, and step out of a shared bedroom when someone is resting.",
+          "Freyja is built for women with real working days, and calls are part of that. Take them wherever you are comfortable. If you can, choose a work area or a balcony, wear headphones, and step out of a shared bedroom when someone is resting.",
           "Quiet hours are between 10pm and 8am.",
           "If you keep unusual hours, tell us when you get in touch and we will answer for your situation.",
         ],

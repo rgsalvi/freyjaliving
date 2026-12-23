@@ -8,7 +8,7 @@ import { pilots } from "@/content/pilots";
 export const metadata: Metadata = {
   title: "Living With Us",
   description:
-    "What a stay with Freyja is like: a proper place to work, reliable internet and power, daily housekeeping, breakfast every morning, a place to get ready and support when you need it.",
+    "What a stay with Freyja is like: dedicated work areas, reliable internet and power, daily housekeeping, breakfast every morning, a place to get ready and support when you need it.",
   alternates: { canonical: "/living-with-us" },
 };
 
@@ -39,11 +39,10 @@ export default function LivingPage() {
         <div>
           <h2>Good work deserves a good place to happen.</h2>
           <p>
-            Every guest has a place to work, for the whole of her stay. At Enso
-            Villa, that’s a desk of your own. At Marigold, it’s a desk in the
-            master bedroom, or a seat at the dining table if you’re in the other
-            bedroom. Wherever you sit, there’s a charging dock for your devices
-            and a good lamp for the evenings.
+            Both our homes have dedicated work areas, with charging docks for
+            your devices and good lamps for the evenings. At Marigold, you share
+            one and use it as you need it. At Enso Villa, there’s a desk for
+            every guest.
           </p>
           <p>
             The Wi-Fi is fast, and there’s a second connection standing by. If
@@ -94,16 +93,16 @@ export default function LivingPage() {
           <div>
             <h3>What’s yours</h3>
             <p>
-              Your own bed, and a place to work that nobody else is waiting for.
-              We’ll have a bathrobe ready for you too.
+              Your own bed and, at Enso Villa, your own desk. We’ll have a
+              bathrobe ready for you too.
             </p>
           </div>
           <div>
             <h3>What’s shared</h3>
             <p>
-              The kitchen, and a living room for everyone, whether you want a
-              chat, a book or a quiet hour. At Enso Villa, each floor has its
-              own. Bathrooms differ between our homes, so{" "}
+              The kitchen, Marigold’s work area, and a living room for everyone,
+              whether you want a chat, a book or a quiet hour. At Enso Villa,
+              each floor has its own. Bathrooms differ between our homes, so{" "}
               <Link href="/homes">each home’s page</Link> describes its own.
             </p>
           </div>
