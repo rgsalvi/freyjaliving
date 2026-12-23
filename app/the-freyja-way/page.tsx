@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Closing } from "@/components/closing";
 import { Photo } from "@/components/photo";
+import { Pilots } from "@/components/pilots";
+import { pilots } from "@/content/pilots";
 import chariot from "@/public/brand/chariot.png";
 
 export const metadata: Metadata = {
@@ -24,6 +26,11 @@ export default function FreyjaWayPage() {
             We built Freyja for women who already know this, and would like a
             home that knows it too.
           </p>
+          {pilots.show && (
+            <a href="#pilots" className="text-link">
+              See Goa with our bike pilots
+            </a>
+          )}
         </div>
         <Photo
           name="callByTheWindow"
@@ -96,6 +103,8 @@ export default function FreyjaWayPage() {
           </p>
         </div>
       </section>
+
+      <Pilots />
 
       <section className="chariot">
         <div className="wrap chariot-grid">

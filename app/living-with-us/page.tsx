@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Closing } from "@/components/closing";
 import { MilestoneGift } from "@/components/milestone-gift";
 import { Photo } from "@/components/photo";
+import { pilots } from "@/content/pilots";
 
 export const metadata: Metadata = {
   title: "Living With Us",
@@ -136,6 +137,16 @@ export default function LivingPage() {
         <div className="chapter wrap">
           <div>
             <h2>The freedom to go where you want.</h2>
+            {pilots.show && (
+              <p>
+                From {pilots.starts}, our{" "}
+                <Link href="/the-freyja-way#pilots">women bike pilots</Link>{" "}
+                will take you around between 7am and 7pm. The rides will be
+                free, and only for Freyja guests. We’re starting with two bikes,
+                so tell us when you’d like to go and we’ll do our best to fit
+                you in.
+              </p>
+            )}
             <p>
               There are low-speed e-bikes for the quiet roads nearby, with a
               helmet for every ride. They’re free to use while you stay. For an

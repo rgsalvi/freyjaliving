@@ -878,6 +878,7 @@ input[type="checkbox"] {
 /* Home: little things, company, pace */
 
 .little-things a,
+.pilots a,
 .chapter-band a {
   color: var(--wine);
 }
@@ -1344,6 +1345,67 @@ li:nth-child(4n + 3) > .portrait {
 
 .chapter-band .plain-list li {
   border-color: var(--rose);
+}
+
+/* The bike pilots */
+
+.pilots {
+  margin-bottom: var(--section);
+  padding-block: var(--section);
+  background: var(--coral);
+  color: var(--wine);
+}
+
+.pilots h2 {
+  max-width: 14ch;
+  font-size: clamp(2.75rem, 1.4rem + 5vw, 5.75rem);
+  line-height: 1;
+}
+
+.pilots-text {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.pilots-facts {
+  display: grid;
+  gap: 2rem;
+  margin-block: 3.5rem 2.5rem;
+}
+
+.pilots-facts > div {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--wine);
+}
+
+.pilots-facts dt {
+  font: 400 clamp(2rem, 1.4rem + 1.8vw, 2.75rem) / 1.1 var(--display);
+}
+
+.pilots-facts dd {
+  max-width: 20rem;
+  margin-top: 0.75rem;
+}
+
+.pilots-close {
+  max-width: 24ch;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  font: 400 clamp(2.125rem, 1.3rem + 2.9vw, 3.875rem) / 1.1 var(--display);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+@media (min-width: 56.25rem) {
+  .pilots-text {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+
+  .pilots-facts {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
 }
 
 .chariot-grid {
