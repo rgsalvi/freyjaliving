@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/homes",
     ...homes.map((home) => `/homes/${home.slug}`),
     "/living-with-us",
+    "/women-of-freyja",
     "/faq",
     "/book",
     ...(enquiryPath === "/book" ? [] : [enquiryPath]),

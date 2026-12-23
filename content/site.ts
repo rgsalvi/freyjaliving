@@ -55,6 +55,7 @@ export const nav = [
   { href: "/the-freyja-way", label: "The Freyja way" },
   { href: "/homes", label: "Our homes" },
   { href: "/living-with-us", label: "Living with us" },
+  { href: "/women-of-freyja", label: "Women of Freyja" },
   { href: "/faq", label: "FAQs" },
 ];
 
