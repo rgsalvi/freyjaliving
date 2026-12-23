@@ -12,9 +12,9 @@ export default function CreditsPage() {
     <article className="wrap prose page-end">
       <h1>Photo credits</h1>
       <p className="lead">
-        The photographs of Enso Villa show the villa itself. The ones listed
-        here are from Pexels. The people in them have no connection with Freyja,
-        and none of the places is one of our homes.
+        The photographs of Marigold and Enso Villa show the homes themselves.
+        The ones listed here are from Pexels. The people in them have no
+        connection with Freyja, and none of the places is one of our homes.
       </p>
       <ul className="credits">
         {Object.values(stockPhotos).map((photo) => (

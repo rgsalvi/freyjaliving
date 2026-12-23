@@ -7,10 +7,10 @@ The website for Freyja Living, built with Next.js for hosting on Vercel.
 1. In Vercel, choose **Add New > Project** and import `rgsalvi/freyjaliving`. Keep the settings it suggests.
 2. Add the environment variables below under **Settings > Environment Variables**, then redeploy.
 
-| Variable | What it does |
-| --- | --- |
-| `RESEND_API_KEY` | Sends the enquiry forms by email. Create a key at [resend.com](https://resend.com). |
-| `ENQUIRY_TO_EMAIL` | Optional. Sends enquiries somewhere other than the email address in `content/site.ts`. |
+| Variable             | What it does                                                                                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `RESEND_API_KEY`     | Sends the enquiry forms by email. Create a key at [resend.com](https://resend.com).                                                                                                                          |
+| `ENQUIRY_TO_EMAIL`   | Optional. Sends enquiries somewhere other than the email address in `content/site.ts`.                                                                                                                       |
 | `ENQUIRY_FROM_EMAIL` | The sender, such as `Freyja Living <hello@your-domain>`. The domain must be verified in Resend. Without this, Resend's test sender is used, which only delivers to the address that owns the Resend account. |
 
 Every page works without these. The forms then tell visitors that their message was not sent, and offer WhatsApp and email instead.
@@ -31,11 +31,11 @@ Guests choose dates and a space on `/book`, pay in full through Razorpay, and ge
 
 `next.config.ts` decides what `/book` shows when the site is built:
 
-| What's set in Vercel | What `/book` shows |
-| --- | --- |
-| No live Razorpay keys | A test of booking. Nothing is charged or reserved, and every page and email says so. |
-| Live Razorpay keys, and `NEXT_PUBLIC_BOOKING` is `on` | Real booking and payment |
-| `NEXT_PUBLIC_BOOKING` is `off`, or there's no `DATABASE_URL` | The enquiry form |
+| What's set in Vercel                                         | What `/book` shows                                                                   |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| No live Razorpay keys                                        | A test of booking. Nothing is charged or reserved, and every page and email says so. |
+| Live Razorpay keys, and `NEXT_PUBLIC_BOOKING` is `on`        | Real booking and payment                                                             |
+| `NEXT_PUBLIC_BOOKING` is `off`, or there's no `DATABASE_URL` | The enquiry form                                                                     |
 
 ### The test
 
@@ -84,22 +84,22 @@ Bookings made with test keys are stored apart from real ones and never take a re
 
 ## Changing the content
 
-| What | Where |
-| --- | --- |
-| Main domain, opening status, button labels, email, WhatsApp, Instagram, milestone gift | `content/site.ts` |
-| Marigold (the apartment) and Enso Villa: opening dates, spaces, ways to stay, nightly prices before GST, maximum guests. Also the minimum stay | `content/homes.ts` |
-| GST rates, legal name and GST number on receipts, how far ahead guests can book, how long a space is held, which beds make up each space | `content/booking.ts` |
-| Cancellation refunds, check-in and check-out times, house rules, drugs policy | `content/policies.ts` |
-| Questions and answers | `content/faqs.ts` |
-| Welcome gifts, and the Instagram post's caption | `content/sharing.ts` |
-| Photographs, descriptions, credits | `content/photos.ts`, with files in `public/photos` |
-| Page copy | `app/<page>/page.tsx` |
+| What                                                                                                                                           | Where                                              |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Main domain, opening status, button labels, email, WhatsApp, Instagram, milestone gift                                                         | `content/site.ts`                                  |
+| Marigold (the apartment) and Enso Villa: opening dates, spaces, ways to stay, nightly prices before GST, maximum guests. Also the minimum stay | `content/homes.ts`                                 |
+| GST rates, legal name and GST number on receipts, how far ahead guests can book, how long a space is held, which beds make up each space       | `content/booking.ts`                               |
+| Cancellation refunds, check-in and check-out times, house rules, drugs policy                                                                  | `content/policies.ts`                              |
+| Questions and answers                                                                                                                          | `content/faqs.ts`                                  |
+| Welcome gifts, and the Instagram post's caption                                                                                                | `content/sharing.ts`                               |
+| Photographs, descriptions, credits                                                                                                             | `content/photos.ts`, with files in `public/photos` |
+| Page copy                                                                                                                                      | `app/<page>/page.tsx`                              |
 
 ## Before taking bookings
 
 The site is in opening-soon mode. It collects interest and takes no payments. When the homes are ready:
 
-- Replace the illustrative photographs on the two home pages with real ones.
+- Add photographs of the bedrooms once the twin beds are in.
 - Confirm every service described on the site, and publish tested Wi-Fi and backup figures, and booking terms.
 - Confirm the GST rates in `content/booking.ts` with your accountant, and add the GST number.
 - Set up and test online booking, as described above.

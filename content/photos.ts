@@ -11,6 +11,27 @@ const pexels = "https://www.pexels.com/photo";
 
 /** Photographs of the homes themselves. */
 const homePhotos = {
+  marigoldLivingRoom: {
+    file: "marigold-living-room.jpg",
+    alt: "The living room at Marigold, with a blue sofa and armchairs around a long wooden table set with flowers and tarts, and the kitchen through an arch",
+    focus: "96% 50%",
+  },
+  marigoldBalcony: {
+    file: "marigold-balcony.jpg",
+    alt: "The enclosed balcony at Marigold, with two chairs, a vase of sunflowers and trees outside the windows",
+  },
+  marigoldLivingRoomBalcony: {
+    file: "marigold-living-room-balcony.jpg",
+    alt: "The living room at Marigold, with a television and glass doors that open to the balcony",
+  },
+  marigoldKitchen: {
+    file: "marigold-kitchen.jpg",
+    alt: "The kitchen at Marigold, with colourful patterned tiles, a long counter and a large refrigerator",
+  },
+  marigoldDining: {
+    file: "marigold-dining.jpg",
+    alt: "A white dining table with four grey chairs and a vase of sunflowers at Marigold",
+  },
   ensoOutside: {
     file: "enso-outside.jpg",
     alt: "Enso Villa from the gate, a white house with blue columns, two verandas and tall palms around it",
@@ -126,13 +147,6 @@ export const stockPhotos = {
     creator: "Rohit Sharma",
     source: `${pexels}/beach-and-hill-on-sea-coast-20717139/`,
     focus: "50% 70%",
-  },
-  anjunaBoats: {
-    file: "anjuna-boats.jpg",
-    alt: "Wooden fishing boats on the sand below palm trees in Anjuna, Goa",
-    creator: "Asli Ozturk",
-    source: `${pexels}/palm-trees-and-boats-on-a-sandy-beach-18050206/`,
-    focus: "50% 85%",
   },
   mandremCoast: {
     file: "mandrem-coast.jpg",
