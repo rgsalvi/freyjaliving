@@ -8,8 +8,8 @@ export function Closing() {
         <div>
           <h2>Ready to make yourself at home?</h2>
           <p>
-            Come for a week, stay for a few, or make Siolim your home
-            away from home for a while.
+            Come for a week, stay for a few, or make Siolim your home away from
+            home for a while.
           </p>
           <div className="actions">
             <Link href={enquiryPath} className="button button-light">
@@ -22,7 +22,7 @@ export function Closing() {
         </div>
         <ul className="closing-links">
           <li>
-            <Link href="/faq#who-can-stay">Who can stay?</Link>
+            <Link href="/faq#who-freyja-is-for">Who can stay?</Link>
           </li>
           <li>
             <Link href="/faq#working">Can I work properly from here?</Link>
@@ -34,7 +34,7 @@ export function Closing() {
             <Link href="/faq#inclusions">What is taken care of?</Link>
           </li>
           <li>
-            <Link href="/faq#booking">How long can I stay?</Link>
+            <Link href="/faq#how-long">How long can I stay?</Link>
           </li>
         </ul>
       </div>

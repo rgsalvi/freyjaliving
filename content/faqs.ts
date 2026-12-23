@@ -9,7 +9,8 @@ import {
 import { site } from "./site";
 import { cancellationTerms, checkIn, checkOut, drugsPolicy } from "./policies";
 
-export type Faq = { question: string; answer: string[] };
+/** Give a question an `id` when a link elsewhere on the site points to it. */
+export type Faq = { id?: string; question: string; answer: string[] };
 export type FaqGroup = { id: string; title: string; faqs: Faq[] };
 
 export const faqGroups: FaqGroup[] = [
@@ -18,6 +19,7 @@ export const faqGroups: FaqGroup[] = [
     title: "Is Freyja right for me?",
     faqs: [
       {
+        id: "who-freyja-is-for",
         question: "Who is Freyja for?",
         answer: [
           "Independent working women who want to live and work somewhere different for a while. You might be employed, self-employed, running a business or doing creative work.",
@@ -111,6 +113,7 @@ export const faqGroups: FaqGroup[] = [
         ],
       },
       {
+        id: "getting-around",
         question: "How can I get around?",
         answer: [
           "We keep low-speed e-bikes and helmets for local roads, and they are free for you to use. When you would rather not ride, we can help you hire a car and driver. That costs extra, so ask us for a price.",
@@ -124,6 +127,7 @@ export const faqGroups: FaqGroup[] = [
     title: "How do dates and booking work?",
     faqs: [
       {
+        id: "how-long",
         question: "How long can I stay?",
         answer: [
           `The minimum stay is ${minimumNights} nights. Beyond that it is up to you, for a few weeks or longer.`,
