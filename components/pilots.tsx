@@ -16,8 +16,7 @@ export function Pilots() {
           <p>
             Our pilots are local women who know these roads, the quiet turnings
             and the places worth stopping for. You won’t need to ride or drive.
-            It’s women taking women where they want to go, and our own small
-            version of Freyja’s chariot.
+            It’s women taking women where they want to go.
           </p>
         </div>
         <dl className="pilots-facts">
@@ -39,6 +38,10 @@ export function Pilots() {
         <Link href="/living-with-us#explore" className="text-link">
           How the rides will work
         </Link>
+        <p className="pilots-close">
+          Every goddess needs a chariot. Yours has two wheels, and a woman who
+          knows the way.
+        </p>
       </div>
     </section>
   );

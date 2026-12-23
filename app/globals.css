@@ -1388,6 +1388,14 @@ li:nth-child(4n + 3) > .portrait {
   margin-top: 0.75rem;
 }
 
+.pilots-close {
+  max-width: 24ch;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  font: 400 clamp(2.125rem, 1.3rem + 2.9vw, 3.875rem) / 1.1 var(--display);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
 @media (min-width: 56.25rem) {
   .pilots-text {
     grid-template-columns: 1fr 1fr;
