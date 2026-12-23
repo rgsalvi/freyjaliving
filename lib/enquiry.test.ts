@@ -66,14 +66,14 @@ describe("stay enquiries", () => {
     [{ home: "hotel" }, "home"],
     [{ arrival: "2027-01-14" }, "arrival"],
     [{ home: "enso-villa", women: "3", stay: "room" }, "stay"],
-    [{ home: "enso-villa", arrival: "2027-01-31" }, "arrival"],
+    [{ home: "enso-villa", arrival: "2027-02-28" }, "arrival"],
     [{ home: "enso-villa", women: "11", stay: "whole" }, "women"],
     [{ home: "enso-villa", women: "5", stay: "ground-floor" }, "stay"],
     [
-      { home: "enso-villa", stay: "first-floor", arrival: "2027-03-31" },
+      { home: "enso-villa", stay: "first-floor", arrival: "2027-04-30" },
       "arrival",
     ],
-    [{ home: "enso-villa", stay: "whole", arrival: "2027-03-31" }, "arrival"],
+    [{ home: "enso-villa", stay: "whole", arrival: "2027-04-30" }, "arrival"],
     [{ stay: "ground-floor" }, "stay"],
     [{ womenOnly: "" }, "womenOnly"],
   ])("refuses %o", (changes, field) => {
@@ -92,9 +92,9 @@ it("refuses arrivals before the home opens", () => {
 });
 
 it.each([
-  ["ground-floor", "4", "2027-02-01"],
-  ["first-floor", "6", "2027-04-01"],
-  ["whole", "10", "2027-04-01"],
+  ["ground-floor", "4", "2027-03-01"],
+  ["first-floor", "6", "2027-05-01"],
+  ["whole", "10", "2027-05-01"],
 ])(
   "accepts a full %s of Enso Villa from its opening day",
   (type, women, arrival) => {
@@ -121,7 +121,7 @@ it("names the home in the email", () => {
       home: "enso-villa",
       women: "2",
       stay: "room",
-      arrival: "2027-02-01",
+      arrival: "2027-03-01",
     }),
     today,
   );

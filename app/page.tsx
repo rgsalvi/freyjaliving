@@ -4,7 +4,7 @@ import { Closing } from "@/components/closing";
 import { MilestoneGift } from "@/components/milestone-gift";
 import { Photo } from "@/components/photo";
 import { StayExplorer } from "@/components/stay-explorer";
-import { ensoVilla, marigold } from "@/content/homes";
+import { ensoVilla, firstFloorOpening, marigold } from "@/content/homes";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 
@@ -43,8 +43,7 @@ export default function HomePage() {
             </Link>
           </div>
           <p className="hero-status">
-            Women-only workcation stays. Take a bed, a room or a whole
-            home.
+            Women-only workcation stays. Take a bed, a room or a whole home.
             {site.status === "opening-soon" &&
               ` We open ${marigold.opening.when}.`}
           </p>
@@ -134,10 +133,10 @@ export default function HomePage() {
             </p>
             <p>
               We have two homes in the village. Marigold is an apartment with
-              two shared bedrooms, opening {marigold.opening.when}. Enso
-              Villa opens its ground floor {ensoVilla.opening.when} and its
-              first floor in April. Both come with the same care,
-              and with ample parking for bikes and a car.
+              two shared bedrooms, opening {marigold.opening.when}. Enso Villa
+              opens its ground floor {ensoVilla.opening.when} and its first
+              floor {firstFloorOpening.when}. Both come with the same care, and
+              with ample parking for bikes and a car.
             </p>
             <div className="actions">
               <Link href="/homes" className="button">
@@ -152,8 +151,9 @@ export default function HomePage() {
         <div className="section-head">
           <h2>A little space of your own. Or a whole home.</h2>
           <p>
-            You can book a bed, a room or the whole place in both homes, or one floor of Enso Villa. Choose one
-            to see what would be yours in Marigold, and what you’d share.
+            You can book a bed, a room or the whole place in both homes, or one
+            floor of Enso Villa. Choose one to see what would be yours in
+            Marigold, and what you’d share.
           </p>
         </div>
         <StayExplorer />
@@ -164,14 +164,13 @@ export default function HomePage() {
           <div className="little-things-text">
             <h2>Some things are worth being looked after for.</h2>
             <p className="lead">
-              There’s something lovely about having your first cup of tea brought
-              to you. At Freyja, the little things matter.
+              There’s something lovely about having your first cup of tea
+              brought to you. At Freyja, the little things matter.
             </p>
             <p>
               A chef every morning, with breakfast included. Your washing done
-              every week.
-              Fresh 300-thread-count linen, and a home that’s tidied every day
-              while you get on with yours.
+              every week. Fresh 300-thread-count linen, and a home that’s tidied
+              every day while you get on with yours.
             </p>
             <Link href="/living-with-us#rituals" className="text-link">
               The little rituals
@@ -219,9 +218,9 @@ export default function HomePage() {
           <h2>Go at your own pace.</h2>
           <p className="lead">Make Goa yours, one little road at a time.</p>
           <p>
-            There are low-speed e-bikes and helmets at both homes for quiet local
-            roads, free to use while you stay. When you’d rather be driven, we’ll help you arrange a
-            car with a police-verified driver.
+            There are low-speed e-bikes and helmets at both homes for quiet
+            local roads, free to use while you stay. When you’d rather be
+            driven, we’ll help you arrange a car with a police-verified driver.
           </p>
           <Link href="/living-with-us#explore" className="text-link">
             Getting around

@@ -1,5 +1,6 @@
 import {
   ensoVilla,
+  firstFloorOpening,
   marigold,
   minimumNights,
   rateText,
@@ -43,7 +44,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is the difference between your two homes?",
         answer: [
-          `Both are in Siolim, and both have shared bedrooms and the same services. Marigold is an apartment with two bedrooms for up to four women, and opens ${marigold.opening.when}. Enso Villa has two floors. The ground floor opens ${ensoVilla.opening.when} with two bedrooms, and the first floor in April 2027 with three more, which makes room for ten women in all.`,
+          `Both are in Siolim, and both have shared bedrooms and the same services. Marigold is an apartment with two bedrooms for up to four women, and opens ${marigold.opening.when}. Enso Villa has two floors. The ground floor opens ${ensoVilla.opening.when} with two bedrooms, and the first floor ${firstFloorOpening.when} with three more, which makes room for ten women in all.`,
         ],
       },
       {
@@ -59,7 +60,7 @@ export const faqGroups: FaqGroup[] = [
           "What is the difference between a bed, a room and a whole home?",
         answer: [
           "A bed is your own twin bed in a bedroom shared with one other woman. A room is the entire bedroom, with nobody else sleeping in it. A whole home is every room in Marigold or Enso Villa, for you or your group of women.",
-          "At Enso Villa you can also book one floor. The ground floor sleeps four, from February 2027. The first floor sleeps six, from April 2027. The entire villa sleeps ten, once both floors are open.",
+          `At Enso Villa you can also book one floor. The ground floor sleeps four, from ${ensoVilla.opening.date}. The first floor sleeps six, from ${firstFloorOpening.date}. The entire villa sleeps ten, also from ${firstFloorOpening.date}.`,
         ],
       },
     ],
