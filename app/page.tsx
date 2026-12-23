@@ -3,9 +3,11 @@ import Link from "next/link";
 import { Closing } from "@/components/closing";
 import { MilestoneGift } from "@/components/milestone-gift";
 import { Photo } from "@/components/photo";
+import { Portrait } from "@/components/portrait";
 import { StayExplorer } from "@/components/stay-explorer";
 import { ensoVilla, firstFloorOpening, marigold } from "@/content/homes";
 import { site } from "@/content/site";
+import { team } from "@/content/women";
 import { siteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -211,6 +213,24 @@ export default function HomePage() {
           sizes="(min-width: 900px) 34vw, 80vw"
           className="company-wide"
         />
+      </section>
+
+      <section className="women-preview wrap">
+        <div className="women-preview-head">
+          <h2>Meet the women of Freyja.</h2>
+          <Link href="/women-of-freyja" className="text-link">
+            Get to know the team
+          </Link>
+        </div>
+        <ul>
+          {team.map((woman) => (
+            <li key={woman.name}>
+              <Portrait woman={woman} sizes="(min-width: 900px) 22vw, 45vw" />
+              <h3>{woman.name}</h3>
+              <p>{woman.line}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="pace wrap">
