@@ -7,7 +7,7 @@ import { Photo } from "@/components/photo";
 export const metadata: Metadata = {
   title: "Living With Us",
   description:
-    "What a stay with Freyja is like: a desk of your own, reliable internet and power, daily housekeeping, morning tea, a place to get ready and support when you need it.",
+    "What a stay with Freyja is like: a desk of your own, reliable internet and power, daily housekeeping, breakfast every morning, a place to get ready and support when you need it.",
   alternates: { canonical: "/living-with-us" },
 };
 
@@ -18,7 +18,7 @@ export default function LivingPage() {
         <h1>Room for your work. Room for yourself.</h1>
         <p className="lead">
           This is the everyday life we’re preparing in Siolim. We’ll confirm
-          hours, limits and any extra charges here before bookings open.
+          the finer points, such as service hours, before bookings open.
         </p>
         <nav className="page-nav" aria-label="On this page">
           <a href="#work">Work</a>
@@ -46,7 +46,9 @@ export default function LivingPage() {
           <p>
             The Wi-Fi is fast, and there’s a second connection standing by. If
             one drops, the other takes over. When the power goes, as it
-            sometimes does in Goa, the backup covers the home.
+            sometimes does in Goa, the backup runs the whole home except the air
+            conditioning and refrigerators. The Wi-Fi and every power socket
+            keep working.
           </p>
           <p>
             A concierge is there through the day, so a missing cable or a parcel
@@ -60,18 +62,20 @@ export default function LivingPage() {
           <div>
             <h2>Let us take care of the little things.</h2>
             <p>
-              Your first cup of tea. Already taken care of. A morning chef is
-              there on request, and the kitchen is kept in order around you.
+              Your first cup of tea. Already taken care of. A chef is
+              here every morning, breakfast is included, and the kitchen is kept
+              in order around you.
             </p>
             <ul className="plain-list">
+              <li>Breakfast every morning</li>
               <li>Housekeeping every day</li>
               <li>Washing done every week (dry cleaning isn’t included)</li>
               <li>300-thread-count linen</li>
               <li>A serviced kitchen</li>
             </ul>
             <p>
-              Meals aren’t part of every stay. We’ll set out what the chef can
-              make, and what it costs, before you book.
+              If you’d like the chef to make other meals,{" "}
+              <Link href="/contact">ask us</Link>.
             </p>
           </div>
           <Photo
@@ -119,7 +123,7 @@ export default function LivingPage() {
           </p>
           <ul className="plain-list">
             <li>A concierge during the day</li>
-            <li>An SOS contact at night</li>
+            <li>An SOS contact all night, every night</li>
             <li>Video doorbells</li>
             <li>Police-verified drivers, when you’d like a car</li>
           </ul>
@@ -135,13 +139,13 @@ export default function LivingPage() {
           <div>
             <h2>The freedom to go where you want.</h2>
             <p>
-              We’re planning low-speed e-bikes for the quiet roads nearby, with
-              a helmet for every ride. For an evening out, or a day further
+              There are low-speed e-bikes for the quiet roads nearby, with a
+              helmet for every ride. They’re free to use while you stay. For an evening out, or a day further
               away, we can arrange a car and a driver.
             </p>
             <p>
-              We’ll publish prices, availability and the rules for riding once
-              the bikes have arrived and been checked.
+              We’ll publish the rules for riding, and what it costs to hire
+              a car and driver, before bookings open.
             </p>
             <Link href="/faq#inclusions" className="text-link">
               More about getting around

@@ -12,9 +12,17 @@ The website for Freyja Living, built with Next.js for hosting on Vercel.
 | `RESEND_API_KEY` | Sends the enquiry forms by email. Create a key at [resend.com](https://resend.com). |
 | `ENQUIRY_TO_EMAIL` | Optional. Sends enquiries somewhere other than the email address in `content/site.ts`. |
 | `ENQUIRY_FROM_EMAIL` | The sender, such as `Freyja Living <hello@your-domain>`. The domain must be verified in Resend. Without this, Resend's test sender is used, which only delivers to the address that owns the Resend account. |
-| `NEXT_PUBLIC_SITE_URL` | The final address, such as `https://your-domain`. Search engines are told not to index the site until this is set. |
+| `NEXT_PUBLIC_SITE_URL` | Optional. Overrides the main address, which is otherwise the shortest domain connected in Vercel. |
 
 Every page works without these. The forms then tell visitors that their message was not sent, and offer WhatsApp and email instead.
+
+### Domains
+
+`freyja.living` is the main address and `freyjaliving.com` redirects to it.
+
+1. In the Vercel project, open **Domains** and add both. Vercel shows the DNS records to add where each domain was bought.
+2. Select **Edit** on `freyjaliving.com` and set **Redirect to** to `freyja.living`.
+3. Redeploy. The site then uses `freyja.living` in its links and lets search engines index it. Until then, it asks them not to.
 
 ## Changing the content
 

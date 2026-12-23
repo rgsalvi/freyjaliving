@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import {
   isStayType,
+  minimumNights,
   siolim,
   stayOption,
   type StayType,
@@ -13,6 +14,7 @@ import { site } from "@/content/site";
 import {
   addDays,
   capacityProblem,
+  lengthProblem,
   nightsBetween,
   parseDate,
 } from "@/lib/enquiry";
@@ -20,9 +22,9 @@ import { EnquiryForm, Field, FieldError, PersonFields } from "./enquiry-form";
 import { StayMap } from "./stay-map";
 
 const lengths = [
-  { nights: 3, label: "3 nights" },
   { nights: 7, label: "A week" },
   { nights: 14, label: "Two weeks" },
+  { nights: 21, label: "Three weeks" },
   { nights: 28, label: "Four weeks" },
 ];
 
@@ -100,7 +102,7 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
   const today = useToday();
 
   const nights = nightsBetween(arrival, departure);
-  const hasStay = nights !== null && nights > 0;
+  const hasStay = nights !== null && nights >= minimumNights;
   const option = stayOption(stay);
 
   return (
@@ -129,7 +131,8 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
             <fieldset className="form-part">
               <legend>When would you like to come?</legend>
               <p className="field-hint">
-                Leave this blank if you haven’t decided.
+                Stays are {minimumNights} nights or longer. Leave this blank if
+                you haven’t decided.
               </p>
               <div className="field-pair">
                 <Field name="arrival" label="Arriving" error={errors.arrival}>
@@ -150,12 +153,20 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
                     />
                   )}
                 </Field>
-                <Field name="departure" label="Leaving" error={errors.departure}>
+                <Field
+                  name="departure"
+                  label="Leaving"
+                  error={
+                    departure && nights !== null
+                      ? (lengthProblem(arrival, departure) ?? undefined)
+                      : errors.departure
+                  }
+                >
                   {(props) => (
                     <input
                       {...props}
                       type="date"
-                      min={addDays(arrival, 1) || today}
+                      min={addDays(arrival, minimumNights) || today}
                       value={departure}
                       onChange={(event) => setDeparture(event.target.value)}
                     />
@@ -260,7 +271,7 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
             <dt>Dates</dt>
             <dd>
               {hasStay
-                ? `${formatDate(arrival)} to ${formatDate(departure)}, ${nights} ${nights === 1 ? "night" : "nights"}`
+                ? `${formatDate(arrival)} to ${formatDate(departure)}, ${nights} nights`
                 : "Not decided yet"}
             </dd>
           </div>
@@ -275,7 +286,7 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
           <div>
             <dt>Rate</dt>
             <dd>
-              {option.basis}. We’ll publish nightly, weekly and monthly rates
+              {option.basis}. We’ll publish weekly and monthly rates
               before bookings open.
             </dd>
           </div>

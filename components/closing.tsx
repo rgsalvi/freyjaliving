@@ -8,7 +8,7 @@ export function Closing() {
         <div>
           <h2>Ready to make yourself at home?</h2>
           <p>
-            Come for a few days, stay for a few weeks, or make Siolim your home
+            Come for a week, stay for a few, or make Siolim your home
             away from home for a while.
           </p>
           <div className="actions">

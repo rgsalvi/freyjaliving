@@ -45,7 +45,7 @@ export default function FreyjaWayPage() {
           <p>
             Your work comes with you because it matters to you. So there’s a
             desk that’s yours for the whole stay, internet with a second line
-            behind it, and power that stays on when the street goes dark.
+            behind it, and power that keeps you working when the street goes dark.
           </p>
           <p>
             If something gets in the way of your day, there’s someone to ask.
@@ -60,7 +60,7 @@ export default function FreyjaWayPage() {
             <h2>The joy of being looked after.</h2>
             <p>
               Fresh linen. A mirror and a basin that nobody else is waiting for.
-              Morning tea, made for you. Rooms that are tidied every day, and
+              Morning tea and breakfast, made for you. Rooms that are tidied every day, and
               washing that comes back clean every week.
             </p>
             <p>
