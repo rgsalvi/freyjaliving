@@ -123,14 +123,19 @@ export const ensoVilla: Home = {
         "One large bathroom, shared by the four women on this floor. It has two WCs and two rain showers, each separately enclosed with a lock.",
     },
     {
-      name: "A vanity of your own",
+      name: "A vanity each on the ground floor",
       detail:
-        "There are four in the ground-floor bathroom, one for each guest. A mirror, a basin and a little space just for you, even when the floor is full.",
+        "On the ground floor there are four, one for each guest. A mirror, a basin and a little space just for you, even when the floor is full.",
     },
     {
       name: "The first floor",
       detail:
         "Three more bedrooms, opening in April 2027. That makes room for ten women in all.",
+    },
+    {
+      name: "The first-floor bathroom",
+      detail:
+        "One large bathroom, shared by up to six women. It has two WCs, two showers and four vanity stations, so you share those too when the floor is full.",
     },
     {
       name: "Twin beds",
