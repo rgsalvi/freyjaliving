@@ -48,7 +48,7 @@ export function StayMap({ stay }: { stay: StayOption }) {
       <section className="stay-map-wide">
         <h3>For the whole apartment</h3>
         <ul className="three">
-          <Space name="Work area" access={common} />
+          <Space name="Work table" access={common} />
           <Space name="Living room" access={common} />
           <Space name="Kitchen" access={common} />
         </ul>

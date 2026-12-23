@@ -61,7 +61,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What are the bathrooms like?",
         answer: [
-          "Marigold has two bathrooms, and one of them is attached to the master bedroom. If that matters to you, tell us when you get in touch.",
+          "Marigold has two bathrooms, and one of them is attached to the master bedroom. The standard bedroom doesn’t have its own. If that matters to you, tell us when you get in touch.",
           "The ground floor of Enso Villa has one large bathroom, shared by up to four women and not attached to a bedroom. It has two WCs and two rain showers, each separately enclosed with a lock, and four vanities, so every guest has a mirror and a basin of her own.",
           "The first floor also has one large bathroom, shared by up to six women. It has two WCs, two showers and four vanity stations, so the vanities are shared when the floor is full.",
         ],
@@ -83,7 +83,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is the internet and work setup?",
         answer: [
-          "Both homes have dedicated work areas, with charging docks and good lamps. At Marigold, guests share one and use it as they need it. At Enso Villa, there is a desk for each of you. The Wi-Fi is fast, with a second connection ready if the first one drops.",
+          "Both homes have dedicated work areas, with charging docks and good lamps. At Marigold, the master bedroom has two desks, and there is a long work table for two in the living area. Guests in the standard bedroom get first call on it. At Enso Villa, there is a desk for each of you. The Wi-Fi is fast, with a second connection ready if the first one drops.",
           "Backup power covers the whole property except the air conditioning and refrigerators. In a power cut, the Wi-Fi and every socket keep working, so your laptop does too.",
         ],
       },

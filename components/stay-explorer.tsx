@@ -46,7 +46,7 @@ export function StayExplorer() {
         <figcaption>
           This shows what you would share in Marigold, not the layout of the
           rooms. There are two bathrooms, one of them attached to the master
-          bedroom.
+          bedroom, which also has two desks.
         </figcaption>
       </figure>
     </div>
