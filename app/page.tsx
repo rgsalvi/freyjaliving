@@ -46,7 +46,7 @@ export default function HomePage() {
             Women-only workcation stays. Take a bed, a room or a whole
             home.
             {site.status === "opening-soon" &&
-              ` We open in ${marigold.opening.month}, so there is nothing to pay yet.`}
+              ` We open ${marigold.opening.when}, so there is nothing to pay yet.`}
           </p>
         </div>
         <Photo
@@ -134,8 +134,8 @@ export default function HomePage() {
             </p>
             <p>
               We have two homes in the village. Marigold is an apartment with
-              two shared bedrooms, opening in {marigold.opening.month}. Enso
-              Villa opens its ground floor in {ensoVilla.opening.month} and its
+              two shared bedrooms, opening {marigold.opening.when}. Enso
+              Villa opens its ground floor {ensoVilla.opening.when} and its
               first floor in April. Both come with the same care,
               and with ample parking for bikes and a car.
             </p>
@@ -152,7 +152,7 @@ export default function HomePage() {
         <div className="section-head">
           <h2>A little space of your own. Or a whole home.</h2>
           <p>
-            You can book a bed, a room or the whole place in both homes. Choose one
+            You can book a bed, a room or the whole place in both homes, or one floor of Enso Villa. Choose one
             to see what would be yours in Marigold, and what you’d share.
           </p>
         </div>

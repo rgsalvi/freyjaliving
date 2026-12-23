@@ -19,7 +19,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Can I come on my own?",
         answer: [
-          "Yes. In either home, you can reserve one twin bed in a shared bedroom, take a whole bedroom, or have the whole place to yourself.",
+          "Yes. In either home, you can reserve one twin bed in a shared bedroom, take a whole bedroom, or have the whole place to yourself. At Enso Villa, you can also take one floor.",
         ],
       },
       {
@@ -37,7 +37,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is the difference between your two homes?",
         answer: [
-          `Both are in Siolim, and both have shared bedrooms and the same services. Marigold is an apartment with two bedrooms for up to four women, and opens in ${marigold.opening.month}. Enso Villa has two floors. The ground floor opens in ${ensoVilla.opening.month} with two bedrooms, and the first floor in April 2027 with three more, which makes room for ten women in all.`,
+          `Both are in Siolim, and both have shared bedrooms and the same services. Marigold is an apartment with two bedrooms for up to four women, and opens ${marigold.opening.when}. Enso Villa has two floors. The ground floor opens ${ensoVilla.opening.when} with two bedrooms, and the first floor in April 2027 with three more, which makes room for ten women in all.`,
         ],
       },
       {
@@ -52,6 +52,7 @@ export const faqGroups: FaqGroup[] = [
         question: "What is the difference between a bed, a room and a whole home?",
         answer: [
           "A bed is your own twin bed in a bedroom shared with one other woman. A room is the entire bedroom, with nobody else sleeping in it. A whole home is every room in Marigold or Enso Villa, for you or your group of women.",
+          "At Enso Villa you can also book one floor. The ground floor sleeps four, from February 2027. The first floor sleeps six, from April 2027. The entire villa sleeps ten, once both floors are open.",
         ],
       },
     ],
@@ -125,7 +126,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Can I book now?",
         answer: [
-          `Not yet. Marigold opens in ${marigold.opening.month} and Enso Villa in ${ensoVilla.opening.month}. Until bookings start, you can register your interest with the dates and space you have in mind. It costs nothing and commits you to nothing.`,
+          `Not yet. Marigold opens ${marigold.opening.when} and Enso Villa ${ensoVilla.opening.when}. Until bookings start, you can register your interest with the dates and space you have in mind. It costs nothing and commits you to nothing.`,
         ],
       },
       {

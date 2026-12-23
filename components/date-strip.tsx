@@ -1,5 +1,10 @@
 import Form from "next/form";
-import { minimumNights, type Home } from "@/content/homes";
+import {
+  maxWomen,
+  minimumNights,
+  womenLabels,
+  type Home,
+} from "@/content/homes";
 
 /** Carries dates, group size and space across to the booking page. */
 export function DateStrip({ home }: { home: Home }) {
@@ -8,7 +13,9 @@ export function DateStrip({ home }: { home: Home }) {
       <input type="hidden" name="home" value={home.slug} />
       <div className="field">
         <label htmlFor="strip-arrival">Arriving</label>
-        <input id="strip-arrival" name="arrival"
+        <input
+          id="strip-arrival"
+          name="arrival"
           type="date"
           min={home.opening.earliestArrival}
         />
@@ -20,15 +27,20 @@ export function DateStrip({ home }: { home: Home }) {
       <div className="field">
         <label htmlFor="strip-women">Women</label>
         <select id="strip-women" name="women" defaultValue="1">
-          <option value="1">One</option>
-          <option value="2">Two</option>
-          <option value="3">Three</option>
-          <option value="4">Four</option>
+          {womenLabels.slice(0, maxWomen(home)).map((label, index) => (
+            <option key={label} value={index + 1}>
+              {label}
+            </option>
+          ))}
         </select>
       </div>
       <div className="field">
         <label htmlFor="strip-stay">Space</label>
-        <select id="strip-stay" name="stay" defaultValue={home.stayOptions[0].type}>
+        <select
+          id="strip-stay"
+          name="stay"
+          defaultValue={home.stayOptions[0].type}
+        >
           {home.stayOptions.map((option) => (
             <option key={option.type} value={option.type}>
               {option.name}
@@ -40,7 +52,8 @@ export function DateStrip({ home }: { home: Home }) {
         Plan this stay
       </button>
       <p className="date-strip-note">
-        Opening {home.opening.month}. Stays are {minimumNights} nights or longer.
+        Opening {home.opening.date}. Stays are {minimumNights} nights or
+        longer.
       </p>
     </Form>
   );

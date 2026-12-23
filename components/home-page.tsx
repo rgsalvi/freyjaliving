@@ -12,7 +12,7 @@ export function homeMetadata(home: Home): Metadata {
     title: {
       absolute: `${home.name} | Women-only Workcation Home in Goa | Freyja Living`,
     },
-    description: `${home.intro} In Siolim, Goa. Opening ${home.opening.month}.`,
+    description: `${home.intro} In Siolim, Goa. Opening ${home.opening.date}.`,
     alternates: { canonical: `/homes/${home.slug}` },
   };
 }
@@ -26,7 +26,7 @@ export function HomePage({ home }: { home: Home }) {
           <p className="lead">{home.intro}</p>
           <p>
             {home.status === "opening-soon" &&
-              `Opening in ${home.opening.month}. `}
+              `Opening ${home.opening.when}. `}
             Photographs of every room will appear here as soon as they’re ready.
           </p>
         </div>
@@ -48,7 +48,7 @@ export function HomePage({ home }: { home: Home }) {
         <div className="split-list-head">
           <h2>What’s in {home.name}</h2>
           {home.status === "opening-soon" && (
-            <p>As planned for {home.opening.month}.</p>
+            <p>As planned for {home.opening.date}.</p>
           )}
         </div>
         <dl className="ruled-list">
@@ -75,7 +75,7 @@ export function HomePage({ home }: { home: Home }) {
       ) : (
         <section className="wrap split-list">
           <div className="split-list-head">
-            <h2>A bed, a room, or a home to yourself.</h2>
+            <h2>A bed, a room, a floor, or the entire villa.</h2>
           </div>
           <dl className="ruled-list">
             {home.stayOptions.map((option) => (
