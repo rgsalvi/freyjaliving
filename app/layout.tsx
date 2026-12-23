@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { MobileCta } from "@/components/mobile-cta";
 import { SweepShapes } from "@/components/photo";
-import { apartment } from "@/content/homes";
+import { marigold } from "@/content/homes";
 import { site } from "@/content/site";
 import { isIndexable, siteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -23,7 +23,7 @@ const body = Hanken_Grotesk({
 const title = "Freyja Living | Workcation Homes for Women in Siolim, Goa";
 const description =
   "Thoughtfully serviced homes for women who want to live, work and explore on their own terms. Reserve a bed, a room or a whole home. Opening in Siolim, Goa, from " +
-  `${apartment.opening.month}.`;
+  `${marigold.opening.month}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

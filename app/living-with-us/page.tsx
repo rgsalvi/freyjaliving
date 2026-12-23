@@ -93,7 +93,7 @@ export default function LivingPage() {
             <h3>What’s yours</h3>
             <p>
               A vanity station with your own mirror, your own basin and
-              somewhere to leave your things. The apartment has four of them,
+              somewhere to leave your things. Marigold has four of them,
               one for each woman, so nobody is waiting for you to finish. We’ll
               have a bathrobe ready for you too.
             </p>

@@ -13,9 +13,7 @@ export type StayOption = {
 
 export type Home = {
   slug: string;
-  /** How the home is named in a sentence, such as "the apartment". */
   name: string;
-  title: string;
   status: "opening-soon" | "open";
   opening: { month: string; earliestArrival: string };
   summary: string;
@@ -31,10 +29,9 @@ export type Home = {
 /** The shortest stay offered, in nights. */
 export const minimumNights = 7;
 
-export const apartment: Home = {
-  slug: "siolim-apartment",
-  name: "the apartment",
-  title: "The Siolim apartment",
+export const marigold: Home = {
+  slug: "marigold",
+  name: "Marigold",
   status: "opening-soon",
   opening: { month: "January 2027", earliestArrival: "2027-01-01" },
   summary:
@@ -69,7 +66,7 @@ export const apartment: Home = {
     },
   ],
   access:
-    "We’ll publish measurements for steps, doorways, parking and the bathrooms before the apartment opens.",
+    "We’ll publish measurements for steps, doorways, parking and the bathrooms before Marigold opens.",
   stayOptions: [
     {
       type: "bed",
@@ -107,21 +104,24 @@ export const apartment: Home = {
   photo: "goanHouse",
 };
 
-export const villa: Home = {
-  slug: "siolim-villa",
-  name: "the villa",
-  title: "The Siolim villa",
+export const ensoVilla: Home = {
+  slug: "enso-villa",
+  name: "Enso Villa",
   status: "opening-soon",
   opening: { month: "February 2027", earliestArrival: "2027-02-01" },
   summary:
-    "Two shared bedrooms for up to four women to begin with, and five bedrooms for up to ten by April 2027.",
+    "A villa on two floors. The ground floor opens first, with two shared bedrooms for up to four women. The first floor follows in April 2027, with three more.",
   intro:
-    "A villa for up to four women at first and ten by April 2027, with a desk for every guest and a team looking after the details.",
+    "A villa on two floors, for up to four women at first and ten from April 2027, with a desk for every guest and a team looking after the details.",
   spaces: [
     {
-      name: "Two bedrooms, then five",
+      name: "The ground floor",
+      detail: "Two bedrooms for up to four women, opening in February 2027.",
+    },
+    {
+      name: "The first floor",
       detail:
-        "We open with two bedrooms in February 2027. Three more join them by April 2027, which makes room for ten women.",
+        "Three more bedrooms, opening in April 2027. That makes room for ten women in all.",
     },
     {
       name: "Twin beds",
@@ -136,11 +136,11 @@ export const villa: Home = {
     {
       name: "The same service",
       detail:
-        "Breakfast every morning, daily housekeeping, weekly washing and e-bikes to use, just as in the apartment.",
+        "Breakfast every morning, daily housekeeping, weekly washing and e-bikes to use, just as in Marigold.",
     },
   ],
   access:
-    "We’ll publish measurements for steps, doorways, parking and the bathrooms before the villa opens.",
+    "We’ll publish measurements for steps, doorways, parking and the bathrooms before Enso Villa opens.",
   stayOptions: [
     {
       type: "bed",
@@ -177,7 +177,7 @@ export const villa: Home = {
 };
 
 /** In the order they open. */
-export const homes = [apartment, villa];
+export const homes = [marigold, ensoVilla];
 
 export function findHome(slug: unknown) {
   return homes.find((home) => home.slug === slug);

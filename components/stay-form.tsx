@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import {
-  apartment,
+  marigold,
   findHome,
   homes,
   minimumNights,
@@ -63,8 +63,8 @@ export type StayDefaults = {
 };
 
 const noChoices: StayDefaults = {
-  home: apartment,
-  stay: apartment.stayOptions[0],
+  home: marigold,
+  stay: marigold.stayOptions[0],
   women: 1,
   arrival: "",
   departure: "",
@@ -73,7 +73,7 @@ const noChoices: StayDefaults = {
 /** Starts the form from the choices carried in the page address. */
 export function StayFormFromAddress() {
   const params = useSearchParams();
-  const home = findHome(params.get("home")) ?? apartment;
+  const home = findHome(params.get("home")) ?? marigold;
   const stay = stayOption(home, params.get("stay")) ?? home.stayOptions[0];
   const women = Number(params.get("women"));
   const date = (name: string) => {
@@ -160,7 +160,7 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
                       );
                     }}
                   />
-                  <span className="stay-choice-name">{item.title}</span>
+                  <span className="stay-choice-name">{item.name}</span>
                   <span className="stay-choice-summary">
                     {item.status === "opening-soon" &&
                       `Opening ${item.opening.month}. `}
@@ -264,8 +264,8 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
               </div>
               <p className="field-hint">
                 Five or more of you?{" "}
-                <Link href="/contact">Ask us about the whole villa</Link>, which
-                has room for ten by April 2027.
+                <Link href="/contact">Ask us about the whole of Enso Villa</Link>,
+                which has room for ten from April 2027.
               </p>
               <FieldError name="women" error={errors.women} />
             </fieldset>
@@ -325,7 +325,7 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
         <dl>
           <div>
             <dt>Home</dt>
-            <dd>{home.title}</dd>
+            <dd>{home.name}</dd>
           </div>
           <div>
             <dt>Dates</dt>

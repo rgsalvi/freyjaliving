@@ -69,8 +69,7 @@ export function nightsBetween(arrival: string, departure: string) {
 }
 
 export function openingProblem(home: Home) {
-  const name = home.name.replace(/^t/, "T");
-  return `${name} opens in ${home.opening.month}. Choose a date from then on.`;
+  return `${home.name} opens in ${home.opening.month}. Choose a date from then on.`;
 }
 
 /** Explains why a stay is too short, or returns null. */
@@ -120,7 +119,7 @@ export function readEnquiry(form: FormData, today: string): Result {
   const home = findHome(form.get("home"));
   const stay = home && stayOption(home, form.get("stay"));
 
-  if (!home) errors.home = "Choose the apartment or the villa.";
+  if (!home) errors.home = "Choose Marigold or Enso Villa.";
   if (arrival && parseDate(arrival) === null) {
     errors.arrival = "Enter a full date.";
   } else if (home && arrival && arrival < home.opening.earliestArrival) {
@@ -174,7 +173,7 @@ export function enquiryEmail(enquiry: Enquiry) {
   const lines = [`Name: ${enquiry.name}`, `Contact: ${enquiry.contact}`];
   if (enquiry.home && enquiry.stay) {
     lines.push(
-      `Home: ${enquiry.home.title}`,
+      `Home: ${enquiry.home.name}`,
       `Space: ${enquiry.stay.name}`,
       `Women: ${enquiry.women}`,
       `Arrival: ${enquiry.arrival ?? "Not decided"}`,
