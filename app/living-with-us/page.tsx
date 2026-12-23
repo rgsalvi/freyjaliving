@@ -8,7 +8,7 @@ import { pilots } from "@/content/pilots";
 export const metadata: Metadata = {
   title: "Living With Us",
   description:
-    "What a stay with Freyja is like: a desk of your own, reliable internet and power, daily housekeeping, breakfast every morning, a place to get ready and support when you need it.",
+    "What a stay with Freyja is like: a proper place to work, reliable internet and power, daily housekeeping, breakfast every morning, a place to get ready and support when you need it.",
   alternates: { canonical: "/living-with-us" },
 };
 
@@ -39,9 +39,10 @@ export default function LivingPage() {
         <div>
           <h2>Good work deserves a good place to happen.</h2>
           <p>
-            Every guest has her own desk and a proper chair, for the whole of
-            her stay. You can leave your notebook open and find it where you
-            left it.
+            Every guest has a place to work, for the whole of her stay. At Enso
+            Villa, that’s a desk of your own. At Marigold, it’s a desk in the
+            master bedroom, or a seat at the dining table if you’re in the other
+            bedroom.
           </p>
           <p>
             The Wi-Fi is fast, and there’s a second connection standing by. If
@@ -92,8 +93,8 @@ export default function LivingPage() {
           <div>
             <h3>What’s yours</h3>
             <p>
-              Your own bed, and a desk that nobody else is waiting for. We’ll
-              have a bathrobe ready for you too.
+              Your own bed, and a place to work that nobody else is waiting for.
+              We’ll have a bathrobe ready for you too.
             </p>
           </div>
           <div>

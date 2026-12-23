@@ -218,7 +218,7 @@ export async function emailConfirmation(booking: Booking) {
         : []),
       {
         type: "text",
-        text: `Your stay at ${home} is booked, and we look forward to welcoming you. There’ll be a desk of your own to work at, breakfast every morning, and good company when you want it.`,
+        text: `Your stay at ${home} is booked, and we look forward to welcoming you. There’ll be a place for you to work, breakfast every morning, and good company when you want it.`,
       },
       stay(
         booking,
@@ -249,7 +249,7 @@ export async function emailConfirmation(booking: Booking) {
           },
           {
             title: "What to leave at home",
-            text: "Your bathrobe. We’ll have one ready for you, along with fresh linen and a proper desk chair.",
+            text: "Your bathrobe. We’ll have one ready for you, along with fresh linen.",
           },
           { title: "If your plans change", text: refundPromise(booking) },
         ],

@@ -94,10 +94,10 @@ export default function HomePage() {
           </div>
           <dl className="ruled-list">
             <div>
-              <dt>A desk of your own</dt>
+              <dt>A proper place to work</dt>
               <dd>
-                A proper desk and chair for every guest, so you never work from
-                your bed or wait for a seat.
+                A desk or a seat at the table for every guest, depending on the
+                home and the room, so you never have to work from your bed.
               </dd>
             </div>
             <div>
