@@ -4,12 +4,12 @@ import { Closing } from "@/components/closing";
 import { DateStrip } from "@/components/date-strip";
 import { Photo } from "@/components/photo";
 import { StayExplorer } from "@/components/stay-explorer";
-import { minimumNights } from "@/content/homes";
+import { minimumNights, opening } from "@/content/homes";
 
 export const metadata: Metadata = {
   title: { absolute: "Freyja Living Siolim | Women-only Workcation Home in Goa" },
   description:
-    "A ground-floor, two-bedroom serviced apartment for working women in Siolim, Goa. Stay in a bed, a room or the whole apartment. Opening soon.",
+    `A ground-floor, two-bedroom serviced apartment for working women in Siolim, Goa. Stay in a bed, a room or the whole apartment. Opening ${opening.month}.`,
   alternates: { canonical: "/homes/siolim-goa" },
 };
 
@@ -24,7 +24,7 @@ export default function SiolimPage() {
             room to unwind and a team looking after the details.
           </p>
           <p>
-            We’re getting it ready now. Photographs of every room will appear
+            We’re opening in {opening.month}. Photographs of every room will appear
             here as soon as they’re finished, and not before.
           </p>
         </div>
@@ -45,7 +45,7 @@ export default function SiolimPage() {
       <section className="wrap split-list">
         <div className="split-list-head">
           <h2>What’s in the apartment</h2>
-          <p>As planned for our opening.</p>
+          <p>As planned for our opening in {opening.month}.</p>
         </div>
         <dl className="ruled-list">
           <div>

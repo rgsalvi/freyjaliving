@@ -12,6 +12,9 @@ export type StayOption = {
 /** The shortest stay offered, in nights. */
 export const minimumNights = 7;
 
+/** When the first home opens. Arrivals before the date are refused. */
+export const opening = { month: "January 2027", earliestArrival: "2027-01-01" };
+
 export type Home = {
   slug: string;
   name: string;
