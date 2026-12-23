@@ -33,7 +33,6 @@ export function HomePage({ home }: { home: Home }) {
           ratio="1 / 1"
           shape="sweep-left"
           sizes="(min-width: 900px) 44vw, 100vw"
-          caption={`A view of Goa, not ${home.name}`}
           priority
         />
       </section>
@@ -125,10 +124,9 @@ export function HomePage({ home }: { home: Home }) {
             </p>
           </div>
           <Photo
-            name={home.photo === "palmRoad" ? "goanHouse" : "palmRoad"}
+            name={home.photo === "palmRoad" ? "siolimRiver" : "palmRoad"}
             ratio="4 / 5"
             sizes="(min-width: 900px) 42vw, 100vw"
-            caption="Elsewhere in Goa"
           />
         </div>
       </section>

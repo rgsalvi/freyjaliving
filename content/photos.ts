@@ -69,11 +69,12 @@ export const photos = {
     creator: "Rishu Bhosale",
     source: `${pexels}/woman-walking-on-sunlit-palm-lined-street-in-goa-35646187/`,
   },
-  goanHouse: {
-    file: "goan-house.jpg",
-    alt: "A palm tree beside a cream building with a tiled roof in Goa",
-    creator: "thel0stkidd",
-    source: `${pexels}/tropical-architecture-with-palm-trees-in-goa-31944994/`,
+  siolimRiver: {
+    file: "siolim-river.jpg",
+    alt: "Blue boats on the river in Siolim, beside green banks and a tall palm",
+    creator: "Elridge",
+    source: `${pexels}/tranquil-river-scene-with-boats-in-siolim-goa-33064602/`,
+    focus: "82% 50%",
   },
 } satisfies Record<string, Photo>;
 
