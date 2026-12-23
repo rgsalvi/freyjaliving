@@ -14,8 +14,8 @@ const ctaLabels: Record<SiteStatus, string> = {
 
 export const site = {
   name: "Freyja Living",
-  /** The main address. Other domains redirect to it in Vercel. */
-  domain: "freyjaliving.com",
+  /** The main address. Other domains redirect to it (next.config.ts). */
+  domain: "www.freyjaliving.com",
   status: status as SiteStatus,
   cta: ctaLabels[status],
   /** Set to true once the gift's terms, supply and helmet safety are approved. */
