@@ -43,7 +43,7 @@ export function HomePage({ home }: { home: Home }) {
 
       {home.gallery && (
         <section
-          className="wrap home-gallery"
+          className={`wrap home-gallery ${home.gallery.length === 4 ? "home-gallery-wide" : ""}`}
           aria-label={`Inside ${home.name}`}
         >
           {home.gallery.map((name, index) => (
@@ -51,7 +51,7 @@ export function HomePage({ home }: { home: Home }) {
               key={name}
               name={name}
               sizes={
-                index === 0
+                index === 0 && home.gallery?.length === 3
                   ? "(min-width: 900px) 40vw, 100vw"
                   : "(min-width: 900px) 50vw, 100vw"
               }

@@ -48,7 +48,7 @@ export function StayMap({ stay }: { stay: StayOption }) {
       <section className="stay-map-wide">
         <h3>One for each woman</h3>
         <ul className="four">
-          {each("Desk", 0, 4)}
+          {each("Place to work", 0, 4)}
         </ul>
       </section>
       <section className="stay-map-wide">

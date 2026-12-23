@@ -48,8 +48,13 @@ export type Home = {
   /** Shows the diagram of what is shared, which is drawn for the apartment. */
   hasStayMap: boolean;
   photo: PhotoName;
-  /** An upright picture, then two wide ones. All must show this home. */
-  gallery?: [PhotoName, PhotoName, PhotoName];
+  /**
+   * Three pictures (an upright one, then two wide ones) or four wide ones. All
+   * must show this home.
+   */
+  gallery?:
+    | [PhotoName, PhotoName, PhotoName]
+    | [PhotoName, PhotoName, PhotoName, PhotoName];
   neighbourhoodPhoto: PhotoName;
 };
 
@@ -85,9 +90,9 @@ export const marigold: Home = {
         "Room for bikes and a car, which you can’t count on everywhere in Goa.",
     },
     {
-      name: "Four desks",
+      name: "A place to work for each of you",
       detail:
-        "One for each woman, two in the master bedroom and two in the shared living space. The Wi-Fi and sockets keep working in a power cut.",
+        "The master bedroom has two desks. If you’re in the other bedroom, you work at our dining table, with plenty of room for two. The Wi-Fi is fast, and it keeps working in a power cut, as do the sockets.",
     },
     {
       name: "A living room and serviced kitchen",
@@ -101,7 +106,7 @@ export const marigold: Home = {
       name: "A bed",
       summary: "Your own twin bed, in a room you share with one other woman.",
       detail:
-        "Good if you are travelling alone and comfortable sharing a bedroom. Your desk is yours for the whole stay.",
+        "Good if you are travelling alone and comfortable sharing a bedroom. You’ll work at a desk if you’re in the master bedroom, or at the dining table if you’re in the other one.",
       maxGuests: 1,
       tooMany:
         "A bed is for one woman. Choose a room or the whole apartment instead.",
@@ -112,7 +117,7 @@ export const marigold: Home = {
       name: "A room",
       summary: "A whole bedroom, for you alone or with a friend.",
       detail:
-        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the kitchen and living room with the other bedroom.",
+        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the kitchen and living room with the other bedroom. The master bedroom has two desks. From the standard bedroom, you work at the dining table.",
       maxGuests: 2,
       tooMany:
         "A room sleeps two. Choose the whole apartment for three or four.",
@@ -142,7 +147,12 @@ export const marigold: Home = {
   ],
   hasStayMap: true,
   photo: "marigoldLivingRoom",
-  gallery: ["marigoldKitchen", "marigoldBalcony", "marigoldLivingRoomBalcony"],
+  gallery: [
+    "marigoldDining",
+    "marigoldBalcony",
+    "marigoldKitchen",
+    "marigoldLivingRoomBalcony",
+  ],
   neighbourhoodPhoto: "siolimRiver",
 };
 
