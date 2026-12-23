@@ -6,6 +6,8 @@ import { isBookingOpen, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Booking Terms",
+  description:
+    "The terms for booking a stay with Freyja Living in Siolim, Goa.",
   robots: { index: false },
 };
 

@@ -1,3 +1,5 @@
+import type { PhotoName } from "./photos";
+
 export type StayType =
   | "bed"
   | "room"
@@ -45,7 +47,8 @@ export type Home = {
   stayOptions: StayOption[];
   /** Shows the diagram of what is shared, which is drawn for the apartment. */
   hasStayMap: boolean;
-  photo: "siolimRiver" | "palmRoad";
+  photo: PhotoName;
+  neighbourhoodPhoto: PhotoName;
 };
 
 /** The shortest stay offered, in nights. */
@@ -68,7 +71,7 @@ export const marigold: Home = {
     {
       name: "Two bedrooms",
       detail:
-        "Each has two single beds. Take one bed, or keep the whole room to yourself.",
+        "Each has two twin beds. Take one bed, or keep the whole room to yourself.",
     },
     {
       name: "Two bathrooms",
@@ -137,6 +140,7 @@ export const marigold: Home = {
   ],
   hasStayMap: true,
   photo: "siolimRiver",
+  neighbourhoodPhoto: "anjunaBoats",
 };
 
 const groundFloorOpening: Opening = {
@@ -283,7 +287,8 @@ export const ensoVilla: Home = {
     },
   ],
   hasStayMap: false,
-  photo: "palmRoad",
+  photo: "choraoRiver",
+  neighbourhoodPhoto: "mandremCoast",
 };
 
 /** In the order they open. */

@@ -3,6 +3,7 @@ import { photos } from "@/content/photos";
 
 export const metadata: Metadata = {
   title: "Photo Credits",
+  description: "Who took the photographs on the Freyja Living website.",
   robots: { index: false },
 };
 

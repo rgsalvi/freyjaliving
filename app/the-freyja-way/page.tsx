@@ -79,7 +79,7 @@ export default function FreyjaWayPage() {
 
       <section className="chapter chapter-photo-left wrap">
         <Photo
-          name="leafyTerrace"
+          name="womanOnBridge"
           ratio="1 / 1"
           sizes="(min-width: 900px) 42vw, 100vw"
         />
