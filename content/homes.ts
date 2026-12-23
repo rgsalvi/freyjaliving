@@ -121,7 +121,7 @@ export const marigold: Home = {
         {
           label: "Twin bed, standard bedroom",
           where: "in the standard bedroom",
-          note: "Our best-value stay: a calm room to sleep in, shared with one other woman, and first call on the long work table in the living area. The room has no bathroom, balcony or desk of its own, so you use the second bathroom.",
+          note: "Our best-value stay: a calm room to sleep in, shared with one other woman, and first call on the long work table in the living area, which opens onto a balcony for everyone. The room has no bathroom, balcony or desk of its own, so you use the second bathroom.",
           perNight: 1700,
         },
         {
@@ -145,7 +145,7 @@ export const marigold: Home = {
         {
           label: "Standard bedroom",
           where: "for the standard bedroom",
-          note: "Our best-value bedroom: a calm room to sleep in, for you alone or with a friend, and first call on the long work table in the living area. The room has no bathroom, balcony or desk of its own, so you use the second bathroom.",
+          note: "Our best-value bedroom: a calm room to sleep in, for you alone or with a friend, and first call on the long work table in the living area, which opens onto a balcony for everyone. The room has no bathroom, balcony or desk of its own, so you use the second bathroom.",
           perNight: 3400,
         },
         {
