@@ -12,23 +12,22 @@ The website for Freyja Living, built with Next.js for hosting on Vercel.
 | `RESEND_API_KEY` | Sends the enquiry forms by email. Create a key at [resend.com](https://resend.com). |
 | `ENQUIRY_TO_EMAIL` | Optional. Sends enquiries somewhere other than the email address in `content/site.ts`. |
 | `ENQUIRY_FROM_EMAIL` | The sender, such as `Freyja Living <hello@your-domain>`. The domain must be verified in Resend. Without this, Resend's test sender is used, which only delivers to the address that owns the Resend account. |
-| `NEXT_PUBLIC_SITE_URL` | Optional. Overrides the main address, which is otherwise the shortest domain connected in Vercel. |
 
 Every page works without these. The forms then tell visitors that their message was not sent, and offer WhatsApp and email instead.
 
 ### Domains
 
-`freyja.living` is the main address and `freyjaliving.com` redirects to it.
+`freyjaliving.com` is the main address, set in `content/site.ts`, and `freyja.living` redirects to it.
 
 1. In the Vercel project, open **Domains** and add both. Vercel shows the DNS records to add where each domain was bought.
-2. Select **Edit** on `freyjaliving.com` and set **Redirect to** to `freyja.living`.
-3. Redeploy. The site then uses `freyja.living` in its links and lets search engines index it. Until then, it asks them not to.
+2. Select **Edit** on `freyja.living` and set **Redirect to** to `freyjaliving.com`.
+3. Redeploy. The site then uses `freyjaliving.com` in its links and lets search engines index it. Until then, it asks them not to.
 
 ## Changing the content
 
 | What | Where |
 | --- | --- |
-| Opening status, button labels, email, WhatsApp, Instagram, milestone gift | `content/site.ts` |
+| Main domain, opening status, button labels, email, WhatsApp, Instagram, milestone gift | `content/site.ts` |
 | Homes, ways to stay, maximum guests, opening month, minimum stay | `content/homes.ts` |
 | Questions and answers | `content/faqs.ts` |
 | Photographs, descriptions, credits | `content/photos.ts`, with files in `public/photos` |
