@@ -106,7 +106,7 @@ export const marigold: Home = {
       name: "A bed",
       summary: "Your own twin bed, in a room you share with one other woman.",
       detail:
-        "Good if you are travelling alone and comfortable sharing a bedroom.  You share the work area, kitchen and living room with the other guests.",
+        "Good if you are travelling alone and comfortable sharing a bedroom. You share the work area, kitchen and living room with the other guests.",
       maxGuests: 1,
       tooMany:
         "A bed is for one woman. Choose a room or the whole apartment instead.",
