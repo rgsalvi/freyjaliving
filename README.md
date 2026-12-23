@@ -23,6 +23,8 @@ Every page works without these. The forms then tell visitors that their message 
 
 Search engines can index the site only when it was deployed with a custom domain connected. If you connect the first one later, redeploy.
 
+`public/google2aa16794cad9e72a.html` proves to Google Search Console that this is your site. Keep it, or the site loses its verification.
+
 ## Changing the content
 
 | What | Where |
