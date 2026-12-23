@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { cancellationTerms, checkIn, checkOut } from "@/content/policies";
 
 export const metadata: Metadata = {
   title: "Cancellation and House Rules",
@@ -11,17 +12,30 @@ export default function RulesPage() {
     <article className="wrap prose page-end">
       <h1>Cancellation and house rules</h1>
       <p className="lead">
-        We’re still writing these. They’ll be here before bookings open.
+        You pay in full when you book. If you cancel, your refund depends on how
+        long there is until your stay begins.
       </p>
-      <h2>What we can tell you now</h2>
+      <h2>If you cancel</h2>
+      <ul>
+        {cancellationTerms.map(({ when, refund }) => (
+          <li key={when}>
+            <strong>{when}:</strong> {refund}.
+          </li>
+        ))}
+      </ul>
+      <h2>Arriving and leaving</h2>
+      <p>
+        Check-in is from {checkIn} and check-out is by {checkOut}.
+      </p>
+      <h2>Who can stay</h2>
       <p>
         Freyja is women-only. That applies to every guest in every booking,
-        including the whole apartment.
+        including a whole home.
       </p>
-      <h2>What will be here</h2>
+      <h2>What we’re still writing</h2>
       <p>
-        Changes, cancellations and refunds. Check-in and check-out times. The ID
-        we need to see. Quiet hours, visitors and places to take calls. How to
+        These will be here before bookings open: changing your dates, the ID
+        we need to see, quiet hours, visitors, places to take calls, and how to
         extend a stay.
       </p>
       <p>

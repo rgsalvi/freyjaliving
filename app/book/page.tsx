@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { StayForm, StayFormFromAddress } from "@/components/stay-form";
-import { opening } from "@/content/homes";
+import { apartment, villa } from "@/content/homes";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: site.cta,
   description:
-    "Tell us when you would like to stay in Siolim, Goa, and whether you would like a bed, a room or the whole apartment.",
+    "Tell us when you would like to stay in Siolim, Goa, and whether you would prefer the apartment or the villa.",
   alternates: { canonical: "/book" },
 };
 
 const intro = {
   "opening-soon": {
     title: "Tell us about the stay you have in mind.",
-    text: `Our Siolim home opens in ${opening.month} and isn’t taking bookings yet. Share your plans and we’ll be in touch when we have dates and rates. There’s nothing to pay.`,
+    text: `The apartment opens in ${apartment.opening.month} and the villa in ${villa.opening.month}. We aren’t taking bookings yet. Share your plans and we’ll be in touch when we have dates and rates. There’s nothing to pay.`,
   },
   "taking-requests": {
     title: "Tell us about the stay you have in mind.",

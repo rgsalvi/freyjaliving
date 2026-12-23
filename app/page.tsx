@@ -4,7 +4,7 @@ import { Closing } from "@/components/closing";
 import { MilestoneGift } from "@/components/milestone-gift";
 import { Photo } from "@/components/photo";
 import { StayExplorer } from "@/components/stay-explorer";
-import { opening } from "@/content/homes";
+import { apartment, villa } from "@/content/homes";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 
@@ -32,7 +32,7 @@ export default function HomePage() {
           <h1>A life that makes room for all of you.</h1>
           <p className="lead">
             Thoughtfully serviced homes for women who want to work, live and
-            explore on their own terms. Our first home is in Siolim, Goa.
+            explore on their own terms. Our first two homes are in Siolim, Goa.
           </p>
           <div className="actions">
             <Link href="/book" className="button">
@@ -43,10 +43,10 @@ export default function HomePage() {
             </Link>
           </div>
           <p className="hero-status">
-            Women-only workcation stays. Take a bed, a room or the whole
-            apartment.
+            Women-only workcation stays. Take a bed, a room or a whole
+            home.
             {site.status === "opening-soon" &&
-              ` We’re opening in ${opening.month}, so there is nothing to pay yet.`}
+              ` We open in ${apartment.opening.month}, so there is nothing to pay yet.`}
           </p>
         </div>
         <Photo
@@ -123,7 +123,7 @@ export default function HomePage() {
             name="goanHouse"
             shape="sweep-right"
             sizes="(min-width: 900px) 46vw, 100vw"
-            caption="Goa. Photographs of the home itself will follow once it’s ready."
+            caption="Goa. Photographs of the homes themselves will follow soon."
             className="siolim-photo"
           />
           <div className="siolim-text">
@@ -133,14 +133,14 @@ export default function HomePage() {
               here.
             </p>
             <p>
-              Our first home is a ground-floor apartment with two bedrooms, two
-              twin beds in each, a living room, a serviced kitchen and a place
-              to get ready for every woman staying. It
-              opens in {opening.month}.
+              We have two homes in the village. The apartment has two shared
+              bedrooms and opens in {apartment.opening.month}. The villa opens
+              with two in {villa.opening.month}, growing to five by April. Both come
+              with the same care.
             </p>
             <div className="actions">
-              <Link href="/homes/siolim-goa" className="button">
-                Explore our Siolim home
+              <Link href="/homes" className="button">
+                See our Siolim homes
               </Link>
             </div>
           </div>
@@ -151,8 +151,8 @@ export default function HomePage() {
         <div className="section-head">
           <h2>A little space of your own. Or a whole home.</h2>
           <p>
-            Choose a way to stay and see exactly what would be yours, and what
-            you’d share.
+            You can book a bed, a room or the whole place in both homes. Choose one
+            to see what would be yours in the apartment, and what you’d share.
           </p>
         </div>
         <StayExplorer />
@@ -218,7 +218,7 @@ export default function HomePage() {
           <h2>Go at your own pace.</h2>
           <p className="lead">Make Goa yours, one little road at a time.</p>
           <p>
-            There are low-speed e-bikes and helmets at the home for quiet local
+            There are low-speed e-bikes and helmets at both homes for quiet local
             roads, free to use while you stay. When you’d rather be driven, we’ll help you arrange a
             car with a police-verified driver.
           </p>

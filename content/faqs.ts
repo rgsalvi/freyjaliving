@@ -1,4 +1,5 @@
-import { minimumNights, opening } from "./homes";
+import { apartment, minimumNights, villa } from "./homes";
+import { cancellationTerms, checkIn, checkOut } from "./policies";
 
 export type Faq = { question: string; answer: string[] };
 export type FaqGroup = { id: string; title: string; faqs: Faq[] };
@@ -12,13 +13,13 @@ export const faqGroups: FaqGroup[] = [
         question: "Who is Freyja for?",
         answer: [
           "Independent working women who want to live and work somewhere different for a while. You might be employed, self-employed, running a business or doing creative work.",
-          "Every stay is women-only. That includes private rooms and bookings of the whole apartment.",
+          "Every stay is women-only. That includes private rooms and bookings of a whole home.",
         ],
       },
       {
         question: "Can I come on my own?",
         answer: [
-          "Yes. You can reserve a single twin bed in a room shared with one other woman, or take a whole bedroom or the whole apartment to yourself.",
+          "Yes. In either home, you can reserve one twin bed in a shared bedroom, take a whole bedroom, or have the whole place to yourself.",
         ],
       },
       {
@@ -34,16 +35,23 @@ export const faqGroups: FaqGroup[] = [
     title: "What will I share?",
     faqs: [
       {
-        question: "Do I have an ensuite?",
+        question: "What is the difference between your two homes?",
         answer: [
-          "Not in the Siolim apartment. Both bedrooms share one bathroom area equally. It is planned with two separate WCs and two separate showers, each enclosed and lockable.",
-          "It also has four individual vanity stations. When the apartment is full, that is still a mirror and a basin for each woman.",
+          `Both are in Siolim, and both have shared bedrooms and the same services. The apartment has two bedrooms for up to four women, and opens in ${apartment.opening.month}. The villa opens with two bedrooms in ${villa.opening.month}, and has five bedrooms for up to ten women by April 2027.`,
         ],
       },
       {
-        question: "What is the difference between a bed, a room and an apartment?",
+        question: "Do I have an ensuite?",
         answer: [
-          "A bed is your own twin bed in a bedroom shared with one other woman. A room is the entire bedroom, with nobody else sleeping in it. An apartment is every room in the apartment, for you or a group of up to four women.",
+          "Not in the apartment. Both bedrooms share one bathroom area equally. It is planned with two separate WCs and two separate showers, each enclosed and lockable.",
+          "It also has four individual vanity stations. When the apartment is full, that is still a mirror and a basin for each woman.",
+          "We will describe the villa’s bathrooms here before it opens.",
+        ],
+      },
+      {
+        question: "What is the difference between a bed, a room and a whole home?",
+        answer: [
+          "A bed is your own twin bed in a bedroom shared with one other woman. A room is the entire bedroom, with nobody else sleeping in it. A whole home is every room in the apartment or the villa, for you or your group of women.",
         ],
       },
     ],
@@ -83,7 +91,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How do you support a guest who travels alone?",
         answer: [
-          "Every guest is a woman, and so is the team working in the home. There is a concierge during the day, an SOS contact you can reach all night, every night, video doorbells, and drivers who have been verified by the police if you want a car for an evening.",
+          "Every guest is a woman, and so is the team working in our homes. There is a concierge during the day, an SOS contact you can reach all night, every night, video doorbells, and drivers who have been verified by the police if you want a car for an evening.",
           "You will get the contact details privately when you check in.",
         ],
       },
@@ -108,11 +116,28 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Can I book now?",
         answer: [
-          `Not yet. The Siolim home opens in ${opening.month}. Until bookings start, you can register your interest with the dates and space you have in mind. It costs nothing and commits you to nothing.`,
+          `Not yet. The apartment opens in ${apartment.opening.month} and the villa in ${villa.opening.month}. Until bookings start, you can register your interest with the dates and space you have in mind. It costs nothing and commits you to nothing.`,
         ],
       },
       {
-        question: "What about check-in, ID, changes and refunds?",
+        question: "When would I pay?",
+        answer: [
+          "You pay the full amount when you book. Bookings are not open yet, so there is nothing to pay now.",
+        ],
+      },
+      {
+        question: "What if I need to cancel?",
+        answer: [
+          "It depends on how long there is until your stay begins.",
+          ...cancellationTerms.map(({ when, refund }) => `${when}: ${refund}.`),
+        ],
+      },
+      {
+        question: "When can I check in and check out?",
+        answer: [`Check-in is from ${checkIn} and check-out is by ${checkOut}.`],
+      },
+      {
+        question: "What about ID and changing my dates?",
         answer: [
           "We are finalising these policies. You will be able to read all of them before you are asked to pay for anything.",
         ],

@@ -63,7 +63,7 @@ export function Footer() {
       </div>
       <p className="wrap footer-note">
         Photographs on this site show moments we love. They are not pictures of
-        our home, team or guests.
+        our homes, team or guests.
       </p>
     </footer>
   );

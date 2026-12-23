@@ -1,14 +1,15 @@
 import {
-  isStayType,
+  findHome,
   minimumNights,
-  opening,
   stayOption,
-  type StayType,
+  type Home,
+  type StayOption,
 } from "@/content/homes";
 
 export type EnquiryField =
   | "name"
   | "contact"
+  | "home"
   | "arrival"
   | "departure"
   | "women"
@@ -23,7 +24,8 @@ export type Enquiry = {
   arrival?: string;
   departure?: string;
   women?: number;
-  stay?: StayType;
+  home?: Home;
+  stay?: StayOption;
   message?: string;
 };
 
@@ -66,6 +68,11 @@ export function nightsBetween(arrival: string, departure: string) {
   return from === null || to === null ? null : Math.round((to - from) / DAY);
 }
 
+export function openingProblem(home: Home) {
+  const name = home.name.replace(/^t/, "T");
+  return `${name} opens in ${home.opening.month}. Choose a date from then on.`;
+}
+
 /** Explains why a stay is too short, or returns null. */
 export function lengthProblem(arrival: string, departure: string) {
   const nights = nightsBetween(arrival, departure);
@@ -75,13 +82,9 @@ export function lengthProblem(arrival: string, departure: string) {
     : `Stays are ${minimumNights} nights or longer. Choose a later date.`;
 }
 
-/** Explains why a stay type cannot hold this many women, or returns null. */
-export function capacityProblem(stay: StayType, women: number) {
-  const { maxGuests } = stayOption(stay);
-  if (women <= maxGuests) return null;
-  return stay === "bed"
-    ? "A bed is for one woman. Choose a room or the apartment instead."
-    : "A room sleeps two. Choose the apartment for three or four.";
+/** Explains why a way of staying cannot hold this many women, or returns null. */
+export function capacityProblem(stay: StayOption, women: number) {
+  return women <= stay.maxGuests ? null : stay.tooMany;
 }
 
 export function readEnquiry(form: FormData, today: string): Result {
@@ -114,12 +117,14 @@ export function readEnquiry(form: FormData, today: string): Result {
   const arrival = text("arrival", 10);
   const departure = text("departure", 10);
   const women = Number(form.get("women"));
-  const stay = form.get("stay");
+  const home = findHome(form.get("home"));
+  const stay = home && stayOption(home, form.get("stay"));
 
+  if (!home) errors.home = "Choose the apartment or the villa.";
   if (arrival && parseDate(arrival) === null) {
     errors.arrival = "Enter a full date.";
-  } else if (arrival && arrival < opening.earliestArrival) {
-    errors.arrival = `We open in ${opening.month}. Choose a date from then on.`;
+  } else if (home && arrival && arrival < home.opening.earliestArrival) {
+    errors.arrival = openingProblem(home);
   } else if (arrival && arrival < today) {
     errors.arrival = "Choose today or a later date.";
   }
@@ -136,9 +141,9 @@ export function readEnquiry(form: FormData, today: string): Result {
   if (!Number.isInteger(women) || women < 1 || women > 4) {
     errors.women = "Choose between one and four women.";
   }
-  if (!isStayType(stay)) {
-    errors.stay = "Choose a bed, a room or the apartment.";
-  } else if (!errors.women) {
+  if (home && !stay) {
+    errors.stay = "Choose the space you would like.";
+  } else if (stay && !errors.women) {
     const problem = capacityProblem(stay, women);
     if (problem) errors.stay = problem;
   }
@@ -146,7 +151,7 @@ export function readEnquiry(form: FormData, today: string): Result {
     errors.womenOnly = "Confirm that everyone in your group is a woman.";
   }
 
-  if (Object.keys(errors).length || !isStayType(stay)) {
+  if (Object.keys(errors).length || !home || !stay) {
     return { ok: false, errors };
   }
   return {
@@ -156,6 +161,7 @@ export function readEnquiry(form: FormData, today: string): Result {
       name,
       contact,
       women,
+      home,
       stay,
       arrival: arrival || undefined,
       departure: departure || undefined,
@@ -166,9 +172,10 @@ export function readEnquiry(form: FormData, today: string): Result {
 
 export function enquiryEmail(enquiry: Enquiry) {
   const lines = [`Name: ${enquiry.name}`, `Contact: ${enquiry.contact}`];
-  if (enquiry.kind === "stay" && enquiry.stay) {
+  if (enquiry.home && enquiry.stay) {
     lines.push(
-      `Space: ${stayOption(enquiry.stay).name}`,
+      `Home: ${enquiry.home.title}`,
+      `Space: ${enquiry.stay.name}`,
       `Women: ${enquiry.women}`,
       `Arrival: ${enquiry.arrival ?? "Not decided"}`,
       `Departure: ${enquiry.departure ?? "Not decided"}`,

@@ -28,19 +28,20 @@ Every page works without these. The forms then tell visitors that their message 
 | What | Where |
 | --- | --- |
 | Main domain, opening status, button labels, email, WhatsApp, Instagram, milestone gift | `content/site.ts` |
-| Homes, ways to stay, maximum guests, opening month, minimum stay | `content/homes.ts` |
+| The apartment and the villa: opening months, spaces, ways to stay, maximum guests. Also the minimum stay | `content/homes.ts` |
+| Cancellation refunds, check-in and check-out times | `content/policies.ts` |
 | Questions and answers | `content/faqs.ts` |
 | Photographs, descriptions, credits | `content/photos.ts`, with files in `public/photos` |
 | Page copy | `app/<page>/page.tsx` |
 
 ## Before taking bookings
 
-The site is in opening-soon mode. It collects interest and takes no payments. When the home is ready:
+The site is in opening-soon mode. It collects interest and takes no payments. When the homes are ready:
 
-- Replace the illustrative photographs on the Siolim page with real ones.
-- Confirm every service described on the site, and publish rates, tested Wi-Fi and backup figures, booking terms, cancellation terms and house rules.
-- Choose a booking engine and payment provider. The engine must treat the bed, room and apartment as overlapping stock: a booked bed blocks its room and the apartment, and a booked room blocks the apartment.
-- Then change `status` in `content/site.ts`, and update the pages and questions that say the home is not open yet.
+- Replace the illustrative photographs on the two home pages with real ones.
+- Confirm every service described on the site, and publish rates, tested Wi-Fi and backup figures, booking terms and house rules.
+- Choose a booking engine that works with Razorpay, which will take the payments. Guests pay in full when they book. The engine must treat the bed, room and whole home as overlapping stock: a booked bed blocks its room and the whole home, and a booked room blocks the whole home.
+- Then change `status` in `content/site.ts`, and update the pages and questions that say the homes are not open yet.
 
 ## Working on the code
 
