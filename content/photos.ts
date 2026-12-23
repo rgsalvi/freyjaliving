@@ -81,12 +81,18 @@ export const photos = {
     source: `${pexels}/a-woman-in-orange-dress-running-on-street-11438873/`,
     focus: "60% 50%",
   },
-  calanguteRoad: {
-    file: "calangute-road.jpg",
-    alt: "A quiet road lined with tall palms in Calangute, Goa",
+  calanguteDrive: {
+    file: "calangute-drive.jpg",
+    alt: "A red car driving down a road lined with tall palms in Calangute, Goa",
     creator: "Bhagath J Prakash",
     source: `${pexels}/palm-trees-under-blue-sky-14184291/`,
-    focus: "50% 80%",
+  },
+  usgaoRoad: {
+    file: "usgao-road.jpg",
+    alt: "A road curving through green forest in Usgao, Goa",
+    creator: "Elridge",
+    source: `${pexels}/scenic-forest-road-in-usgao-ganjem-india-38469930/`,
+    focus: "58% 100%",
   },
   vagatorBeach: {
     file: "vagator-beach.jpg",

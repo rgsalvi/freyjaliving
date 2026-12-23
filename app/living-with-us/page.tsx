@@ -154,7 +154,7 @@ export default function LivingPage() {
             </Link>
           </div>
           <Photo
-            name="palmRoad"
+            name="calanguteDrive"
             ratio="4 / 5"
             sizes="(min-width: 900px) 42vw, 100vw"
           />

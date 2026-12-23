@@ -249,7 +249,7 @@ export default function HomePage() {
         </div>
         <div className="pace-photos">
           <Photo
-            name="calanguteRoad"
+            name="usgaoRoad"
             sizes="(min-width: 900px) 20vw, 45vw"
             className="pace-road"
           />
