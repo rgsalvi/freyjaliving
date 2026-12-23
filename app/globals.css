@@ -874,8 +874,29 @@ input[type="checkbox"] {
 
 .pace {
   display: grid;
-  gap: 2.5rem;
+  gap: 1.5rem;
   padding-bottom: var(--section);
+}
+
+/* On a wide screen the three pictures stand side by side at one height. */
+.pace-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pace-photos .photo-frame {
+  aspect-ratio: 4 / 5;
+}
+
+.pace-street {
+  grid-column: 1 / -1;
+  order: -1;
+}
+
+.pace-street .photo-frame {
+  aspect-ratio: 10 / 7;
 }
 
 @media (min-width: 56.25rem) {
@@ -907,8 +928,37 @@ input[type="checkbox"] {
   }
 
   .pace {
-    grid-template-columns: 6fr 5fr;
-    gap: 5rem;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5rem;
+    row-gap: 3.5rem;
+  }
+
+  .pace-photos {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: 1.5rem;
+    margin-top: 0;
+  }
+
+  .pace-street {
+    flex: 10 1 0;
+    order: 0;
+  }
+
+  .pace-road {
+    flex: 4.2 1 0;
+  }
+
+  .pace-beach {
+    flex: 5.6 1 0;
+  }
+
+  .pace-road .photo-frame {
+    aspect-ratio: 4.2 / 7;
+  }
+
+  .pace-beach .photo-frame {
+    aspect-ratio: 5.6 / 7;
   }
 }
 

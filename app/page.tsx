@@ -51,7 +51,7 @@ export default function HomePage() {
           </p>
         </div>
         <Photo
-          name="callByTheWindow"
+          name="palmRoad"
           shape="sweep-left"
           sizes="(min-width: 900px) 54vw, 100vw"
           className="hero-photo"
@@ -236,6 +236,8 @@ export default function HomePage() {
         <div className="pace-text">
           <h2>Go at your own pace.</h2>
           <p className="lead">Make Goa yours, one little road at a time.</p>
+        </div>
+        <div className="pace-text">
           <p>
             There are low-speed e-bikes and helmets at both homes for quiet
             local roads, free to use while you stay. When you’d rather be
@@ -245,12 +247,23 @@ export default function HomePage() {
             Getting around
           </Link>
         </div>
-        <Photo
-          name="palmRoad"
-          ratio="4 / 5"
-          sizes="(min-width: 900px) 42vw, 100vw"
-          className="pace-photo"
-        />
+        <div className="pace-photos">
+          <Photo
+            name="calanguteRoad"
+            sizes="(min-width: 900px) 20vw, 45vw"
+            className="pace-road"
+          />
+          <Photo
+            name="panajiStreet"
+            sizes="(min-width: 900px) 46vw, 100vw"
+            className="pace-street"
+          />
+          <Photo
+            name="vagatorBeach"
+            sizes="(min-width: 900px) 24vw, 45vw"
+            className="pace-beach"
+          />
+        </div>
       </section>
 
       <MilestoneGift />

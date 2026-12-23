@@ -19,14 +19,14 @@ export default function FreyjaWayPage() {
         <div>
           <h1>You don’t have to choose.</h1>
           <p className="lead">
-            You can be serious about your work and still want a slow morning. You
-            can love your independence and still enjoy being looked after. We
-            built Freyja for women who already know this, and would like a home
-            that knows it too.
+            You can be serious about your work and still want a slow morning.
+            You can love your independence and still enjoy being looked after.
+            We built Freyja for women who already know this, and would like a
+            home that knows it too.
           </p>
         </div>
         <Photo
-          name="palmRoad"
+          name="callByTheWindow"
           ratio="4 / 5"
           shape="sweep-left"
           sizes="(min-width: 900px) 44vw, 100vw"
@@ -45,7 +45,8 @@ export default function FreyjaWayPage() {
           <p>
             Your work comes with you because it matters to you. So there’s a
             desk that’s yours for the whole stay, internet with a second line
-            behind it, and power that keeps you working when the street goes dark.
+            behind it, and power that keeps you working when the street goes
+            dark.
           </p>
           <p>
             If something gets in the way of your day, there’s someone to ask.
@@ -59,8 +60,8 @@ export default function FreyjaWayPage() {
           <div>
             <h2>The joy of being looked after.</h2>
             <p>
-              Fresh linen. A desk that nobody else is waiting for.
-              Morning tea and breakfast, made for you. Rooms that are tidied every day, and
+              Fresh linen. A desk that nobody else is waiting for. Morning tea
+              and breakfast, made for you. Rooms that are tidied every day, and
               washing that comes back clean every week.
             </p>
             <p>
