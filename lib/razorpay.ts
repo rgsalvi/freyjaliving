@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 
 export type Payment = {
   id: string;
@@ -16,10 +16,17 @@ function keys() {
 
 export const isRazorpayReady = () => keys() !== null;
 
+/**
+ * On a preview without Razorpay keys, a marked practice step stands in for the
+ * payment. The live site is never a preview, so it can't be booked this way.
+ */
+export const isPractice = () =>
+  process.env.VERCEL_ENV === "preview" && !isRazorpayReady();
+
 /** Test keys never move real money. */
 export const isTestMode = () => !keys()?.id.startsWith("rzp_live_");
 
-export const publicKey = () => keys()!.id;
+export const publicKey = () => keys()?.id ?? "";
 
 async function call<T>(
   path: string,
@@ -47,7 +54,8 @@ async function call<T>(
   return data;
 }
 
-export function createOrder(amount: number, reference: string) {
+export async function createOrder(amount: number, reference: string) {
+  if (isPractice()) return { id: `practice_order_${randomUUID()}` };
   return call<{ id: string }>("/orders", {
     amount,
     currency: "INR",
@@ -60,6 +68,7 @@ export const fetchPayment = (id: string) =>
   call<Payment>(`/payments/${encodeURIComponent(id)}`);
 
 export async function paymentsForOrder(orderId: string) {
+  if (isPractice()) return [];
   const { items } = await call<{ items: Payment[] }>(
     `/orders/${encodeURIComponent(orderId)}/payments`,
   );
@@ -83,7 +92,8 @@ export async function capture(payment: Payment) {
 }
 
 /** Sending the same key twice makes one refund, so this is safe to repeat. */
-export function refund(paymentId: string, amount: number, key: string) {
+export async function refund(paymentId: string, amount: number, key: string) {
+  if (isPractice()) return { id: `practice_refund_${randomUUID()}` };
   return call<{ id: string }>(
     `/payments/${paymentId}/refund`,
     { amount, speed: "normal", receipt: key },

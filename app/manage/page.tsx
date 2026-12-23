@@ -66,7 +66,7 @@ async function Bookings({
         <p className="test-note">
           {isRazorpayReady()
             ? "Razorpay is in test mode. These are practice bookings, kept apart from real ones."
-            : "Razorpay isn’t connected yet. Anything you add here is practice, and won’t carry over."}
+            : "Razorpay isn’t connected yet. These are practice bookings, and won’t carry over."}
         </p>
       )}
       <Calendar bookings={current} start={start} today={today} />

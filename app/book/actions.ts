@@ -10,7 +10,7 @@ import { readBooking, type BookingErrors } from "@/lib/booking-form";
 import { checkPayment, findBooking, hold, settle } from "@/lib/bookings";
 import { checkoutFor, type Checkout } from "@/lib/checkout";
 import { holdCookie } from "@/lib/hold-cookie";
-import { fetchPayment, isCheckoutSignature } from "@/lib/razorpay";
+import { fetchPayment, isCheckoutSignature, isPractice } from "@/lib/razorpay";
 import { quote, todayInIndia } from "@/lib/stays";
 
 export type StartState =
@@ -105,6 +105,21 @@ export async function confirmPayment(
     return;
   }
   const settled = await settle(await fetchPayment(paymentId));
+  if (settled.outcome !== "unpaid") after(() => announce(settled));
+}
+
+/** Stands in for a payment on a preview. Does nothing on the live site. */
+export async function practisePayment(token: string) {
+  if (!isPractice()) return;
+  const booking = await findBooking(String(token));
+  if (!booking?.order_id) return;
+  const settled = await settle({
+    id: booking.order_id.replace("order", "payment"),
+    order_id: booking.order_id,
+    amount: booking.total,
+    currency: "INR",
+    status: "captured",
+  });
   if (settled.outcome !== "unpaid") after(() => announce(settled));
 }
 

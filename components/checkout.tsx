@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { confirmPayment } from "@/app/book/actions";
+import { confirmPayment, practisePayment } from "@/app/book/actions";
 import { site, whatsappLinkWith } from "@/content/site";
 import type { Checkout } from "@/lib/checkout";
 import { money } from "@/lib/stays";
@@ -54,6 +54,7 @@ export function CheckoutPanel({
   const open = useCallback(async () => {
     const secondsLeft = Math.floor((checkout.expiresAt - Date.now()) / 1000);
     if (secondsLeft < 60) return setState("expired");
+    if (checkout.isPractice) return setState("closed");
     setState("opening");
     try {
       await loadRazorpay();
@@ -87,6 +88,12 @@ export function CheckoutPanel({
       setState("unavailable");
     }
   }, [checkout, router]);
+
+  async function practise() {
+    setState("paid");
+    await practisePayment(checkout.token).catch(() => {});
+    router.push(`/booking?id=${checkout.token}`);
+  }
 
   useEffect(() => {
     if (!onRestart || opened.current) return;
@@ -129,7 +136,9 @@ export function CheckoutPanel({
           </p>
           {checkout.isTest && (
             <p className="test-note">
-              This is a test. Use Razorpay’s test cards. No money will move.
+              {checkout.isPractice
+                ? "This is a practice step. On the live site, Razorpay’s payment window opens here. No money will move."
+                : "This is a test. Use Razorpay’s test cards. No money will move."}
             </p>
           )}
           {state === "unavailable" && (
@@ -143,12 +152,15 @@ export function CheckoutPanel({
             type="button"
             aria-disabled={state === "opening"}
             onClick={() => {
-              if (state !== "opening") void open();
+              if (state === "opening") return;
+              void (checkout.isPractice ? practise() : open());
             }}
           >
             {state === "opening"
               ? "Opening payment"
-              : `Pay ${money(checkout.amount)}`}
+              : checkout.isPractice
+                ? `Pretend to pay ${money(checkout.amount)}`
+                : `Pay ${money(checkout.amount)}`}
           </button>
         </>
       )}

@@ -27,7 +27,13 @@ Search engines can index the site only when it was deployed with a custom domain
 
 ## Online booking
 
-Guests choose dates and a space on `/book`, pay in full through Razorpay, and get a confirmation page and email. The team sees and manages bookings on `/manage`. Booking is off until `NEXT_PUBLIC_BOOKING` is `on`, and `/book` shows the enquiry form until then.
+Guests choose dates and a space on `/book`, pay in full through Razorpay, and get a confirmation page and email. The team sees and manages bookings on `/manage`. On the live site, booking is off until `NEXT_PUBLIC_BOOKING` is `on`, and `/book` shows the enquiry form until then.
+
+### Trying it without payments
+
+Every preview deployment shows booking. Until it has Razorpay keys, a marked practice step stands in for the payment, so you can go through the whole flow and `/manage`. It needs `DATABASE_URL`, and `RESEND_API_KEY` for the emails, set for Preview.
+
+The live site can't use the practice step. Practice bookings are stored apart from real ones.
 
 ### Setting it up
 
@@ -36,7 +42,7 @@ Do this first with Razorpay's test keys and only for Vercel's **Preview** enviro
 1. In Vercel, open **Storage**, create a **Neon** Postgres database in **Singapore** and connect it to this project. That sets `DATABASE_URL`. The site's server code runs in Singapore too (`vercel.json`), so keep the two together. The tables are created the first time they are needed.
 2. In Razorpay, switch to **Test mode**, create API keys, and add them in Vercel as `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`.
 3. In Resend, verify `freyjaliving.com` and set `ENQUIRY_FROM_EMAIL` to an address on it. Without this, guests don't get their confirmation emails.
-4. Set `NEXT_PUBLIC_BOOKING` to `on`, make sure `RESEND_API_KEY` is set for the same environment, and redeploy.
+4. Make sure `RESEND_API_KEY` is set for Preview too, and redeploy the preview.
 5. Make test bookings on the preview address, and cancel one from `/manage`.
 
 To go live, add the live keys for **Production**, then in Razorpay's live mode add a webhook:

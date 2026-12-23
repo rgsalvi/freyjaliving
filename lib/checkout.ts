@@ -1,5 +1,5 @@
 import type { Booking } from "./bookings";
-import { isTestMode, publicKey } from "./razorpay";
+import { isPractice, isTestMode, publicKey } from "./razorpay";
 
 /** What the browser needs to open Razorpay for one booking. */
 export type Checkout = {
@@ -14,6 +14,8 @@ export type Checkout = {
   email: string;
   phone: string;
   isTest: boolean;
+  /** Shows a practice step instead of opening Razorpay. */
+  isPractice: boolean;
 };
 
 export function checkoutFor(booking: Booking): Checkout {
@@ -28,5 +30,6 @@ export function checkoutFor(booking: Booking): Checkout {
     email: booking.email!,
     phone: booking.phone!.replace(/[^\d+]/g, ""),
     isTest: isTestMode(),
+    isPractice: isPractice(),
   };
 }
