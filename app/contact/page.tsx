@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { QuestionForm } from "@/components/question-form";
-import { site, whatsappLink } from "@/content/site";
+import { enquiryPath, site, whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Talk to Us",
@@ -41,7 +41,7 @@ export default function ContactPage() {
         )}
         <p>
           Already know when you’d like to come?{" "}
-          <Link href="/book">Tell us about your stay</Link> instead.
+          <Link href={enquiryPath}>Tell us about your stay</Link> instead.
         </p>
       </div>
       <QuestionForm />

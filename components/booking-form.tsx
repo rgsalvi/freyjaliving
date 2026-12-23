@@ -27,6 +27,7 @@ import {
   womenLabels,
   type Home,
 } from "@/content/homes";
+import { site } from "@/content/site";
 import type { SpaceAvailability } from "@/lib/bookings";
 import { addDays, nightsBetween, parseDate } from "@/lib/enquiry";
 import {
@@ -39,6 +40,8 @@ import {
 } from "@/lib/stays";
 import { CheckoutPanel } from "./checkout";
 import { Field, FieldError } from "./enquiry-form";
+
+const isTest = site.status === "testing";
 
 const lengths = [
   { nights: 7, label: "A week" },
@@ -436,17 +439,24 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
             <Check name="womenOnly" error={errors.womenOnly}>
               Freyja is women-only. Everyone in my group is a woman.
             </Check>
-            <Check name="terms" error={errors.terms}>
-              I agree to the{" "}
-              <a href="/terms" target="_blank">
-                booking terms
-              </a>{" "}
-              and the{" "}
-              <a href="/cancellation-and-house-rules" target="_blank">
-                cancellation and house rules
-              </a>
-              .
-            </Check>
+            {isTest ? (
+              <Check name="terms" error={errors.terms}>
+                I understand this is a test. Nothing is charged and no stay is
+                reserved. Freyja may get in touch about my dates.
+              </Check>
+            ) : (
+              <Check name="terms" error={errors.terms}>
+                I agree to the{" "}
+                <a href="/terms" target="_blank">
+                  booking terms
+                </a>{" "}
+                and the{" "}
+                <a href="/cancellation-and-house-rules" target="_blank">
+                  cancellation and house rules
+                </a>
+                .
+              </Check>
+            )}
           </fieldset>
 
           {(state.status === "failed" || state.status === "taken") && (
@@ -468,12 +478,16 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
           <button className="button" type="submit" aria-disabled={pending}>
             {pending
               ? "Holding your space"
-              : found?.free
+              : isTest
+                ? "Continue the test"
+                : found?.free
                 ? `Pay ${money(found.quote.total)}`
                 : "Continue to payment"}
           </button>
           <p className="form-note">
-            Razorpay takes your payment. We never see or keep your card details.
+            {isTest
+              ? "This is a test, so you won’t be charged."
+              : "Razorpay takes your payment. We never see or keep your card details."}{" "}
             Read our <Link href="/privacy">privacy notice</Link>.
           </p>
         </form>

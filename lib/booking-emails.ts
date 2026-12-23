@@ -13,7 +13,10 @@ export const managerEmail = () =>
   process.env.ENQUIRY_TO_EMAIL || site.contact.email!;
 
 const testStrip = () =>
-  isTestMode() ? "This is a test booking. No money was taken." : undefined;
+  isTestMode() ? "This is a test. Nothing was charged and no stay is reserved." : undefined;
+
+const subjectFor = (subject: string) =>
+  isTestMode() ? `Test: ${subject}` : subject;
 
 export const bookingUrl = (booking: Booking) =>
   `${deploymentUrl}/booking?id=${booking.token}`;
@@ -39,9 +42,18 @@ const when = (date: string, time: string) => ({
   time,
 });
 
-/** Leaves titles such as "Dr." with the name that follows. */
-const firstName = (booking: Booking) =>
-  booking.name?.match(/^(\S+\.\s+)?\S+/)?.[0] ?? "";
+/**
+ * Leaves titles such as "Dr." with the name that follows. Skips anything that an
+ * email app could turn into a link.
+ */
+function firstName({ name }: Booking) {
+  const first = name?.match(/^(\p{L}{1,4}\.\s+)?\S+/u)?.[0] ?? "";
+  return /[/:@]|\.\S/.test(first) ? "" : first;
+}
+
+/** "Welcome, Asha", or just "Welcome" if there's no name to use. */
+const greet = (words: string, booking: Booking) =>
+  firstName(booking) ? `${words}, ${firstName(booking)}` : words;
 
 const stay = (booking: Booking, rows: [string, string][] = []): Part => ({
   type: "stay",
@@ -67,7 +79,7 @@ async function toGuest(
   await sendEmail({
     to: booking.email,
     replyTo: site.contact.email ?? undefined,
-    subject,
+    subject: subjectFor(subject),
     ...render({ ...design, audience: "guest", strip: testStrip() }),
   });
 }
@@ -92,7 +104,7 @@ function toManager(
   return sendEmail({
     to: managerEmail(),
     replyTo: email ?? undefined,
-    subject,
+    subject: subjectFor(subject),
     ...render({
       audience: "team",
       strip: testStrip(),
@@ -164,9 +176,17 @@ export async function emailConfirmation(booking: Booking) {
   const home = findSpace(booking.space)?.home.name ?? "Freyja";
   await toGuest(booking, `Your stay is booked, ${booking.reference}`, {
     preview: `${home}, from ${formatDate(booking.arrival)}. We look forward to welcoming you.`,
-    title: `We’ll have the kettle on, ${firstName(booking)}.`,
+    title: `${greet("We’ll have the kettle on", booking)}.`,
     hasPhoto: true,
     parts: [
+      ...(isTestMode()
+        ? [
+            {
+              type: "alert",
+              text: "This is a sample of the email you’ll get when you book for real. We may get in touch about the dates you picked. If you’d like to stay with us, reply to this email and tell us.",
+            } as const,
+          ]
+        : []),
       {
         type: "text",
         text: `Your stay at ${home} is booked, and we look forward to welcoming you. There’ll be a desk of your own to work at, breakfast every morning, and good company when you want it.`,
@@ -174,7 +194,12 @@ export async function emailConfirmation(booking: Booking) {
       stay(
         booking,
         booking.total
-          ? [["Paid", `${money(booking.total)}, including GST`]]
+          ? [
+              [
+                isTestMode() ? "Price" : "Paid",
+                `${money(booking.total)}, including GST`,
+              ],
+            ]
           : [],
       ),
       {
@@ -217,10 +242,20 @@ export async function emailTeam(booking: Booking) {
     `New booking from ${formatDate(booking.arrival)}, ${booking.reference}`,
     {
       preview: `${booking.name}, ${placeName(booking)}, ${nightsText(booking)}, ${money(booking.total)}.`,
-      title: `${firstName(booking)} is coming to stay.`,
+      title: isTestMode()
+        ? `${firstName(booking) || "Someone"} tried booking a stay.`
+        : `${firstName(booking) || "A guest"} is coming to stay.`,
+      before: isTestMode()
+        ? [
+            {
+              type: "text",
+              text: "These are the dates and details from a test booking. If she isn’t one of your testers, she may be interested in staying.",
+            },
+          ]
+        : [],
       rows: [
         [
-          "Paid",
+          isTestMode() ? "Price" : "Paid",
           `${money(booking.total)}, including ${money(booking.gst)} GST`,
         ],
       ],
@@ -238,6 +273,8 @@ export const announceBooking = (booking: Booking) =>
 const refundText = ({ refund_amount, refund_status }: Booking) =>
   refund_amount === 0
     ? "There is no refund for this booking."
+    : isTestMode()
+      ? `In a real booking, we’d refund ${money(refund_amount)}. This was a test, so there’s nothing to pay back.`
     : refund_status === "sent"
       ? `We’ve sent your refund of ${money(refund_amount)}. It usually reaches you within 5 to 7 working days.`
       : `We’re arranging your refund of ${money(refund_amount)}.`;
@@ -252,7 +289,7 @@ export const announceLatePayment = (booking: Booking) =>
   sendAll(booking.reference, [
     toGuest(booking, `We couldn’t complete your booking ${booking.reference}`, {
       preview: refundText(booking),
-      title: `We’re so sorry, ${firstName(booking)}.`,
+      title: `${greet("We’re so sorry", booking)}.`,
       parts: [
         {
           type: "text",
@@ -286,7 +323,7 @@ export const announceCancellation = (booking: Booking) =>
       parts: [
         {
           type: "text",
-          text: `We’re sorry you won’t be with us this time, ${firstName(booking)}. If Goa calls again, we’d love to have you.`,
+          text: `${greet("We’re sorry you won’t be with us this time", booking)}. If Goa calls again, we’d love to have you.`,
         },
         ...(booking.total
           ? [{ type: "alert", text: refundText(booking) } as const]
@@ -301,7 +338,7 @@ export const announceMove = (booking: Booking) =>
   sendAll(booking.reference, [
     toGuest(booking, `New dates for your stay, ${booking.reference}`, {
       preview: `Now from ${formatDate(booking.arrival)} to ${formatDate(booking.departure)}.`,
-      title: `Your new dates are set, ${firstName(booking)}.`,
+      title: `${greet("Your new dates are set", booking)}.`,
       parts: [
         {
           type: "text",

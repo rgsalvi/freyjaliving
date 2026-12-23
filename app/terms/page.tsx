@@ -33,6 +33,8 @@ export default function TermsPage() {
         <p className="lead">
           Sending us a form is an enquiry. It doesn’t reserve a space or commit
           you to a stay, and there’s nothing to pay.
+          {site.status === "testing" &&
+            " Our booking page is a test for now, so it doesn’t charge you or reserve a stay either."}
         </p>
       )}
       <p>

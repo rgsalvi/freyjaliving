@@ -10,6 +10,7 @@ import { database, tables, type Transaction } from "./db";
 import {
   capture,
   createOrder,
+  isTestMode,
   paymentsForOrder,
   refund,
   type Payment,
@@ -69,6 +70,13 @@ export type Guest = {
 /** Unpaid bookings one visitor can have open at once. */
 const holdsPerVisitor = 4;
 
+/**
+ * Anyone can finish a test booking without paying, and each one sends emails. So
+ * there's a limit for each visitor and for everyone together, every 24 hours.
+ */
+const testsPerVisitor = 15;
+const testsPerDay = 40;
+
 function newReference() {
   const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   return `FL-${Array.from({ length: 6 }, () => letters[randomInt(letters.length)]).join("")}`;
@@ -88,9 +96,18 @@ async function change<T>(work: (sql: Transaction) => Promise<T>) {
       )
       delete from ${transaction(bedNights)}
       where booking_id in (select id from ended)`;
+    await transaction`
+      delete from ${transaction(bedNights)} where booking_id in (
+        select id from ${transaction(bookings)} where ${isFaded(transaction)}
+      )`;
     return work(transaction);
   })) as T;
 }
+
+/** After a day, a test booking stops keeping others from trying its dates. */
+const isFaded = (sql: Transaction) => sql`
+  (${isTestMode()} and payment_id is not null
+    and paid_at < now() - interval '1 day')`;
 
 async function takenFrom(
   sql: Transaction,
@@ -101,6 +118,7 @@ async function takenFrom(
     select beds, arrival, departure from ${sql(tables().bookings)}
     where departure > ${today} and id <> ${exceptId}
       and not (status = 'hold' and token = ${exceptHold})
+      and not coalesce(${isFaded(sql)}, false)
       and (status in ('confirmed', 'blocked')
         or (status = 'hold' and expires_at >= now()))`;
 }
@@ -192,7 +210,7 @@ export async function hold(
   visitor: string,
   /** The hold this visitor made a moment ago, if she is starting again. */
   previousToken?: string,
-): Promise<Booking | "taken" | "too-many"> {
+): Promise<Booking | "taken" | "too-many" | "enough-tests"> {
   const price = quote(space, arrival, departure);
   const { bookings } = tables();
   const held = await change(async (sql) => {
@@ -206,6 +224,16 @@ export async function hold(
       select count(*)::int as count from ${sql(bookings)}
       where status = 'hold' and visitor = ${visitor}`;
     if (count >= holdsPerVisitor) return "too-many" as const;
+    if (isTestMode()) {
+      const [tests] = await sql<{ all: number; hers: number }[]>`
+        select count(*)::int as "all",
+          (count(*) filter (where visitor = ${visitor}))::int as hers
+        from ${sql(bookings)}
+        where payment_id is not null and paid_at > now() - interval '1 day'`;
+      if (tests.all >= testsPerDay || tests.hers >= testsPerVisitor) {
+        return "enough-tests" as const;
+      }
+    }
 
     const taken = await takenFrom(sql, todayInIndia());
     const place = choosePlace(space, taken, arrival, departure);

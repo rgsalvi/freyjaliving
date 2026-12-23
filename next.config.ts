@@ -10,14 +10,20 @@ const otherHosts = [
   "freyjaliving.vercel.app",
 ];
 
+/**
+ * "on" takes real bookings, and needs live Razorpay keys. Until there are some,
+ * visitors can try booking, clearly marked as a test. Set NEXT_PUBLIC_BOOKING to
+ * "off" to show the enquiry form instead.
+ */
+function bookingMode() {
+  const setting = process.env.NEXT_PUBLIC_BOOKING;
+  if (setting === "off" || !process.env.DATABASE_URL) return "off";
+  if (!process.env.RAZORPAY_KEY_ID?.startsWith("rzp_live_")) return "test";
+  return setting === "on" ? "on" : "off";
+}
+
 const nextConfig: NextConfig = {
-  // Previews show booking, so it can be tried there. The live site shows it only
-  // when NEXT_PUBLIC_BOOKING is "on".
-  env: {
-    NEXT_PUBLIC_BOOKING:
-      process.env.NEXT_PUBLIC_BOOKING ||
-      (process.env.VERCEL_ENV === "preview" ? "on" : "off"),
-  },
+  env: { NEXT_PUBLIC_BOOKING: bookingMode() },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

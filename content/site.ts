@@ -1,17 +1,29 @@
-export type SiteStatus = "opening-soon" | "taking-requests" | "booking";
+export type SiteStatus =
+  | "opening-soon"
+  | "taking-requests"
+  | "testing"
+  | "booking";
 
 /**
  * "opening-soon": visitors register their interest.
  * "taking-requests": visitors ask for specific dates and the team confirms by
  * reply. Neither of these takes a payment or confirms a booking by itself.
- * "booking": visitors book and pay online. NEXT_PUBLIC_BOOKING turns this on.
+ * "testing": visitors can try booking. Nothing is charged or reserved, and those
+ * who want to stay register their interest on /enquire.
+ * "booking": visitors book and pay online.
+ * next.config.ts works out which of the last two applies.
  */
 const status: SiteStatus =
-  process.env.NEXT_PUBLIC_BOOKING === "on" ? "booking" : "opening-soon";
+  process.env.NEXT_PUBLIC_BOOKING === "on"
+    ? "booking"
+    : process.env.NEXT_PUBLIC_BOOKING === "test"
+      ? "testing"
+      : "opening-soon";
 
 const ctaLabels: Record<SiteStatus, string> = {
   "opening-soon": "Register your interest",
   "taking-requests": "Request your stay",
+  testing: "Try booking a stay",
   booking: "Book your stay",
 };
 
@@ -31,6 +43,13 @@ export const site = {
     instagram: "https://www.instagram.com/freyjaliving/" as string | null,
   },
 };
+
+/** Whether /book shows the booking form, for real or as a test. */
+export const isBookingOpen =
+  site.status === "booking" || site.status === "testing";
+
+/** Where visitors tell us about a stay without booking it. */
+export const enquiryPath = site.status === "testing" ? "/enquire" : "/book";
 
 export const nav = [
   { href: "/the-freyja-way", label: "The Freyja way" },

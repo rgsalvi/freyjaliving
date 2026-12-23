@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { CheckoutPanel } from "@/components/checkout";
+import { TestNotice } from "@/components/test-notice";
 import { PaymentCheck } from "@/components/payment-check";
 import { business, findSpace } from "@/content/booking";
 import { checkIn, checkOut } from "@/content/policies";
@@ -50,6 +51,7 @@ async function BookingDetails({
     <>
       <PaymentCheck token={booking.token} />
       <h1>We haven’t received a payment for this booking.</h1>
+      <TestNotice />
       <p>
         If you’ve just paid, this page will update by itself in a moment. If it
         doesn’t, message us and quote {booking.reference}.
@@ -72,17 +74,18 @@ function Confirmed({ booking }: { booking: Booking }) {
   const whatsapp = whatsappLinkWith(
     `Hello, this is about my booking ${booking.reference}.`,
   );
+  const isTest = isTestMode();
   const hasLeft = booking.departure <= today;
   return (
     <>
-      <h1>Your stay is booked.</h1>
-      {isTestMode() && (
-        <p className="test-note">This is a test booking. No money moved.</p>
-      )}
+      <h1>{isTest ? "Your test booking went through." : "Your stay is booked."}</h1>
+      {isTest && <TestNotice />}
       <p className="lead">
         {hasLeft
           ? `Thank you for staying with us, ${booking.name}.`
-          : `Thank you, ${booking.name}. We look forward to welcoming you on ${formatDate(booking.arrival)}.`}
+          : isTest
+            ? `Thank you, ${booking.name}. This is what you’ll see when you book for real.`
+            : `Thank you, ${booking.name}. We look forward to welcoming you on ${formatDate(booking.arrival)}.`}
       </p>
       <div className="receipt">
         <div>
@@ -150,7 +153,7 @@ function Confirmed({ booking }: { booking: Booking }) {
 function Receipt({ booking }: { booking: Booking }) {
   return (
     <div>
-      <h2>Payment receipt</h2>
+      <h2>{isTestMode() ? "Sample receipt" : "Payment receipt"}</h2>
       <dl className="summary-list">
         <Row name="Stay">
           {money(booking.subtotal)}
@@ -165,7 +168,7 @@ function Receipt({ booking }: { booking: Booking }) {
           <span className="summary-note">{booking.gst_percent}%</span>
         </Row>
         <div className="summary-total">
-          <dt>Total paid</dt>
+          <dt>{isTestMode() ? "Total" : "Total paid"}</dt>
           <dd>{money(booking.total)}</dd>
         </div>
         {booking.paid_at && (
@@ -187,13 +190,16 @@ function Cancelled({ booking }: { booking: Booking }) {
   return (
     <>
       <h1>This booking is cancelled.</h1>
+      <TestNotice />
       <p className="lead">
         {booking.reference}, {placeName(booking)}, from{" "}
         {formatDate(booking.arrival)} to {formatDate(booking.departure)}.
       </p>
       {booking.refund_amount > 0 && (
         <p>
-          {booking.refund_status === "sent"
+          {isTestMode()
+            ? `In a real booking, we’d refund ${money(booking.refund_amount)}.`
+            : booking.refund_status === "sent"
             ? `We’ve sent your refund of ${money(booking.refund_amount)}. It usually reaches you within 5 to 7 working days.`
             : `We’re arranging your refund of ${money(booking.refund_amount)}.`}
         </p>

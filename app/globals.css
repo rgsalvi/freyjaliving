@@ -1604,6 +1604,18 @@ input[type="checkbox"] {
   font-weight: 500;
 }
 
+.test-note a {
+  color: inherit;
+}
+
+.test-note p {
+  margin-bottom: 0.5rem;
+}
+
+.test-note p:last-child {
+  margin-bottom: 0;
+}
+
 .price-line {
   margin-bottom: 1.5rem;
 }

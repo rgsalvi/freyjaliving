@@ -27,19 +27,30 @@ Search engines can index the site only when it was deployed with a custom domain
 
 ## Online booking
 
-Guests choose dates and a space on `/book`, pay in full through Razorpay, and get a confirmation page and email. The team sees and manages bookings on `/manage`. On the live site, booking is off until `NEXT_PUBLIC_BOOKING` is `on`, and `/book` shows the enquiry form until then.
+Guests choose dates and a space on `/book`, pay in full through Razorpay, and get a confirmation page and email. The team sees and manages bookings on `/manage`.
 
-### Trying it without payments
+`next.config.ts` decides what `/book` shows when the site is built:
 
-Every preview deployment shows booking. Until it has Razorpay keys, a marked practice step stands in for the payment, so you can go through the whole flow and `/manage`. It needs `DATABASE_URL`, and `RESEND_API_KEY` for the emails, set for Preview.
+| What's set in Vercel | What `/book` shows |
+| --- | --- |
+| No live Razorpay keys | A test of booking. Nothing is charged or reserved, and every page and email says so. |
+| Live Razorpay keys, and `NEXT_PUBLIC_BOOKING` is `on` | Real booking and payment |
+| `NEXT_PUBLIC_BOOKING` is `off`, or there's no `DATABASE_URL` | The enquiry form |
+
+### The test
+
+Anyone can try booking on the live site. To switch the test off, set `NEXT_PUBLIC_BOOKING` to `off` in Vercel and redeploy.
+
+- Without Razorpay keys, a practice step stands in for the payment. With test keys, Razorpay's test cards work.
+- The enquiry form moves to `/enquire`, and the test pages link to it.
+- Test bookings are stored apart from real ones. After a day they stop blocking their dates for others, but stay listed on `/manage`.
+- There can be 15 test bookings a day for each visitor and 40 altogether, so nobody can use the emails for spam or use up Resend's daily limit.
 
 Booking emails are written in `lib/booking-emails.ts` and drawn by `lib/email-design.ts`. Their pictures are in `email-images/` and travel inside each email.
 
-The live site can't use the practice step. Practice bookings are stored apart from real ones.
-
 ### Setting it up
 
-Do this first with Razorpay's test keys and only for Vercel's **Preview** environment, so the live site doesn't change.
+Do this first with Razorpay's test keys and only for Vercel's **Preview** environment.
 
 1. In Vercel, open **Storage**, create a **Neon** Postgres database in **Singapore** and connect it to this project. That sets `DATABASE_URL`. The site's server code runs in Singapore too (`vercel.json`), so keep the two together. The tables are created the first time they are needed.
 2. In Razorpay, switch to **Test mode**, create API keys, and add them in Vercel as `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`.

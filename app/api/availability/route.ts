@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { spaces } from "@/content/booking";
 import { holdCookie } from "@/lib/hold-cookie";
-import { site } from "@/content/site";
+import { isBookingOpen } from "@/content/site";
 import { availability } from "@/lib/bookings";
 import { dateErrors, todayInIndia } from "@/lib/stays";
 
@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   const arrival = searchParams.get("arrival") ?? "";
   const departure = searchParams.get("departure") ?? "";
   const errors = dateErrors(arrival, departure, todayInIndia());
-  if (site.status !== "booking" || Object.keys(errors).length) {
+  if (!isBookingOpen || Object.keys(errors).length) {
     return Response.json({ error: "Choose other dates." }, { status: 400 });
   }
   const options = spaces.filter(

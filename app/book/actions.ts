@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { after } from "next/server";
 import { holdMinutes } from "@/content/booking";
-import { site } from "@/content/site";
+import { isBookingOpen } from "@/content/site";
 import { announce } from "@/lib/booking-emails";
 import { readBooking, type BookingErrors } from "@/lib/booking-form";
 import { checkPayment, findBooking, hold, settle } from "@/lib/bookings";
@@ -24,7 +24,7 @@ export async function startBooking(
   _previous: StartState,
   form: FormData,
 ): Promise<StartState> {
-  if (site.status !== "booking") {
+  if (!isBookingOpen) {
     return { status: "failed", message: "Online booking isn’t open yet." };
   }
   // Hidden from people, so only automated submissions fill it in.
@@ -59,6 +59,13 @@ export async function startBooking(
         message: `You have several unpaid bookings open. Wait ${holdMinutes} minutes, or message us and we’ll help.`,
       };
     }
+    if (result === "enough-tests") {
+      return {
+        status: "failed",
+        message:
+          "We’ve had a lot of test bookings today. Please try again tomorrow, or register your interest and we’ll reply about your dates.",
+      };
+    }
     jar.set(holdCookie, result.token, {
       httpOnly: true,
       sameSite: "lax",
@@ -83,7 +90,7 @@ async function visitorId() {
   const address =
     list.get("x-real-ip") ?? list.get("x-forwarded-for")?.split(",")[0] ?? "";
   return createHash("sha256")
-    .update(`${process.env.RAZORPAY_KEY_SECRET}|${address}`)
+    .update(`${process.env.RAZORPAY_KEY_SECRET ?? process.env.DATABASE_URL}|${address}`)
     .digest("hex")
     .slice(0, 24);
 }
@@ -108,9 +115,9 @@ export async function confirmPayment(
   if (settled.outcome !== "unpaid") after(() => announce(settled));
 }
 
-/** Stands in for a payment on a preview. Does nothing on the live site. */
+/** Stands in for a payment while booking is a test. */
 export async function practisePayment(token: string) {
-  if (!isPractice()) return;
+  if (!isPractice() || !isBookingOpen) return;
   const booking = await findBooking(String(token));
   if (!booking?.order_id) return;
   const settled = await settle({
