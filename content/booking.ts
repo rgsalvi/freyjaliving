@@ -93,7 +93,7 @@ function space(
   { rate = 0, opensWith = type }: { rate?: number; opensWith?: StayType } = {},
 ): Space {
   const option = stayOption(home, type)!;
-  const { label, perNight } = option.rates[rate];
+  const { label, perNight, note } = option.rates[rate];
   const places =
     type === "bed"
       ? roomsUsed.flatMap((room) =>
@@ -112,7 +112,7 @@ function space(
     label,
     perNight,
     maxGuests: option.maxGuests,
-    summary: option.summary,
+    summary: note ?? option.summary,
     opening: stayOption(home, opensWith)?.opening ?? home.opening,
     places,
   };

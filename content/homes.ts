@@ -19,6 +19,8 @@ export type Rate = {
   label: string;
   /** Tells this rate apart when a way of staying has more than one. */
   where?: string;
+  /** What she gets for this price, when that's why the rates differ. */
+  note?: string;
   /** In rupees, before GST. For the whole space, however many women share it. */
   perNight: number;
 };
@@ -119,11 +121,13 @@ export const marigold: Home = {
         {
           label: "Twin bed, standard bedroom",
           where: "in the standard bedroom",
+          note: "Our best-value stay: a calm room to sleep in, shared with one other woman, and first call on the long work table in the living area. The room has no bathroom, balcony or desk of its own, so you use the second bathroom.",
           perNight: 1700,
         },
         {
-          label: "Twin bed, master bedroom with its own bathroom",
+          label: "Twin bed, master bedroom",
           where: "in the master bedroom",
+          note: "Room to spread out, shared with one other woman: a desk of your own, and an attached bathroom and a large balcony for the two of you.",
           perNight: 2100,
         },
       ],
@@ -141,11 +145,13 @@ export const marigold: Home = {
         {
           label: "Standard bedroom",
           where: "for the standard bedroom",
+          note: "Our best-value bedroom: a calm room to sleep in, for you alone or with a friend, and first call on the long work table in the living area. The room has no bathroom, balcony or desk of its own, so you use the second bathroom.",
           perNight: 3400,
         },
         {
-          label: "Master bedroom, with its own bathroom",
+          label: "Master bedroom",
           where: "for the master bedroom",
+          note: "Room to spread out, for you alone or with a friend: two desks, an attached bathroom and a large balcony.",
           perNight: 4200,
         },
       ],

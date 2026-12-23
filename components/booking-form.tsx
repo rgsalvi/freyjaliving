@@ -126,7 +126,11 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
   const [home, setHome] = useState(defaults.home);
   const [women, setWomen] = useState(defaults.women);
   const [space, setSpace] = useState(() =>
-    fitting(defaults.home, defaults.women, ({ stay }) => stay === defaults.stay),
+    fitting(
+      defaults.home,
+      defaults.women,
+      ({ stay }) => stay === defaults.stay,
+    ),
   );
   const [arrival, setArrival] = useState(defaults.arrival);
   const [departure, setDeparture] = useState(defaults.departure);
@@ -140,7 +144,9 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
   const today = useToday();
 
   const problems =
-    today && arrival && departure ? dateErrors(arrival, departure, today) : null;
+    today && arrival && departure
+      ? dateErrors(arrival, departure, today)
+      : null;
   const hasDates = problems !== null && Object.keys(problems).length === 0;
   const nights = nightsBetween(arrival, departure);
   const available = useAvailability(
@@ -170,6 +176,14 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
   const tomorrow = today && addDays(today, 1);
   const earliest = tomorrow && tomorrow > opens ? tomorrow : opens;
 
+  function withPrice(summary: string, price: string) {
+    return (
+      <>
+        {summary} <span className="stay-choice-price">{price}</span>
+      </>
+    );
+  }
+
   function describe(item: Space) {
     if (women > item.maxGuests) {
       return item.maxGuests === 1
@@ -180,9 +194,12 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
       ? available.find(({ id }) => id === item.id)
       : undefined;
     const rate = `${rupees(item.perNight)} a night, plus GST.`;
-    if (!result) return `${item.summary} ${rate}`;
+    if (!result) return withPrice(item.summary, rate);
     if (result.free) {
-      return `${item.summary} ${rate} ${money(result.quote.total)} for ${result.quote.nights} nights with GST.`;
+      return withPrice(
+        item.summary,
+        `${rate} ${money(result.quote.total)} for ${result.quote.nights} nights with GST.`,
+      );
     }
     const opening =
       arrival < item.opening.earliestArrival
@@ -265,7 +282,9 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
               <Field
                 name="arrival"
                 label="Arriving"
-                error={problems?.arrival ?? (arrival ? undefined : errors.arrival)}
+                error={
+                  problems?.arrival ?? (arrival ? undefined : errors.arrival)
+                }
               >
                 {(props) => (
                   <input
@@ -313,7 +332,9 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
                     type="button"
                     className="chip"
                     aria-pressed={nights === length.nights}
-                    onClick={() => setDeparture(addDays(arrival, length.nights))}
+                    onClick={() =>
+                      setDeparture(addDays(arrival, length.nights))
+                    }
                   >
                     {length.label}
                   </button>
@@ -427,7 +448,12 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
               error={errors.phone}
             >
               {(props) => (
-                <input {...props} type="tel" autoComplete="tel" maxLength={30} />
+                <input
+                  {...props}
+                  type="tel"
+                  autoComplete="tel"
+                  maxLength={30}
+                />
               )}
             </Field>
             <Field
@@ -480,8 +506,8 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
               : isTest
                 ? "Continue the test"
                 : found?.free
-                ? `Pay ${money(found.quote.total)}`
-                : "Continue to payment"}
+                  ? `Pay ${money(found.quote.total)}`
+                  : "Continue to payment"}
           </button>
           <p className="form-note">
             {isTest
@@ -522,8 +548,7 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
                 <dd>
                   {money(found.quote.subtotal)}
                   <span className="summary-note">
-                    {found.quote.nights} nights at{" "}
-                    {money(found.quote.perNight)}
+                    {found.quote.nights} nights at {money(found.quote.perNight)}
                   </span>
                 </dd>
               </div>
@@ -544,8 +569,8 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
           )}
         </dl>
         <p>
-          Breakfast, daily housekeeping, weekly washing and the e-bikes are
-          included.
+          Whichever space you choose, breakfast, daily housekeeping, weekly
+          washing and the e-bikes are included.
         </p>
         {hasDates && today && <RefundTerms arrival={arrival} today={today} />}
       </aside>

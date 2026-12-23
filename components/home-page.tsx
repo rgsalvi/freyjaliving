@@ -111,8 +111,8 @@ export function HomePage({ home }: { home: Home }) {
             costs the same however many of you share it.
           </p>
           <p>
-            Breakfast, daily housekeeping, weekly washing and the e-bikes are
-            included.
+            Whichever you choose, breakfast, daily housekeeping, weekly washing
+            and the e-bikes are included.
           </p>
         </div>
         <dl className="ruled-list">
@@ -121,7 +121,10 @@ export function HomePage({ home }: { home: Home }) {
             .map((rate) => (
               <div key={rate.label}>
                 <dt>{rate.label}</dt>
-                <dd>{rupees(rate.perNight)} a night</dd>
+                <dd>
+                  {rupees(rate.perNight)} a night
+                  {rate.note && <p className="rate-note">{rate.note}</p>}
+                </dd>
               </div>
             ))}
         </dl>
