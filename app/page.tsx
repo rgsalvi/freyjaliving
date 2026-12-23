@@ -121,10 +121,9 @@ export default function HomePage() {
       <section className="siolim">
         <div className="wrap siolim-grid">
           <Photo
-            name="goanHouse"
+            name="siolimRiver"
             shape="sweep-right"
             sizes="(min-width: 900px) 46vw, 100vw"
-            caption="A house in Goa, not one of ours"
             className="siolim-photo"
           />
           <div className="siolim-text">
@@ -250,7 +249,6 @@ export default function HomePage() {
           name="palmRoad"
           ratio="4 / 5"
           sizes="(min-width: 900px) 42vw, 100vw"
-          caption="A palm-lined road in Goa"
           className="pace-photo"
         />
       </section>

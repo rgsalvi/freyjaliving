@@ -157,7 +157,6 @@ export default function LivingPage() {
             name="palmRoad"
             ratio="4 / 5"
             sizes="(min-width: 900px) 42vw, 100vw"
-            caption="A palm-lined road in Goa"
           />
         </div>
       </section>

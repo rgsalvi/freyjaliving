@@ -61,10 +61,6 @@ export function Footer() {
           </ul>
         </nav>
       </div>
-      <p className="wrap footer-note">
-        Photographs on this site show moments we love. They are not pictures of
-        our homes, team or guests.
-      </p>
     </footer>
   );
 }

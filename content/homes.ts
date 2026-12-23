@@ -45,7 +45,7 @@ export type Home = {
   stayOptions: StayOption[];
   /** Shows the diagram of what is shared, which is drawn for the apartment. */
   hasStayMap: boolean;
-  photo: "goanHouse" | "palmRoad";
+  photo: "siolimRiver" | "palmRoad";
 };
 
 /** The shortest stay offered, in nights. */
@@ -136,7 +136,7 @@ export const marigold: Home = {
     },
   ],
   hasStayMap: true,
-  photo: "goanHouse",
+  photo: "siolimRiver",
 };
 
 const groundFloorOpening: Opening = {

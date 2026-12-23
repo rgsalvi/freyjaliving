@@ -7,7 +7,6 @@ type Props = {
   ratio?: string;
   sizes: string;
   shape?: "sweep-left" | "sweep-right";
-  caption?: string;
   /** Loads straight away. Use it only for a picture at the top of a page. */
   priority?: boolean;
   className?: string;
@@ -18,7 +17,6 @@ export function Photo({
   ratio,
   sizes,
   shape,
-  caption,
   priority,
   className = "",
 }: Props) {
@@ -39,7 +37,6 @@ export function Photo({
           style={photo.focus ? { objectPosition: photo.focus } : undefined}
         />
       </div>
-      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }
