@@ -95,6 +95,9 @@ async function createTables(sql: Transaction) {
       cancelled_at timestamptz,
       created_at timestamptz not null default now()
     )`;
+  await sql`
+    alter table ${sql(bookings)}
+    add column if not exists team_emailed_at timestamptz`;
   // The key means no bed can ever be given to two bookings on the same night.
   await sql`
     create table if not exists ${sql(bedNights)} (

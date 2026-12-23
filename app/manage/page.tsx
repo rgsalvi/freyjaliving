@@ -5,7 +5,7 @@ import { ManageForm } from "@/components/manage-form";
 import { MissedPayments } from "@/components/missed-payments";
 import { beds, spaces } from "@/content/booking";
 import { homes } from "@/content/homes";
-import { bookingUrl, placeName } from "@/lib/booking-emails";
+import { bookingUrl, needsTeamEmail, placeName } from "@/lib/booking-emails";
 import { listBookings, type Booking } from "@/lib/bookings";
 import { addDays, nightsBetween, parseDate } from "@/lib/enquiry";
 import { requireManager } from "@/lib/manager";
@@ -258,7 +258,13 @@ function BookingItem({ booking, today }: { booking: Booking; today: string }) {
         {message && <p className="manage-message">{message}</p>}
         {email && !booking.emailed_at && (
           <p className="field-error">
-            Her confirmation email hasn’t been sent. Send it again below.
+            Her confirmation email hasn’t been sent. You can send it again under
+            “Change or cancel”.
+          </p>
+        )}
+        {needsTeamEmail(booking) && (
+          <p className="field-error">
+            Your own email about this booking hasn’t been sent.
           </p>
         )}
       </div>
@@ -271,7 +277,11 @@ function BookingItem({ booking, today }: { booking: Booking; today: string }) {
             </p>
             <ManageForm
               action={resendConfirmation}
-              label="Send her confirmation again"
+              label={
+                needsTeamEmail(booking)
+                  ? "Send both emails again"
+                  : "Send her confirmation again"
+              }
               quiet
             >
               <input type="hidden" name="id" value={id} />

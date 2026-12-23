@@ -3,7 +3,7 @@ type Email = { to: string; subject: string; text: string; replyTo?: string };
 /** Throws if the email could not be handed to Resend. */
 export async function sendEmail({ to, subject, text, replyTo }: Email) {
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) throw new Error("Set RESEND_API_KEY in Vercel.");
+  if (!apiKey) throw new Error("RESEND_API_KEY is missing in Vercel for this environment.");
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -21,5 +21,8 @@ export async function sendEmail({ to, subject, text, replyTo }: Email) {
     }),
     signal: AbortSignal.timeout(10_000),
   });
-  if (!response.ok) throw new Error(`Resend answered ${response.status}`);
+  if (!response.ok) {
+    const problem = await response.json().catch(() => null);
+    throw new Error(problem?.message ?? `Resend answered ${response.status}.`);
+  }
 }

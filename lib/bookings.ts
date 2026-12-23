@@ -52,7 +52,9 @@ export type Booking = {
   refund_status: "pending" | "sent" | "failed" | null;
   refund_problem: string | null;
   expires_at: Date | null;
+  /** When the guest was sent her confirmation, and the team its notice. */
   emailed_at: Date | null;
+  team_emailed_at: Date | null;
   created_at: Date;
 };
 
@@ -397,10 +399,13 @@ export async function refundFailed(refundId: string) {
   );
 }
 
-export async function markEmailed(id: number) {
+export async function markEmailed(
+  id: number,
+  column: "emailed_at" | "team_emailed_at",
+) {
   const sql = await database();
   await sql`
-    update ${sql(tables().bookings)} set emailed_at = now() where id = ${id}`;
+    update ${sql(tables().bookings)} set ${sql(column)} = now() where id = ${id}`;
 }
 
 /* For the bookings page. */

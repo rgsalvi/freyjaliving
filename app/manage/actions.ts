@@ -8,6 +8,8 @@ import {
   announceCancellation,
   announceMove,
   emailConfirmation,
+  emailTeam,
+  needsTeamEmail,
 } from "@/lib/booking-emails";
 import {
   addByHand,
@@ -189,12 +191,16 @@ export async function resendConfirmation(
   }
   try {
     await emailConfirmation(booking);
+    // The team's own notice goes again only if it failed the first time.
+    if (needsTeamEmail(booking)) await emailTeam(booking);
     refresh();
     return { ok: true, message: `Sent to ${booking.email}.` };
   } catch (error) {
+    console.error(`Emails about ${booking.reference} not sent:`, error);
+    refresh();
     return {
       ok: false,
-      message: `Not sent. ${error instanceof Error ? error.message : ""}`,
+      message: `Not everything was sent. ${error instanceof Error ? error.message : ""}`,
     };
   }
 }

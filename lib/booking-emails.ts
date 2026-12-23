@@ -96,15 +96,24 @@ export async function emailConfirmation(booking: Booking) {
     "",
     `Your booking and receipt: ${bookingUrl(booking)}`,
   ]);
-  await markEmailed(booking.id);
+  await markEmailed(booking.id, "emailed_at");
+}
+
+/** Only bookings paid for online are announced to the team. */
+export const needsTeamEmail = (booking: Booking) =>
+  booking.payment_id !== null && !booking.team_emailed_at;
+
+export async function emailTeam(booking: Booking) {
+  await toManager(`New booking ${booking.reference}`, booking, [
+    `Paid: ${money(booking.total)}, including ${money(booking.gst)} GST`,
+  ]);
+  await markEmailed(booking.id, "team_emailed_at");
 }
 
 export const announceBooking = (booking: Booking) =>
   sendAll(booking.reference, [
     emailConfirmation(booking),
-    toManager(`New booking ${booking.reference}`, booking, [
-      `Paid: ${money(booking.total)}, including ${money(booking.gst)} GST`,
-    ]),
+    emailTeam(booking),
   ]);
 
 const refundText = ({ refund_amount, refund_status }: Booking) =>
