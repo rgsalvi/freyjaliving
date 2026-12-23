@@ -11,6 +11,11 @@ const pexels = "https://www.pexels.com/photo";
 
 /** Photographs of the homes themselves. */
 const homePhotos = {
+  ensoOutside: {
+    file: "enso-outside.jpg",
+    alt: "Enso Villa from the gate, a white house with blue columns, two verandas and tall palms around it",
+    focus: "30% 50%",
+  },
   ensoVeranda: {
     file: "enso-veranda.jpg",
     alt: "The veranda at Enso Villa, with blue walls and doors, patterned floor tiles and tall trees beyond the railing",
@@ -121,12 +126,6 @@ export const stockPhotos = {
     creator: "Rohit Sharma",
     source: `${pexels}/beach-and-hill-on-sea-coast-20717139/`,
     focus: "50% 70%",
-  },
-  choraoVillage: {
-    file: "chorao-village.jpg",
-    alt: "A village road beside still water and tall palms in Chorao, Goa",
-    creator: "Ericson Fernandes",
-    source: `${pexels}/village-with-pier-on-river-in-forest-19115418/`,
   },
   anjunaBoats: {
     file: "anjuna-boats.jpg",
