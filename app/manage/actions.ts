@@ -9,7 +9,7 @@ import {
   announceMove,
   emailConfirmation,
   emailTeam,
-  needsTeamEmail,
+  isAnnounced,
 } from "@/lib/booking-emails";
 import {
   addByHand,
@@ -191,8 +191,7 @@ export async function resendConfirmation(
   }
   try {
     await emailConfirmation(booking);
-    // The team's own notice goes again only if it failed the first time.
-    if (needsTeamEmail(booking)) await emailTeam(booking);
+    if (isAnnounced(booking)) await emailTeam(booking);
     refresh();
     return { ok: true, message: `Sent to ${booking.email}.` };
   } catch (error) {

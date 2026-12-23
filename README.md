@@ -33,6 +33,8 @@ Guests choose dates and a space on `/book`, pay in full through Razorpay, and ge
 
 Every preview deployment shows booking. Until it has Razorpay keys, a marked practice step stands in for the payment, so you can go through the whole flow and `/manage`. It needs `DATABASE_URL`, and `RESEND_API_KEY` for the emails, set for Preview.
 
+Booking emails are written in `lib/booking-emails.ts` and drawn by `lib/email-design.ts`. Their pictures are in `email-images/` and travel inside each email.
+
 The live site can't use the practice step. Practice bookings are stored apart from real ones.
 
 ### Setting it up

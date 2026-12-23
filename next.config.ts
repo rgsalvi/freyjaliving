@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // The pictures inside booking emails, read from disk when one is sent.
+  outputFileTracingIncludes: { "/*": ["./email-images/*"] },
   images: {
     formats: ["image/avif", "image/webp"],
   },
