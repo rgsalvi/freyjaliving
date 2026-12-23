@@ -20,9 +20,9 @@ export const site = {
   showMilestoneGift: false,
   /** Each of these appears on the site as soon as it has a value. */
   contact: {
-    email: null as string | null,
+    email: "freyjaliving@gmail.com" as string | null,
     /** Full number with country code, digits only. */
-    whatsapp: null as string | null,
+    whatsapp: "919673639468" as string | null,
     instagram: null as string | null,
   },
 };
@@ -34,8 +34,13 @@ export const nav = [
   { href: "/faq", label: "FAQs" },
 ];
 
-export const whatsappLink = site.contact.whatsapp
-  ? `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(
-      "Hello, I'd like to ask about staying at Freyja Living.",
-    )}`
-  : null;
+/** Opens a WhatsApp chat with the message written but not yet sent. */
+export function whatsappLinkWith(message: string) {
+  return site.contact.whatsapp
+    ? `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(message)}`
+    : null;
+}
+
+export const whatsappLink = whatsappLinkWith(
+  "Hello, I'd like to ask about staying at Freyja Living.",
+);

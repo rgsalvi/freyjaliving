@@ -10,11 +10,11 @@ The website for Freyja Living, built with Next.js for hosting on Vercel.
 | Variable | What it does |
 | --- | --- |
 | `RESEND_API_KEY` | Sends the enquiry forms by email. Create a key at [resend.com](https://resend.com). |
-| `ENQUIRY_TO_EMAIL` | The inbox that receives enquiries. |
+| `ENQUIRY_TO_EMAIL` | Optional. Sends enquiries somewhere other than the email address in `content/site.ts`. |
 | `ENQUIRY_FROM_EMAIL` | The sender, such as `Freyja Living <hello@your-domain>`. The domain must be verified in Resend. Without this, Resend's test sender is used, which only delivers to the address that owns the Resend account. |
 | `NEXT_PUBLIC_SITE_URL` | The final address, such as `https://your-domain`. Search engines are told not to index the site until this is set. |
 
-Every page works without these. The forms then tell visitors that their message was not sent.
+Every page works without these. The forms then tell visitors that their message was not sent, and offer WhatsApp and email instead.
 
 ## Changing the content
 
