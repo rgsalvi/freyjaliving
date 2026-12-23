@@ -45,9 +45,16 @@ export const faqGroups: FaqGroup[] = [
     title: "What will I share?",
     faqs: [
       {
+        question: "Will I share a living room and kitchen?",
+        answer: [
+          "Yes, unless you book a whole home or a whole floor. In Marigold, everyone in the apartment shares one living room and one kitchen.",
+          "In Enso Villa, each floor has its own, so you only share them with the women on your floor. The first floor has its own entrance too.",
+        ],
+      },
+      {
         question: "What is the difference between your two homes?",
         answer: [
-          `Both are in Siolim, and both have shared bedrooms and the same services. Marigold is an apartment with two bedrooms for up to four women, and opens ${marigold.opening.when}. Enso Villa has two floors. The ground floor opens ${ensoVilla.opening.when} with two bedrooms, and the first floor ${firstFloorOpening.when} with three more, which makes room for ten women in all.`,
+          `Both are in Siolim, and both have shared bedrooms and the same services. Marigold is an apartment with two bedrooms for up to four women, and opens ${marigold.opening.when}. Enso Villa has two independent floors, each with its own living room and kitchen. The ground floor opens ${ensoVilla.opening.when} with two bedrooms, and the first floor ${firstFloorOpening.when} with three more, which makes room for ten women in all.`,
         ],
       },
       {
@@ -63,7 +70,7 @@ export const faqGroups: FaqGroup[] = [
           "What is the difference between a bed, a room and a whole home?",
         answer: [
           "A bed is your own twin bed in a bedroom shared with one other woman. A room is the entire bedroom, with nobody else sleeping in it. A whole home is every room in Marigold or Enso Villa, for you or your group of women.",
-          `At Enso Villa you can also book one floor. The ground floor sleeps four, from ${ensoVilla.opening.date}. The first floor sleeps six, from ${firstFloorOpening.date}. The entire villa sleeps ten, also from ${firstFloorOpening.date}.`,
+          `At Enso Villa you can also book one floor, with its own living room, kitchen and bathroom. The ground floor sleeps four, from ${ensoVilla.opening.date}. The first floor sleeps six, from ${firstFloorOpening.date}. The entire villa sleeps ten, also from ${firstFloorOpening.date}.`,
         ],
       },
     ],

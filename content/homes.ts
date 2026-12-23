@@ -161,9 +161,14 @@ export const ensoVilla: Home = {
   name: "Enso Villa",
   status: "opening-soon",
   opening: groundFloorOpening,
-  summary: `A villa on two floors. The ground floor opens first, with two shared bedrooms for up to four women. The first floor follows ${firstFloorOpening.when}, with three more.`,
-  intro: `A villa on two floors, for up to four women at first and ten from ${firstFloorOpening.date}, with a desk for every guest and a team looking after the details.`,
+  summary: `A villa on two independent floors, each with its own living room and kitchen. The ground floor opens first, with two shared bedrooms for up to four women. The first floor follows ${firstFloorOpening.when}, with three more.`,
+  intro: `A villa on two independent floors, for up to four women at first and ten from ${firstFloorOpening.date}, with a desk for every guest and a team looking after the details.`,
   spaces: [
+    {
+      name: "Two independent floors",
+      detail:
+        "Each floor has its own living room and kitchen, and the first floor has its own entrance. You only share with the women on your floor.",
+    },
     {
       name: "The ground floor",
       detail: `Two bedrooms for up to four women, opening ${groundFloorOpening.when}.`,
@@ -236,7 +241,7 @@ export const ensoVilla: Home = {
       name: "A room",
       summary: "A whole bedroom, for you alone or with a friend.",
       detail:
-        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the bathroom and the rest of the villa with the other guests.",
+        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the bathroom, living room and kitchen with the other women on your floor.",
       maxGuests: 2,
       tooMany:
         "A room sleeps two. Choose a floor or the entire villa for a larger group.",
@@ -256,7 +261,8 @@ export const ensoVilla: Home = {
     {
       type: "ground-floor",
       name: "The ground floor",
-      summary: "Both bedrooms and their bathroom, for up to four women.",
+      summary:
+        "Both bedrooms, the bathroom, the living room and the kitchen, for up to four women.",
       detail: "Nobody else stays on this floor while you are there.",
       maxGuests: 4,
       tooMany: "The ground floor sleeps four.",
@@ -265,7 +271,7 @@ export const ensoVilla: Home = {
     {
       type: "first-floor",
       name: "The first floor",
-      summary: `All three bedrooms and their bathroom, for up to six women. From ${firstFloorOpening.date}.`,
+      summary: `All three bedrooms, the bathroom, the living room and the kitchen, with its own entrance, for up to six women. From ${firstFloorOpening.date}.`,
       detail: "Nobody else stays on this floor while you are there.",
       maxGuests: 6,
       tooMany: "The first floor sleeps six.",

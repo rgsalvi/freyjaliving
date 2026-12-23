@@ -99,8 +99,9 @@ export default function LivingPage() {
             <h3>What’s shared</h3>
             <p>
               The kitchen, and a living room for everyone, whether you want a
-              chat, a book or a quiet hour. Bathrooms differ between our homes,
-              so <Link href="/homes">each home’s page</Link> describes its own.
+              chat, a book or a quiet hour. At Enso Villa, each floor has its
+              own. Bathrooms differ between our homes, so{" "}
+              <Link href="/homes">each home’s page</Link> describes its own.
             </p>
           </div>
         </div>
