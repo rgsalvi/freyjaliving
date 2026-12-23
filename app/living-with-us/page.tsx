@@ -42,7 +42,8 @@ export default function LivingPage() {
             Every guest has a place to work, for the whole of her stay. At Enso
             Villa, that’s a desk of your own. At Marigold, it’s a desk in the
             master bedroom, or a seat at the dining table if you’re in the other
-            bedroom.
+            bedroom. Wherever you sit, there’s a charging dock for your devices
+            and a good lamp for the evenings.
           </p>
           <p>
             The Wi-Fi is fast, and there’s a second connection standing by. If

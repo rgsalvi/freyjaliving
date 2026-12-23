@@ -98,6 +98,7 @@ export default function HomePage() {
               <dd>
                 A desk or a seat at the table for every guest, depending on the
                 home and the room, so you never have to work from your bed.
+                Every place has a charging dock and a good lamp.
               </dd>
             </div>
             <div>

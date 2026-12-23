@@ -83,7 +83,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is the internet and work setup?",
         answer: [
-          "Every guest has a place to work. At Enso Villa, there is a desk for each of you. At Marigold, the master bedroom has two desks, and guests in the other bedroom work at the dining table. The Wi-Fi is fast, with a second connection ready if the first one drops.",
+          "Every guest has a place to work. At Enso Villa, there is a desk for each of you. At Marigold, the master bedroom has two desks, and guests in the other bedroom work at the dining table. Every place has a charging dock and a good lamp. The Wi-Fi is fast, with a second connection ready if the first one drops.",
           "Backup power covers the whole property except the air conditioning and refrigerators. In a power cut, the Wi-Fi and every socket keep working, so your laptop does too.",
         ],
       },
