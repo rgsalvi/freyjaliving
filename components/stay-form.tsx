@@ -130,9 +130,7 @@ export function StayForm({
     <div className="booking">
       <EnquiryForm
         kind="stay"
-        submitLabel={
-          site.status === "testing" ? "Register your interest" : site.cta
-        }
+        submitLabel={site.cta}
         sent={
           <>
             <h2>Thank you. We have your details.</h2>

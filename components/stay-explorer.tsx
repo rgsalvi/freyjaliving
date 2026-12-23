@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { marigold, rateText, stayOption, type StayType } from "@/content/homes";
-import { site } from "@/content/site";
+import { enquiryPath, site } from "@/content/site";
 import { StayMap } from "./stay-map";
 
 export function StayExplorer() {
@@ -34,7 +34,7 @@ export function StayExplorer() {
             {option.detail} {rateText(option)}, plus GST.
           </p>
           <Link
-            href={`/book?home=${marigold.slug}&stay=${stay}`}
+            href={`${enquiryPath}?home=${marigold.slug}&stay=${stay}`}
             className="button"
           >
             {site.cta}

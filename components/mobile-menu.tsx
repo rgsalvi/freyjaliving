@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { nav, site } from "@/content/site";
+import { enquiryPath, nav, site } from "@/content/site";
 import symbol from "@/public/brand/symbol.png";
 import { NavLink } from "./nav-link";
 
@@ -39,7 +39,7 @@ export function MobileMenu() {
           ))}
         </nav>
         <div className="menu-actions">
-          <Link href="/book" className="button" onClick={close}>
+          <Link href={enquiryPath} className="button" onClick={close}>
             {site.cta}
           </Link>
           <Link href="/contact" className="text-link" onClick={close}>

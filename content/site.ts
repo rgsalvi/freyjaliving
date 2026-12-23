@@ -8,8 +8,8 @@ export type SiteStatus =
  * "opening-soon": visitors register their interest.
  * "taking-requests": visitors ask for specific dates and the team confirms by
  * reply. Neither of these takes a payment or confirms a booking by itself.
- * "testing": visitors can try booking. Nothing is charged or reserved, and those
- * who want to stay register their interest on /enquire.
+ * "testing": visitors register their interest on /enquire. Testers with the
+ * link can try booking on /book, where nothing is charged or reserved.
  * "booking": visitors book and pay online.
  * next.config.ts works out which of the last two applies.
  */
@@ -23,7 +23,7 @@ const status: SiteStatus =
 const ctaLabels: Record<SiteStatus, string> = {
   "opening-soon": "Register your interest",
   "taking-requests": "Request your stay",
-  testing: "Try booking a stay",
+  testing: "Register your interest",
   booking: "Book your stay",
 };
 
@@ -48,7 +48,7 @@ export const site = {
 export const isBookingOpen =
   site.status === "booking" || site.status === "testing";
 
-/** Where visitors tell us about a stay without booking it. */
+/** Where the main button leads: the enquiry form, or booking once it's open. */
 export const enquiryPath = site.status === "testing" ? "/enquire" : "/book";
 
 export const nav = [

@@ -136,11 +136,6 @@ export const faqGroups: FaqGroup[] = [
           site.status === "booking"
             ? `Yes. Choose your dates to see what’s free, then pay in full to book. Marigold opens ${marigold.opening.when} and Enso Villa ${ensoVilla.opening.when}.`
             : `Marigold opens ${marigold.opening.when} and Enso Villa ${ensoVilla.opening.when}. You can register your interest with the dates and space you have in mind. It is an enquiry, not a booking, so it costs nothing and commits you to nothing.`,
-          ...(site.status === "testing"
-            ? [
-                "You can also try our booking page. It’s a test for now, so nothing is charged and no stay is reserved.",
-              ]
-            : []),
         ],
       },
       {
