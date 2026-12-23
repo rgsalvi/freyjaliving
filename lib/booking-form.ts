@@ -12,7 +12,8 @@ export type BookingField =
   | "phone"
   | "message"
   | "womenOnly"
-  | "terms";
+  | "terms"
+  | "test";
 
 export type BookingErrors = Partial<Record<BookingField, string>>;
 
@@ -32,6 +33,8 @@ export type BookingRequest = {
 export function readBooking(
   form: FormData,
   today: string,
+  /** Whether she also has to say she knows it isn't a real booking. */
+  isTest = false,
 ): { ok: true; request: BookingRequest } | { ok: false; errors: BookingErrors } {
   const text = (name: string, max: number) =>
     String(form.get(name) ?? "")
@@ -71,7 +74,10 @@ export function readBooking(
     errors.womenOnly = "Confirm that everyone in your group is a woman.";
   }
   if (form.get("terms") !== "yes") {
-    errors.terms = "Please tick this to go on.";
+    errors.terms = "Please read these, then tick to go on.";
+  }
+  if (isTest && form.get("test") !== "yes") {
+    errors.test = "Please tick this to go on.";
   }
 
   if (Object.keys(errors).length || !space) return { ok: false, errors };

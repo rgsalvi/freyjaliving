@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { holdMinutes } from "@/content/booking";
 import { minimumNights } from "@/content/homes";
-import { site } from "@/content/site";
+import { isBookingOpen, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Booking Terms",
@@ -13,8 +13,14 @@ export default function TermsPage() {
   return (
     <article className="wrap prose page-end">
       <h1>Booking terms</h1>
-      {site.status === "booking" ? (
+      {isBookingOpen ? (
         <>
+          {site.status === "testing" && (
+            <p className="test-note">
+              Booking is a test for now, so nothing is charged and no stay is
+              reserved. These terms apply once booking opens.
+            </p>
+          )}
           <p className="lead">
             Your booking is confirmed once your payment goes through and you see
             your booking reference.
@@ -33,8 +39,6 @@ export default function TermsPage() {
         <p className="lead">
           Sending us a form is an enquiry. It doesn’t reserve a space or commit
           you to a stay, and there’s nothing to pay.
-          {site.status === "testing" &&
-            " Our booking page is a test for now, so it doesn’t charge you or reserve a stay either."}
         </p>
       )}
       <p>

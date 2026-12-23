@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { after } from "next/server";
 import { holdMinutes } from "@/content/booking";
-import { isBookingOpen } from "@/content/site";
+import { isBookingOpen, site } from "@/content/site";
 import { announce } from "@/lib/booking-emails";
 import { readBooking, type BookingErrors } from "@/lib/booking-form";
 import { checkPayment, findBooking, hold, settle } from "@/lib/bookings";
@@ -30,7 +30,11 @@ export async function startBooking(
   // Hidden from people, so only automated submissions fill it in.
   if (form.get("website")) return { status: "taken" };
 
-  const read = readBooking(form, todayInIndia());
+  const read = readBooking(
+    form,
+    todayInIndia(),
+    site.status === "testing",
+  );
   if (!read.ok) return { status: "invalid", errors: read.errors };
   const { space, arrival, departure, guest } = read.request;
 
