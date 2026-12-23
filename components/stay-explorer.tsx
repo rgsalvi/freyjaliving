@@ -45,8 +45,9 @@ export function StayExplorer() {
         <StayMap stay={option} />
         <figcaption>
           This shows what you would share in Marigold, not the layout of the
-          rooms. There are two bathrooms, one of them attached to the master
-          bedroom, which also has two desks.
+          rooms. There are two bathrooms: one attached to the master bedroom,
+          which also has two desks, and one just across from the standard
+          bedroom’s door.
         </figcaption>
       </figure>
     </div>

@@ -885,12 +885,6 @@ input[type="checkbox"] {
   }
 }
 
-@media (min-width: 40rem) {
-  .stay-explorer .stay-map .three {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
 @media (min-width: 56.25rem) {
   .stay-explorer {
     grid-template-columns: 5fr 7fr;
