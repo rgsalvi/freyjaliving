@@ -56,6 +56,15 @@ const homePhotos = {
   },
 } satisfies Record<string, Photo>;
 
+/** The women of Freyja at work. */
+const teamPhotos = {
+  pranjalAndQueen: {
+    file: "pranjal-and-queen.jpg",
+    alt: "Pranjal at her laptop and Queen writing in a notebook, side by side at a white table with pink flowers",
+    focus: "55% 50%",
+  },
+} satisfies Record<string, Photo>;
+
 /**
  * Illustrative photographs. None shows a Freyja home or guest, and none may be
  * used as if it did.
@@ -192,6 +201,6 @@ export const stockPhotos = {
   },
 } satisfies Record<string, StockPhoto>;
 
-export const photos = { ...homePhotos, ...stockPhotos };
+export const photos = { ...homePhotos, ...teamPhotos, ...stockPhotos };
 
 export type PhotoName = keyof typeof photos;
