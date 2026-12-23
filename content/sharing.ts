@@ -31,13 +31,13 @@ const allGifts: Gift[] = [
     isOffered: true,
   },
   {
-    name: "A Goa phone cover",
-    note: "A little of Goa to take home. If we can’t find one for your phone, you can pick another gift.",
+    name: "A postcard from Goa, for your phone",
+    note: "A beautiful case with a little of Goa on it, picked to fit your phone. Long after you’ve unpacked, Goa is still in your hand.",
     isOffered: true,
     question: {
       label: "Which phone do you have?",
-      hint: "The exact model, such as iPhone 17 Pro or Galaxy S25.",
-      missing: "Tell us which phone you have, so that the cover fits.",
+      hint: "The exact model, such as iPhone 17 Pro or Galaxy S25. If we can’t find a case for it, you can pick another gift.",
+      missing: "Tell us which phone you have, so that the case fits.",
     },
   },
 ];

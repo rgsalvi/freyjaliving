@@ -281,12 +281,12 @@ function BookingItem({
             Welcome gifts
             {gifts.map(({ name, instagram, gift, detail }) => (
               <span key={instagram} className="manage-gift">
-                {gift}
-                {detail && ` (${detail})`}, for {name} (
+                {name} (
                 <a href={`https://www.instagram.com/${instagram}/`}>
                   @{instagram}
                 </a>
-                )
+                ): {gift}
+                {detail && ` (${detail})`}
               </span>
             ))}
           </p>

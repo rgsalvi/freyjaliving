@@ -51,12 +51,12 @@ describe("the gift form", () => {
     ]);
   });
 
-  it("asks for her phone model with a phone cover, and only then", () => {
-    const cover = gifts.find(({ question }) => question)!.name;
-    const missing = readGift(form({ gift: cover }));
+  it("asks for her phone model with a phone case, and only then", () => {
+    const phoneCase = gifts.find(({ question }) => question)!.name;
+    const missing = readGift(form({ gift: phoneCase }));
     expect(missing.ok || Object.keys(missing.errors)).toEqual(["detail"]);
-    expect(readGift(form({ gift: cover, detail: " Pixel  9 " }))).toMatchObject({
-      pick: { gift: cover, detail: "Pixel 9" },
+    expect(readGift(form({ gift: phoneCase, detail: " Pixel  9 " }))).toMatchObject({
+      pick: { gift: phoneCase, detail: "Pixel 9" },
     });
     expect(readGift(form({ detail: "Pixel 9" }))).toMatchObject({
       pick: { gift: first, detail: null },
