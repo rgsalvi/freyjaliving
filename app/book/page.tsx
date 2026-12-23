@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { StayForm, StayFormFromAddress } from "@/components/stay-form";
+import { opening } from "@/content/homes";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 const intro = {
   "opening-soon": {
     title: "Tell us about the stay you have in mind.",
-    text: "Our Siolim home is opening soon and isn’t taking bookings yet. Share your plans and we’ll be in touch when we have dates and rates. There’s nothing to pay.",
+    text: `Our Siolim home opens in ${opening.month} and isn’t taking bookings yet. Share your plans and we’ll be in touch when we have dates and rates. There’s nothing to pay.`,
   },
   "taking-requests": {
     title: "Tell us about the stay you have in mind.",

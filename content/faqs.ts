@@ -1,4 +1,4 @@
-import { minimumNights } from "./homes";
+import { minimumNights, opening } from "./homes";
 
 export type Faq = { question: string; answer: string[] };
 export type FaqGroup = { id: string; title: string; faqs: Faq[] };
@@ -108,7 +108,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Can I book now?",
         answer: [
-          "Not yet. The Siolim home is getting ready to open. You can register your interest with the dates and space you have in mind. It costs nothing and commits you to nothing.",
+          `Not yet. The Siolim home opens in ${opening.month}. Until bookings start, you can register your interest with the dates and space you have in mind. It costs nothing and commits you to nothing.`,
         ],
       },
       {

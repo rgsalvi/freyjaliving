@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Closing } from "@/components/closing";
 import { Photo } from "@/components/photo";
-import { homes } from "@/content/homes";
+import { homes, opening } from "@/content/homes";
 
 export const metadata: Metadata = {
   title: "Our Homes",
   description:
-    "Women-only workcation homes by Freyja Living. Our first is opening soon in Siolim, Goa.",
+    `Women-only workcation homes by Freyja Living. Our first opens in Siolim, Goa, in ${opening.month}.`,
   alternates: { canonical: "/homes" },
 };
 
@@ -36,7 +36,7 @@ export default function HomesPage() {
               </h2>
               <p className="home-status">
                 {home.status === "opening-soon"
-                  ? "Opening soon"
+                  ? `Opening ${opening.month}`
                   : "Open for stays"}
               </p>
               <p>{home.summary}</p>

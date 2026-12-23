@@ -6,6 +6,7 @@ import { useState, useSyncExternalStore } from "react";
 import {
   isStayType,
   minimumNights,
+  opening,
   siolim,
   stayOption,
   type StayType,
@@ -100,6 +101,8 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
   const [women, setWomen] = useState(defaults.women);
   const [stay, setStay] = useState<StayType>(defaults.stay);
   const today = useToday();
+  const earliest =
+    today && today > opening.earliestArrival ? today : opening.earliestArrival;
 
   const nights = nightsBetween(arrival, departure);
   const hasStay = nights !== null && nights >= minimumNights;
@@ -140,7 +143,7 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
                     <input
                       {...props}
                       type="date"
-                      min={today}
+                      min={earliest}
                       value={arrival}
                       onChange={(event) => {
                         const next = event.target.value;
@@ -166,7 +169,7 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
                     <input
                       {...props}
                       type="date"
-                      min={addDays(arrival, minimumNights) || today}
+                      min={addDays(arrival || earliest, minimumNights)}
                       value={departure}
                       onChange={(event) => setDeparture(event.target.value)}
                     />

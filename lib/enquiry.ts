@@ -1,6 +1,7 @@
 import {
   isStayType,
   minimumNights,
+  opening,
   stayOption,
   type StayType,
 } from "@/content/homes";
@@ -117,6 +118,8 @@ export function readEnquiry(form: FormData, today: string): Result {
 
   if (arrival && parseDate(arrival) === null) {
     errors.arrival = "Enter a full date.";
+  } else if (arrival && arrival < opening.earliestArrival) {
+    errors.arrival = `We open in ${opening.month}. Choose a date from then on.`;
   } else if (arrival && arrival < today) {
     errors.arrival = "Choose today or a later date.";
   }

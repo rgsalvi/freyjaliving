@@ -23,7 +23,7 @@ export const site = {
     email: "freyjaliving@gmail.com" as string | null,
     /** Full number with country code, digits only. */
     whatsapp: "919673639468" as string | null,
-    instagram: null as string | null,
+    instagram: "https://www.instagram.com/freyjaliving/" as string | null,
   },
 };
 

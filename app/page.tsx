@@ -4,6 +4,7 @@ import { Closing } from "@/components/closing";
 import { MilestoneGift } from "@/components/milestone-gift";
 import { Photo } from "@/components/photo";
 import { StayExplorer } from "@/components/stay-explorer";
+import { opening } from "@/content/homes";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 
@@ -15,6 +16,7 @@ const organisation = {
   name: site.name,
   url: siteUrl,
   logo: `${siteUrl}/brand/lockup.png`,
+  ...(site.contact.instagram && { sameAs: [site.contact.instagram] }),
 };
 
 export default function HomePage() {
@@ -44,7 +46,7 @@ export default function HomePage() {
             Women-only workcation stays. Take a bed, a room or the whole
             apartment.
             {site.status === "opening-soon" &&
-              " We’re opening soon, so there is nothing to pay yet."}
+              ` We’re opening in ${opening.month}, so there is nothing to pay yet.`}
           </p>
         </div>
         <Photo
@@ -133,7 +135,8 @@ export default function HomePage() {
             <p>
               Our first home is a ground-floor apartment with two bedrooms, two
               twin beds in each, a living room, a serviced kitchen and a place
-              to get ready for every woman staying. It’s opening soon.
+              to get ready for every woman staying. It
+              opens in {opening.month}.
             </p>
             <div className="actions">
               <Link href="/homes/siolim-goa" className="button">

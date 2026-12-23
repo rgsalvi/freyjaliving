@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const { email } = site.contact;
+  const { email, instagram } = site.contact;
   return (
     <section className="wrap contact page-end">
       <div>
@@ -20,7 +20,7 @@ export default function ContactPage() {
           Ask us anything. You don’t need to have dates in mind, and asking
           doesn’t commit you to a stay.
         </p>
-        {(email || whatsappLink) && (
+        {(email || whatsappLink || instagram) && (
           <ul className="plain-list">
             {email && (
               <li>
@@ -30,6 +30,11 @@ export default function ContactPage() {
             {whatsappLink && (
               <li>
                 <a href={whatsappLink}>Message us on WhatsApp</a>
+              </li>
+            )}
+            {instagram && (
+              <li>
+                <a href={instagram}>Follow us on Instagram</a>
               </li>
             )}
           </ul>

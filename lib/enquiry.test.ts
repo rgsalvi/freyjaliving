@@ -61,6 +61,14 @@ describe("stay enquiries", () => {
   });
 });
 
+it("refuses arrivals before the home opens", () => {
+  const early = form({ ...stay, arrival: "2026-12-30" });
+  expect(readEnquiry(early, "2026-12-23")).toMatchObject({
+    ok: false,
+    errors: { arrival: expect.stringContaining("We open in") },
+  });
+});
+
 describe("questions", () => {
   it("needs a question but no stay details", () => {
     const base = { kind: "question", name: "Asha", contact: "a@example.com" };

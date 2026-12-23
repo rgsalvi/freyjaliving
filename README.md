@@ -29,7 +29,7 @@ Every page works without these. The forms then tell visitors that their message 
 | What | Where |
 | --- | --- |
 | Opening status, button labels, email, WhatsApp, Instagram, milestone gift | `content/site.ts` |
-| Homes, ways to stay, maximum guests | `content/homes.ts` |
+| Homes, ways to stay, maximum guests, opening month, minimum stay | `content/homes.ts` |
 | Questions and answers | `content/faqs.ts` |
 | Photographs, descriptions, credits | `content/photos.ts`, with files in `public/photos` |
 | Page copy | `app/<page>/page.tsx` |
