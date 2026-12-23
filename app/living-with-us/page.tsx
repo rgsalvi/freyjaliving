@@ -92,18 +92,16 @@ export default function LivingPage() {
           <div>
             <h3>What’s yours</h3>
             <p>
-              A vanity station with your own mirror, your own basin and
-              somewhere to leave your things. The apartment has four of them,
-              one for each woman, so nobody is waiting for you to finish. We’ll
+              Your own bed, and a desk that nobody else is waiting for. We’ll
               have a bathrobe ready for you too.
             </p>
           </div>
           <div>
             <h3>What’s shared</h3>
             <p>
-              Two WCs and two rain showers, each in its own enclosed space with
-              a lock. The living room is for everyone too, whether you want a
-              chat, a book or a quiet hour.
+              The kitchen, and a living room for everyone, whether you want a
+              chat, a book or a quiet hour. Bathrooms differ between our homes,
+              so <Link href="/homes">each home’s page</Link> describes its own.
             </p>
           </div>
         </div>
@@ -146,6 +144,10 @@ export default function LivingPage() {
             <p>
               Always wear a helmet, and never ride after drinking. We’ll publish
               what it costs to hire a car and driver before bookings open.
+            </p>
+            <p>
+              Coming on your own wheels? Both homes have ample parking for bikes
+              and a car.
             </p>
             <Link href="/faq#inclusions" className="text-link">
               More about getting around

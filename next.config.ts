@@ -26,6 +26,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       { source: "/homes/siolim-goa", destination: "/homes", permanent: true },
+      {
+        source: "/homes/siolim-apartment",
+        destination: "/homes/marigold",
+        permanent: true,
+      },
+      {
+        source: "/homes/siolim-villa",
+        destination: "/homes/enso-villa",
+        permanent: true,
+      },
     ];
   },
   async headers() {

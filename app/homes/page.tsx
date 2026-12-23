@@ -7,7 +7,7 @@ import { homes } from "@/content/homes";
 export const metadata: Metadata = {
   title: "Our Homes",
   description:
-    "Two women-only workcation homes by Freyja Living in Siolim, Goa: an apartment opening in January 2027 and a villa opening in February 2027.",
+    "Two women-only workcation homes by Freyja Living in Siolim, Goa: Marigold, an apartment opening in January 2027, and Enso Villa, opening from February 2027.",
   alternates: { canonical: "/homes" },
 };
 
@@ -17,8 +17,9 @@ export default function HomesPage() {
       <section className="page-intro wrap">
         <h1>Two homes in Siolim.</h1>
         <p className="lead">
-          An apartment first, then a villa. The same desk, the same breakfast
-          and the same team behind both.
+          Marigold, an apartment, opens first. Enso Villa follows. The
+          same breakfast and the same team behind both, with ample parking for
+          bikes and a car.
         </p>
       </section>
       <section className="wrap home-cards">
@@ -33,7 +34,7 @@ export default function HomesPage() {
             />
             <div>
               <h2>
-                <Link href={`/homes/${home.slug}`}>{home.title}</Link>
+                <Link href={`/homes/${home.slug}`}>{home.name}</Link>
               </h2>
               <p className="home-status">
                 {home.status === "opening-soon"

@@ -30,7 +30,7 @@ Search engines can index the site only when it was deployed with a custom domain
 | What | Where |
 | --- | --- |
 | Main domain, opening status, button labels, email, WhatsApp, Instagram, milestone gift | `content/site.ts` |
-| The apartment and the villa: opening months, spaces, ways to stay, maximum guests. Also the minimum stay | `content/homes.ts` |
+| Marigold (the apartment) and Enso Villa: opening months, spaces, ways to stay, maximum guests. Also the minimum stay | `content/homes.ts` |
 | Cancellation refunds, check-in and check-out times, house rules, drugs policy | `content/policies.ts` |
 | Questions and answers | `content/faqs.ts` |
 | Photographs, descriptions, credits | `content/photos.ts`, with files in `public/photos` |

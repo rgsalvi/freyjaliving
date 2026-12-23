@@ -13,9 +13,7 @@ export type StayOption = {
 
 export type Home = {
   slug: string;
-  /** How the home is named in a sentence, such as "the apartment". */
   name: string;
-  title: string;
   status: "opening-soon" | "open";
   opening: { month: string; earliestArrival: string };
   summary: string;
@@ -31,10 +29,9 @@ export type Home = {
 /** The shortest stay offered, in nights. */
 export const minimumNights = 7;
 
-export const apartment: Home = {
-  slug: "siolim-apartment",
-  name: "the apartment",
-  title: "The Siolim apartment",
+export const marigold: Home = {
+  slug: "marigold",
+  name: "Marigold",
   status: "opening-soon",
   opening: { month: "January 2027", earliestArrival: "2027-01-01" },
   summary:
@@ -48,14 +45,13 @@ export const apartment: Home = {
         "Each has two single beds. Take one bed, or keep the whole room to yourself.",
     },
     {
-      name: "Four vanity stations",
-      detail:
-        "A mirror, a basin and a little space just for you, even when the apartment is full.",
+      name: "Two bathrooms",
+      detail: "One of them is attached to the master bedroom.",
     },
     {
-      name: "Two showers and two WCs",
+      name: "Ample parking",
       detail:
-        "Each one is separately enclosed and locks from the inside. The showers are rain showers. Both bedrooms share this area equally, so it isn’t an ensuite.",
+        "Room for bikes and a car, which you can’t count on everywhere in Goa.",
     },
     {
       name: "Four desks",
@@ -69,14 +65,14 @@ export const apartment: Home = {
     },
   ],
   access:
-    "We’ll publish measurements for steps, doorways, parking and the bathrooms before the apartment opens.",
+    "We’ll publish measurements for steps, doorways and the bathrooms before Marigold opens.",
   stayOptions: [
     {
       type: "bed",
       name: "A bed",
       summary: "Your own twin bed, in a room you share with one other woman.",
       detail:
-        "Good if you are travelling alone and comfortable sharing a bedroom. Your desk and vanity station are yours for the whole stay.",
+        "Good if you are travelling alone and comfortable sharing a bedroom. Your desk is yours for the whole stay.",
       maxGuests: 1,
       tooMany:
         "A bed is for one woman. Choose a room or the whole apartment instead.",
@@ -87,7 +83,7 @@ export const apartment: Home = {
       name: "A room",
       summary: "A whole bedroom, for you alone or with a friend.",
       detail:
-        "Both twin beds are reserved for you, so nobody else sleeps in your room. Showers, WCs, the kitchen and living room are shared with the other bedroom.",
+        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the kitchen and living room with the other bedroom.",
       maxGuests: 2,
       tooMany: "A room sleeps two. Choose the whole apartment for three or four.",
       basis: "Priced per room",
@@ -107,21 +103,34 @@ export const apartment: Home = {
   photo: "goanHouse",
 };
 
-export const villa: Home = {
-  slug: "siolim-villa",
-  name: "the villa",
-  title: "The Siolim villa",
+export const ensoVilla: Home = {
+  slug: "enso-villa",
+  name: "Enso Villa",
   status: "opening-soon",
   opening: { month: "February 2027", earliestArrival: "2027-02-01" },
   summary:
-    "Two shared bedrooms for up to four women to begin with, and five bedrooms for up to ten by April 2027.",
+    "A villa on two floors. The ground floor opens first, with two shared bedrooms for up to four women. The first floor follows in April 2027, with three more.",
   intro:
-    "A villa for up to four women at first and ten by April 2027, with a desk for every guest and a team looking after the details.",
+    "A villa on two floors, for up to four women at first and ten from April 2027, with a desk for every guest and a team looking after the details.",
   spaces: [
     {
-      name: "Two bedrooms, then five",
+      name: "The ground floor",
+      detail: "Two bedrooms for up to four women, opening in February 2027.",
+    },
+    {
+      name: "The ground-floor bathroom",
       detail:
-        "We open with two bedrooms in February 2027. Three more join them by April 2027, which makes room for ten women.",
+        "One large bathroom, shared by the four women on this floor. It has two WCs and two rain showers, each separately enclosed with a lock.",
+    },
+    {
+      name: "A vanity of your own",
+      detail:
+        "There are four in the ground-floor bathroom, one for each guest. A mirror, a basin and a little space just for you, even when the floor is full.",
+    },
+    {
+      name: "The first floor",
+      detail:
+        "Three more bedrooms, opening in April 2027. That makes room for ten women in all.",
     },
     {
       name: "Twin beds",
@@ -134,13 +143,18 @@ export const villa: Home = {
         "One for each woman, with Wi-Fi and sockets that keep working in a power cut.",
     },
     {
+      name: "Ample parking",
+      detail:
+        "Room for bikes and a car, which you can’t count on everywhere in Goa.",
+    },
+    {
       name: "The same service",
       detail:
-        "Breakfast every morning, daily housekeeping, weekly washing and e-bikes to use, just as in the apartment.",
+        "Breakfast every morning, daily housekeeping, weekly washing and e-bikes to use, just as in Marigold.",
     },
   ],
   access:
-    "We’ll publish measurements for steps, doorways, parking and the bathrooms before the villa opens.",
+    "We’ll publish measurements for steps, doorways and the bathrooms before Enso Villa opens.",
   stayOptions: [
     {
       type: "bed",
@@ -157,7 +171,7 @@ export const villa: Home = {
       name: "A room",
       summary: "A whole bedroom, for you alone or with a friend.",
       detail:
-        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the rest of the villa with the other guests.",
+        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the bathroom and the rest of the villa with the other guests.",
       maxGuests: 2,
       tooMany: "A room sleeps two. Choose the whole villa for three or four.",
       basis: "Priced per room",
@@ -177,7 +191,7 @@ export const villa: Home = {
 };
 
 /** In the order they open. */
-export const homes = [apartment, villa];
+export const homes = [marigold, ensoVilla];
 
 export function findHome(slug: unknown) {
   return homes.find((home) => home.slug === slug);

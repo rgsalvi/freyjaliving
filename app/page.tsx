@@ -4,7 +4,7 @@ import { Closing } from "@/components/closing";
 import { MilestoneGift } from "@/components/milestone-gift";
 import { Photo } from "@/components/photo";
 import { StayExplorer } from "@/components/stay-explorer";
-import { apartment, villa } from "@/content/homes";
+import { ensoVilla, marigold } from "@/content/homes";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 
@@ -46,7 +46,7 @@ export default function HomePage() {
             Women-only workcation stays. Take a bed, a room or a whole
             home.
             {site.status === "opening-soon" &&
-              ` We open in ${apartment.opening.month}, so there is nothing to pay yet.`}
+              ` We open in ${marigold.opening.month}, so there is nothing to pay yet.`}
           </p>
         </div>
         <Photo
@@ -133,10 +133,11 @@ export default function HomePage() {
               here.
             </p>
             <p>
-              We have two homes in the village. The apartment has two shared
-              bedrooms and opens in {apartment.opening.month}. The villa opens
-              with two in {villa.opening.month}, growing to five by April. Both come
-              with the same care.
+              We have two homes in the village. Marigold is an apartment with
+              two shared bedrooms, opening in {marigold.opening.month}. Enso
+              Villa opens its ground floor in {ensoVilla.opening.month} and its
+              first floor in April. Both come with the same care,
+              and with ample parking for bikes and a car.
             </p>
             <div className="actions">
               <Link href="/homes" className="button">
@@ -152,7 +153,7 @@ export default function HomePage() {
           <h2>A little space of your own. Or a whole home.</h2>
           <p>
             You can book a bed, a room or the whole place in both homes. Choose one
-            to see what would be yours in the apartment, and what you’d share.
+            to see what would be yours in Marigold, and what you’d share.
           </p>
         </div>
         <StayExplorer />

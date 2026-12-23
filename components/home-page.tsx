@@ -10,7 +10,7 @@ import { checkIn, checkOut } from "@/content/policies";
 export function homeMetadata(home: Home): Metadata {
   return {
     title: {
-      absolute: `${home.title} | Women-only Workcation Home in Goa | Freyja Living`,
+      absolute: `${home.name} | Women-only Workcation Home in Goa | Freyja Living`,
     },
     description: `${home.intro} In Siolim, Goa. Opening ${home.opening.month}.`,
     alternates: { canonical: `/homes/${home.slug}` },
@@ -22,7 +22,7 @@ export function HomePage({ home }: { home: Home }) {
     <>
       <section className="page-hero wrap">
         <div>
-          <h1>{home.title}</h1>
+          <h1>{home.name}</h1>
           <p className="lead">{home.intro}</p>
           <p>
             {home.status === "opening-soon" &&
@@ -120,7 +120,7 @@ export function HomePage({ home }: { home: Home }) {
         </div>
         <dl className="ruled-list">
           <div>
-            <dt>Steps, parking and access</dt>
+            <dt>Steps and access</dt>
             <dd>
               {home.access} If you need to know something now,{" "}
               <Link href="/contact">ask us</Link>.

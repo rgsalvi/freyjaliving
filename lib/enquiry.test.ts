@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { apartment, homes, stayOption, villa } from "@/content/homes";
+import { ensoVilla, homes, marigold, stayOption } from "@/content/homes";
 import { addDays, capacityProblem, enquiryEmail, readEnquiry } from "./enquiry";
 
 const today = "2027-01-10";
@@ -15,7 +15,7 @@ const stay = {
   name: "Asha",
   contact: "asha@example.com",
   women: "1",
-  home: "siolim-apartment",
+  home: "marigold",
   stay: "bed",
   womenOnly: "yes",
 };
@@ -29,7 +29,7 @@ describe("stay enquiries", () => {
   it("accepts an enquiry without dates", () => {
     expect(readEnquiry(form(stay), today)).toMatchObject({
       ok: true,
-      enquiry: { home: apartment, women: 1, arrival: undefined },
+      enquiry: { home: marigold, women: 1, arrival: undefined },
     });
   });
 
@@ -58,8 +58,8 @@ describe("stay enquiries", () => {
     [{ women: "2" }, "stay"],
     [{ stay: "villa" }, "stay"],
     [{ home: "hotel" }, "home"],
-    [{ home: "siolim-villa", women: "3", stay: "room" }, "stay"],
-    [{ home: "siolim-villa", arrival: "2027-01-31" }, "arrival"],
+    [{ home: "enso-villa", women: "3", stay: "room" }, "stay"],
+    [{ home: "enso-villa", arrival: "2027-01-31" }, "arrival"],
     [{ womenOnly: "" }, "womenOnly"],
   ])("refuses %o", (changes, field) => {
     expect(errorsFor(changes)).toEqual([field]);
@@ -70,7 +70,7 @@ it("refuses arrivals before the home opens", () => {
   const early = form({ ...stay, arrival: "2026-12-30" });
   expect(readEnquiry(early, "2026-12-23")).toMatchObject({
     ok: false,
-    errors: { arrival: "The apartment opens in January 2027. Choose a date from then on." },
+    errors: { arrival: "Marigold opens in January 2027. Choose a date from then on." },
   });
 });
 
@@ -86,24 +86,24 @@ describe("questions", () => {
 
 it("names the home in the email", () => {
   const result = readEnquiry(
-    form({ ...stay, home: "siolim-villa", women: "2", stay: "room", arrival: "2027-02-01" }),
+    form({ ...stay, home: "enso-villa", women: "2", stay: "room", arrival: "2027-02-01" }),
     today,
   );
   expect(result.ok && enquiryEmail(result.enquiry).text).toContain(
-    "Home: The Siolim villa",
+    "Home: Enso Villa",
   );
 });
 
 it("limits each way of staying to the women it can hold", () => {
   const fits = (type: string, women: number) =>
-    capacityProblem(stayOption(apartment, type)!, women) === null;
+    capacityProblem(stayOption(marigold, type)!, women) === null;
   expect([fits("bed", 1), fits("bed", 2)]).toEqual([true, false]);
   expect([fits("room", 2), fits("room", 3)]).toEqual([true, false]);
   expect(fits("whole", 4)).toBe(true);
 });
 
 it("has room for up to four women in every home", () => {
-  expect(homes).toContain(villa);
+  expect(homes).toContain(ensoVilla);
   for (const home of homes) {
     expect(home.stayOptions.some((option) => option.maxGuests >= 4)).toBe(true);
   }

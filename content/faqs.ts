@@ -1,4 +1,4 @@
-import { apartment, minimumNights, villa } from "./homes";
+import { ensoVilla, marigold, minimumNights } from "./homes";
 import { cancellationTerms, checkIn, checkOut, drugsPolicy } from "./policies";
 
 export type Faq = { question: string; answer: string[] };
@@ -37,21 +37,21 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is the difference between your two homes?",
         answer: [
-          `Both are in Siolim, and both have shared bedrooms and the same services. The apartment has two bedrooms for up to four women, and opens in ${apartment.opening.month}. The villa opens with two bedrooms in ${villa.opening.month}, and has five bedrooms for up to ten women by April 2027.`,
+          `Both are in Siolim, and both have shared bedrooms and the same services. Marigold is an apartment with two bedrooms for up to four women, and opens in ${marigold.opening.month}. Enso Villa has two floors. The ground floor opens in ${ensoVilla.opening.month} with two bedrooms, and the first floor in April 2027 with three more, which makes room for ten women in all.`,
         ],
       },
       {
-        question: "Do I have an ensuite?",
+        question: "What are the bathrooms like?",
         answer: [
-          "Not in the apartment. Both bedrooms share one bathroom area equally. It is planned with two separate WCs and two separate showers, each enclosed and lockable.",
-          "It also has four individual vanity stations. When the apartment is full, that is still a mirror and a basin for each woman.",
-          "We will describe the villa’s bathrooms here before it opens.",
+          "Marigold has two bathrooms, and one of them is attached to the master bedroom. If that matters to you, tell us when you get in touch.",
+          "The ground floor of Enso Villa has one large bathroom, shared by up to four women and not attached to a bedroom. It has two WCs and two rain showers, each separately enclosed with a lock, and four vanities, so every guest has a mirror and a basin of her own.",
+          "We will describe the first floor’s bathrooms here before it opens.",
         ],
       },
       {
         question: "What is the difference between a bed, a room and a whole home?",
         answer: [
-          "A bed is your own twin bed in a bedroom shared with one other woman. A room is the entire bedroom, with nobody else sleeping in it. A whole home is every room in the apartment or the villa, for you or your group of women.",
+          "A bed is your own twin bed in a bedroom shared with one other woman. A room is the entire bedroom, with nobody else sleeping in it. A whole home is every room in Marigold or Enso Villa, for you or your group of women.",
         ],
       },
     ],
@@ -97,6 +97,12 @@ export const faqGroups: FaqGroup[] = [
         ],
       },
       {
+        question: "Is there parking?",
+        answer: [
+          "Yes. Marigold and Enso Villa both have ample parking for bikes and a car.",
+        ],
+      },
+      {
         question: "How can I get around?",
         answer: [
           "We keep low-speed e-bikes and helmets for local roads, and they are free for you to use. When you would rather not ride, we can help you hire a car and driver. We will publish those prices before we open.",
@@ -119,7 +125,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Can I book now?",
         answer: [
-          `Not yet. The apartment opens in ${apartment.opening.month} and the villa in ${villa.opening.month}. Until bookings start, you can register your interest with the dates and space you have in mind. It costs nothing and commits you to nothing.`,
+          `Not yet. Marigold opens in ${marigold.opening.month} and Enso Villa in ${ensoVilla.opening.month}. Until bookings start, you can register your interest with the dates and space you have in mind. It costs nothing and commits you to nothing.`,
         ],
       },
       {
