@@ -70,13 +70,13 @@ export default function HomePage() {
           </p>
         </div>
         <Photo
-          name="takingNotes"
+          name="writingAtDesk"
           ratio="3 / 2"
           sizes="(min-width: 900px) 52vw, 100vw"
           className="manifesto-wide"
         />
         <Photo
-          name="teaAndBook"
+          name="readingOutdoors"
           ratio="4 / 5"
           sizes="(min-width: 900px) 30vw, 70vw"
           className="manifesto-tall"
@@ -187,7 +187,7 @@ export default function HomePage() {
 
       <section className="company wrap">
         <Photo
-          name="conversation"
+          name="friendsLaughing"
           ratio="4 / 5"
           sizes="(min-width: 900px) 40vw, 100vw"
           className="company-tall"
@@ -207,7 +207,7 @@ export default function HomePage() {
           </Link>
         </div>
         <Photo
-          name="balconyReading"
+          name="leafyTerrace"
           ratio="3 / 2"
           sizes="(min-width: 900px) 34vw, 80vw"
           className="company-wide"

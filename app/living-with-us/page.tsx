@@ -30,7 +30,7 @@ export default function LivingPage() {
 
       <section id="work" className="chapter chapter-photo-left wrap">
         <Photo
-          name="videoCall"
+          name="callAtWork"
           ratio="4 / 5"
           sizes="(min-width: 900px) 42vw, 100vw"
           priority
@@ -108,7 +108,7 @@ export default function LivingPage() {
 
       <section id="support" className="chapter chapter-photo-left wrap">
         <Photo
-          name="conversation"
+          name="friendsLaughing"
           ratio="4 / 5"
           sizes="(min-width: 900px) 42vw, 100vw"
         />
