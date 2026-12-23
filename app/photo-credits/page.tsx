@@ -12,7 +12,7 @@ export default function CreditsPage() {
       <h1>Photo credits</h1>
       <p className="lead">
         These photographs are from Pexels. The people in them have no connection
-        with Freyja, and none of the places is our home.
+        with Freyja, and none of the places is one of our homes.
       </p>
       <ul className="credits">
         {Object.values(photos).map((photo) => (

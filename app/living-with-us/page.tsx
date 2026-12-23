@@ -93,7 +93,7 @@ export default function LivingPage() {
             <h3>What’s yours</h3>
             <p>
               A vanity station with your own mirror, your own basin and
-              somewhere to leave your things. There are four in the apartment,
+              somewhere to leave your things. The apartment has four of them,
               one for each woman, so nobody is waiting for you to finish. We’ll
               have a bathrobe ready for you too.
             </p>
@@ -119,7 +119,7 @@ export default function LivingPage() {
           <h2>Look after your day. We’ll be here when you need us.</h2>
           <p>
             Every guest is a woman, whichever way she stays. So is the team who
-            work in the home.
+            work in our homes.
           </p>
           <ul className="plain-list">
             <li>A concierge during the day</li>

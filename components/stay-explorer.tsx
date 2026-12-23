@@ -2,20 +2,20 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { siolim, stayOption, type StayType } from "@/content/homes";
+import { apartment, stayOption, type StayType } from "@/content/homes";
 import { site } from "@/content/site";
 import { StayMap } from "./stay-map";
 
 export function StayExplorer() {
   const [stay, setStay] = useState<StayType>("bed");
-  const option = stayOption(stay);
+  const option = stayOption(apartment, stay)!;
 
   return (
     <div className="stay-explorer">
       <div className="stay-choices">
         <fieldset>
           <legend className="visually-hidden">Ways to stay</legend>
-          {siolim.stayOptions.map((item) => (
+          {apartment.stayOptions.map((item) => (
             <label key={item.type} className="stay-choice">
               <input
                 type="radio"
@@ -33,7 +33,7 @@ export function StayExplorer() {
           <p className="stay-detail" aria-live="polite">
             {option.detail} {option.basis}.
           </p>
-          <Link href={`/book?stay=${stay}`} className="button">
+          <Link href={`/book?home=${apartment.slug}&stay=${stay}`} className="button">
             {site.cta}
           </Link>
         </div>
@@ -41,8 +41,8 @@ export function StayExplorer() {
       <figure className="stay-figure">
         <StayMap stay={stay} />
         <figcaption>
-          The ground-floor apartment in Siolim, as planned. This shows what you
-          would share, not the layout of the rooms.
+          The Siolim apartment, as planned. This shows what you would
+          share, not the layout of the rooms.
         </figcaption>
       </figure>
     </div>

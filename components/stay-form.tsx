@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import {
-  isStayType,
+  apartment,
+  findHome,
+  homes,
   minimumNights,
-  opening,
-  siolim,
   stayOption,
-  type StayType,
+  type Home,
+  type StayOption,
 } from "@/content/homes";
 import { site } from "@/content/site";
 import {
@@ -17,6 +18,7 @@ import {
   capacityProblem,
   lengthProblem,
   nightsBetween,
+  openingProblem,
   parseDate,
 } from "@/lib/enquiry";
 import { EnquiryForm, Field, FieldError, PersonFields } from "./enquiry-form";
@@ -53,14 +55,16 @@ function formatDate(date: string) {
 }
 
 export type StayDefaults = {
-  stay: StayType;
+  home: Home;
+  stay: StayOption;
   women: number;
   arrival: string;
   departure: string;
 };
 
 const noChoices: StayDefaults = {
-  stay: "bed",
+  home: apartment,
+  stay: apartment.stayOptions[0],
   women: 1,
   arrival: "",
   departure: "",
@@ -69,18 +73,19 @@ const noChoices: StayDefaults = {
 /** Starts the form from the choices carried in the page address. */
 export function StayFormFromAddress() {
   const params = useSearchParams();
-  const stay = params.get("stay");
+  const home = findHome(params.get("home")) ?? apartment;
+  const stay = stayOption(home, params.get("stay")) ?? home.stayOptions[0];
   const women = Number(params.get("women"));
   const date = (name: string) => {
     const value = params.get(name) ?? "";
     return parseDate(value) === null ? "" : value;
   };
-  const chosen = isStayType(stay) ? stay : noChoices.stay;
   const count = women >= 1 && women <= 4 ? Math.floor(women) : 1;
   return (
     <StayForm
       defaults={{
-        stay: smallestFit(chosen, count),
+        home,
+        stay: smallestFit(home, stay, count),
         women: count,
         arrival: date("arrival"),
         departure: date("departure"),
@@ -90,23 +95,27 @@ export function StayFormFromAddress() {
 }
 
 /** Keeps the chosen space if everyone fits, or moves up to one that does. */
-function smallestFit(stay: StayType, women: number) {
+function smallestFit(home: Home, stay: StayOption, women: number) {
   if (!capacityProblem(stay, women)) return stay;
-  return siolim.stayOptions.find((option) => option.maxGuests >= women)!.type;
+  return home.stayOptions.find((option) => option.maxGuests >= women)!;
+}
+
+function spaceIn(home: Home, stay: StayOption) {
+  return stay.type === "whole" ? home.name : `${stay.name.toLowerCase()} in ${home.name}`;
 }
 
 export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) {
   const [arrival, setArrival] = useState(defaults.arrival);
   const [departure, setDeparture] = useState(defaults.departure);
   const [women, setWomen] = useState(defaults.women);
-  const [stay, setStay] = useState<StayType>(defaults.stay);
+  const [stay, setStay] = useState(defaults.stay);
+  const [home, setHome] = useState(defaults.home);
   const today = useToday();
-  const earliest =
-    today && today > opening.earliestArrival ? today : opening.earliestArrival;
+  const opens = home.opening.earliestArrival;
+  const earliest = today && today > opens ? today : opens;
 
   const nights = nightsBetween(arrival, departure);
   const hasStay = nights !== null && nights >= minimumNights;
-  const option = stayOption(stay);
 
   return (
     <div className="booking">
@@ -118,8 +127,8 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
             <h2>Thank you. We have your details.</h2>
             <p>
               {hasStay
-                ? `You asked about ${option.name.toLowerCase()} from ${formatDate(arrival)} to ${formatDate(departure)}.`
-                : `You asked about ${option.name.toLowerCase()} in Siolim.`}{" "}
+                ? `You asked about ${spaceIn(home, stay)} from ${formatDate(arrival)} to ${formatDate(departure)}.`
+                : `You asked about ${spaceIn(home, stay)}.`}{" "}
               Someone from Freyja will reply using the contact details you gave
               us. Nothing is reserved yet, and there is nothing to pay.
             </p>
@@ -132,13 +141,52 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
         {(errors) => (
           <>
             <fieldset className="form-part">
+              <legend>Which home?</legend>
+              {homes.map((item) => (
+                <label key={item.slug} className="stay-choice">
+                  <input
+                    type="radio"
+                    name="home"
+                    value={item.slug}
+                    checked={home === item}
+                    onChange={() => {
+                      setHome(item);
+                      setStay(
+                        smallestFit(
+                          item,
+                          stayOption(item, stay.type) ?? item.stayOptions[0],
+                          women,
+                        ),
+                      );
+                    }}
+                  />
+                  <span className="stay-choice-name">{item.title}</span>
+                  <span className="stay-choice-summary">
+                    {item.status === "opening-soon" &&
+                      `Opening ${item.opening.month}. `}
+                    {item.summary}
+                  </span>
+                </label>
+              ))}
+              <FieldError name="home" error={errors.home} />
+            </fieldset>
+
+            <fieldset className="form-part">
               <legend>When would you like to come?</legend>
               <p className="field-hint">
                 Stays are {minimumNights} nights or longer. Leave this blank if
                 you haven’t decided.
               </p>
               <div className="field-pair">
-                <Field name="arrival" label="Arriving" error={errors.arrival}>
+                <Field
+                  name="arrival"
+                  label="Arriving"
+                  error={
+                    parseDate(arrival) !== null && arrival < opens
+                      ? openingProblem(home)
+                      : errors.arrival
+                  }
+                >
                   {(props) => (
                     <input
                       {...props}
@@ -207,29 +255,34 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
                       checked={women === index + 1}
                       onChange={() => {
                         setWomen(index + 1);
-                        setStay(smallestFit(stay, index + 1));
+                        setStay(smallestFit(home, stay, index + 1));
                       }}
                     />
                     {label}
                   </label>
                 ))}
               </div>
+              <p className="field-hint">
+                Five or more of you?{" "}
+                <Link href="/contact">Ask us about the whole villa</Link>, which
+                has room for ten by April 2027.
+              </p>
               <FieldError name="women" error={errors.women} />
             </fieldset>
 
             <fieldset className="form-part">
               <legend>What space would you like?</legend>
-              {siolim.stayOptions.map((item) => {
-                const problem = capacityProblem(item.type, women);
+              {home.stayOptions.map((item) => {
+                const problem = capacityProblem(item, women);
                 return (
                   <label key={item.type} className="stay-choice">
                     <input
                       type="radio"
                       name="stay"
                       value={item.type}
-                      checked={stay === item.type}
+                      checked={stay === item}
                       disabled={problem !== null}
-                      onChange={() => setStay(item.type)}
+                      onChange={() => setStay(item)}
                     />
                     <span className="stay-choice-name">{item.name}</span>
                     <span className="stay-choice-summary">
@@ -271,6 +324,10 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
         <h2>Your stay in Siolim</h2>
         <dl>
           <div>
+            <dt>Home</dt>
+            <dd>{home.title}</dd>
+          </div>
+          <div>
             <dt>Dates</dt>
             <dd>
               {hasStay
@@ -284,17 +341,17 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
           </div>
           <div>
             <dt>Space</dt>
-            <dd>{option.name}</dd>
+            <dd>{stay.name}</dd>
           </div>
           <div>
             <dt>Rate</dt>
             <dd>
-              {option.basis}. We’ll publish weekly and monthly rates
+              {stay.basis}. We’ll publish weekly and monthly rates
               before bookings open.
             </dd>
           </div>
         </dl>
-        <StayMap stay={stay} />
+        {home.hasStayMap && <StayMap stay={stay.type} />}
       </aside>
     </div>
   );

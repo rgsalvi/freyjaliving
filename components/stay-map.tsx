@@ -3,14 +3,14 @@ import type { StayType } from "@/content/homes";
 type Access = "yours" | "shared" | "others";
 
 /**
- * Who has the use of each space in the ground-floor apartment, for each way of
+ * Who has the use of each space in the apartment, for each way of
  * staying. It is a diagram of sharing, not a floor plan.
  */
 function accessFor(stay: StayType) {
-  const yoursUpTo = { bed: 1, room: 2, apartment: 4 }[stay];
+  const yoursUpTo = { bed: 1, room: 2, whole: 4 }[stay];
   const personal = (index: number): Access =>
     index < yoursUpTo ? "yours" : "others";
-  const common: Access = stay === "apartment" ? "yours" : "shared";
+  const common: Access = stay === "whole" ? "yours" : "shared";
   return { personal, common };
 }
 

@@ -1,13 +1,17 @@
 import Form from "next/form";
-import { minimumNights, siolim } from "@/content/homes";
+import { minimumNights, type Home } from "@/content/homes";
 
 /** Carries dates, group size and space across to the booking page. */
-export function DateStrip() {
+export function DateStrip({ home }: { home: Home }) {
   return (
     <Form action="/book" className="date-strip">
+      <input type="hidden" name="home" value={home.slug} />
       <div className="field">
         <label htmlFor="strip-arrival">Arriving</label>
-        <input id="strip-arrival" name="arrival" type="date" />
+        <input id="strip-arrival" name="arrival"
+          type="date"
+          min={home.opening.earliestArrival}
+        />
       </div>
       <div className="field">
         <label htmlFor="strip-departure">Leaving</label>
@@ -24,8 +28,8 @@ export function DateStrip() {
       </div>
       <div className="field">
         <label htmlFor="strip-stay">Space</label>
-        <select id="strip-stay" name="stay" defaultValue="bed">
-          {siolim.stayOptions.map((option) => (
+        <select id="strip-stay" name="stay" defaultValue={home.stayOptions[0].type}>
+          {home.stayOptions.map((option) => (
             <option key={option.type} value={option.type}>
               {option.name}
             </option>
@@ -36,7 +40,7 @@ export function DateStrip() {
         Plan this stay
       </button>
       <p className="date-strip-note">
-        Stays are {minimumNights} nights or longer.
+        Opening {home.opening.month}. Stays are {minimumNights} nights or longer.
       </p>
     </Form>
   );

@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      { source: "/homes/siolim-goa", destination: "/homes", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

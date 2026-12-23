@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Closing } from "@/components/closing";
 import { Photo } from "@/components/photo";
-import { homes, opening } from "@/content/homes";
+import { homes } from "@/content/homes";
 
 export const metadata: Metadata = {
   title: "Our Homes",
   description:
-    `Women-only workcation homes by Freyja Living. Our first opens in Siolim, Goa, in ${opening.month}.`,
+    "Two women-only workcation homes by Freyja Living in Siolim, Goa: an apartment opening in January 2027 and a villa opening in February 2027.",
   alternates: { canonical: "/homes" },
 };
 
@@ -15,41 +15,34 @@ export default function HomesPage() {
   return (
     <>
       <section className="page-intro wrap">
-        <h1>One home to begin with.</h1>
+        <h1>Two homes in Siolim.</h1>
         <p className="lead">
-          We’re starting in Siolim, and taking the time to do it properly.
+          An apartment first, then a villa. The same desk, the same breakfast
+          and the same team behind both.
         </p>
       </section>
       <section className="wrap home-cards">
-        {homes.map((home) => (
+        {homes.map((home, index) => (
           <article key={home.slug} className="home-card">
             <Photo
-              name="goanHouse"
+              name={home.photo}
               ratio="4 / 3"
               sizes="(min-width: 900px) 56vw, 100vw"
-              caption="Goa. Photographs of the home itself will follow once it’s ready."
-              priority
+              caption="Goa. Photographs of the home itself will follow soon."
+              priority={index === 0}
             />
             <div>
               <h2>
-                <Link href={`/homes/${home.slug}`}>{home.place}</Link>
+                <Link href={`/homes/${home.slug}`}>{home.title}</Link>
               </h2>
               <p className="home-status">
                 {home.status === "opening-soon"
-                  ? `Opening ${opening.month}`
+                  ? `Opening ${home.opening.month}`
                   : "Open for stays"}
               </p>
               <p>{home.summary}</p>
-              <p>
-                Take{" "}
-                {home.stayOptions
-                  .map((option) => option.name.toLowerCase())
-                  .join(", ")
-                  .replace(/, ([^,]*)$/, " or $1")}
-                .
-              </p>
               <Link href={`/homes/${home.slug}`} className="button">
-                See the {home.name} home
+                See {home.name}
               </Link>
             </div>
           </article>
