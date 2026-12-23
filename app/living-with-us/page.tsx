@@ -30,7 +30,7 @@ export default function LivingPage() {
 
       <section id="work" className="chapter chapter-photo-left wrap">
         <Photo
-          name="callAtWork"
+          name="workingAtTable"
           ratio="4 / 5"
           sizes="(min-width: 900px) 42vw, 100vw"
           priority
@@ -78,7 +78,7 @@ export default function LivingPage() {
             </p>
           </div>
           <Photo
-            name="morningMug"
+            name="glassOfChai"
             ratio="1 / 1"
             sizes="(min-width: 900px) 42vw, 100vw"
           />
@@ -99,8 +99,9 @@ export default function LivingPage() {
             <h3>What’s shared</h3>
             <p>
               The kitchen, and a living room for everyone, whether you want a
-              chat, a book or a quiet hour. Bathrooms differ between our homes,
-              so <Link href="/homes">each home’s page</Link> describes its own.
+              chat, a book or a quiet hour. At Enso Villa, each floor has its
+              own. Bathrooms differ between our homes, so{" "}
+              <Link href="/homes">each home’s page</Link> describes its own.
             </p>
           </div>
         </div>
@@ -108,8 +109,8 @@ export default function LivingPage() {
 
       <section id="support" className="chapter chapter-photo-left wrap">
         <Photo
-          name="friendsLaughing"
-          ratio="4 / 5"
+          name="friendsInField"
+          ratio="1 / 1"
           sizes="(min-width: 900px) 42vw, 100vw"
         />
         <div>

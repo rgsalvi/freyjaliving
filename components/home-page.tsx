@@ -124,7 +124,7 @@ export function HomePage({ home }: { home: Home }) {
             </p>
           </div>
           <Photo
-            name={home.photo === "palmRoad" ? "siolimRiver" : "palmRoad"}
+            name={home.neighbourhoodPhoto}
             ratio="4 / 5"
             sizes="(min-width: 900px) 42vw, 100vw"
           />

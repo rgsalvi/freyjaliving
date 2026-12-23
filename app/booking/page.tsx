@@ -78,7 +78,9 @@ function Confirmed({ booking }: { booking: Booking }) {
   const hasLeft = booking.departure <= today;
   return (
     <>
-      <h1>{isTest ? "Your test booking went through." : "Your stay is booked."}</h1>
+      <h1>
+        {isTest ? "Your test booking went through." : "Your stay is booked."}
+      </h1>
       {isTest && <TestNotice />}
       <p className="lead">
         {hasLeft
@@ -126,8 +128,8 @@ function Confirmed({ booking }: { booking: Booking }) {
               : today <= half
                 ? `Cancel by ${formatDate(half)} for a 50% refund.`
                 : "It’s less than 2 weeks until your stay, so there’s no refund if you cancel."}{" "}
-            Message us and quote {booking.reference}, to cancel or to ask about
-            other dates.
+            To cancel or ask about other dates, message us and quote{" "}
+            {booking.reference}.
           </p>
         </>
       )}
@@ -200,8 +202,8 @@ function Cancelled({ booking }: { booking: Booking }) {
           {isTestMode()
             ? `In a real booking, we’d refund ${money(booking.refund_amount)}.`
             : booking.refund_status === "sent"
-            ? `We’ve sent your refund of ${money(booking.refund_amount)}. It usually reaches you within 5 to 7 working days.`
-            : `We’re arranging your refund of ${money(booking.refund_amount)}.`}
+              ? `We’ve sent your refund of ${money(booking.refund_amount)}. It usually reaches you within 5 to 7 working days.`
+              : `We’re arranging your refund of ${money(booking.refund_amount)}.`}
         </p>
       )}
       <p>

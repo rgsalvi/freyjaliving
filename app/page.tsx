@@ -121,7 +121,7 @@ export default function HomePage() {
       <section className="siolim">
         <div className="wrap siolim-grid">
           <Photo
-            name="siolimRiver"
+            name="choraoVillage"
             shape="sweep-right"
             sizes="(min-width: 900px) 46vw, 100vw"
             className="siolim-photo"
