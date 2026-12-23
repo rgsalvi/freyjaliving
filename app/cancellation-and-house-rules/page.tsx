@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { cancellationTerms, drugsPolicy, houseRules } from "@/content/policies";
+import {
+  cancellationTerms,
+  drugsPolicy,
+  houseRules,
+  type HouseRule,
+} from "@/content/policies";
 
 export const metadata: Metadata = {
   title: "Cancellation and House Rules",
@@ -8,6 +13,17 @@ export const metadata: Metadata = {
     "Refunds, check-in, visitors, quiet hours and the other house rules at Freyja Living in Siolim, Goa.",
   alternates: { canonical: "/cancellation-and-house-rules" },
 };
+
+function LinkedText({ text, link }: Required<Pick<HouseRule, "text" | "link">>) {
+  const [before, after] = text.split(link.words);
+  return (
+    <>
+      {before}
+      <Link href={link.href}>{link.words}</Link>
+      {after}
+    </>
+  );
+}
 
 export default function RulesPage() {
   return (
@@ -57,10 +73,10 @@ export default function RulesPage() {
           </p>
         </div>
         <dl className="ruled-list">
-          {houseRules.map(({ title, text }) => (
+          {houseRules.map(({ title, text, link }) => (
             <div key={title}>
               <dt>{title}</dt>
-              <dd>{text}</dd>
+              <dd>{link ? <LinkedText text={text} link={link} /> : text}</dd>
             </div>
           ))}
         </dl>

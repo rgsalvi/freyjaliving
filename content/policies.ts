@@ -1,4 +1,5 @@
 import { minimumNights } from "./homes";
+import { pilots } from "./pilots";
 
 export const checkIn = "2pm";
 export const checkOut = "11am";
@@ -15,11 +16,30 @@ export const drugsPolicy = {
   text: "The possession, use or supply of narcotic drugs or psychotropic substances is illegal in India and strictly prohibited in our homes, for guests and visitors alike. If we find evidence of it, we will end the stay immediately, with no refund of any remaining balance, and report it to the police. Medicines prescribed to you by a doctor are fine. Please keep the prescription with you.",
 };
 
+const freeRide = "we’ll take you there for free";
+
+/** Whether guests can have friends over, which depends on what they booked. */
+export const visitors = {
+  sharing: `When you’re sharing a home, we keep it just for the women staying in it, so everyone can relax, work and leave their door open. Goa has plenty of lovely places to meet your friends${pilots.show ? `, and ${freeRide}` : ""}.`,
+  wholeHome:
+    "If you’ve booked a whole home, or a whole floor of Enso Villa, your women friends are welcome between 8am and 10pm, up to two at a time for each guest. They don’t stay overnight.",
+};
+
+export type HouseRule = {
+  title: string;
+  text: string;
+  /** Turns these words of the text into a link. */
+  link?: { href: string; words: string };
+};
+
 /** Wording approved by the owner. */
-export const houseRules = [
+export const houseRules: HouseRule[] = [
   {
     title: "Having people over",
-    text: "Your women friends are welcome between 8am and 10pm, up to two at a time for each guest. If you’re sharing the home, please check with the others first.",
+    text: `${visitors.sharing} ${visitors.wholeHome}`,
+    link: pilots.show
+      ? { href: "/the-freyja-way#pilots", words: freeRide }
+      : undefined,
   },
   {
     title: "Evenings in",

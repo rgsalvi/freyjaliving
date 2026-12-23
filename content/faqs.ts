@@ -8,7 +8,13 @@ import {
 } from "./homes";
 import { pilots } from "./pilots";
 import { site } from "./site";
-import { cancellationTerms, checkIn, checkOut, drugsPolicy } from "./policies";
+import {
+  cancellationTerms,
+  checkIn,
+  checkOut,
+  drugsPolicy,
+  visitors,
+} from "./policies";
 
 /** Give a question an `id` when a link elsewhere on the site points to it. */
 export type Faq = { id?: string; question: string; answer: string[] };
@@ -203,7 +209,10 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Can I have friends over?",
         answer: [
-          "Your women friends are welcome between 8am and 10pm, up to two at a time for each guest. If you are sharing the home, please check with the others first. Visitors do not stay overnight.",
+          pilots.show
+            ? `${visitors.sharing} Our rides run from 7am to 7pm.`
+            : visitors.sharing,
+          visitors.wholeHome,
           "Enjoy a drink and good company. We just ask for no parties or events, including when you have booked the whole home.",
         ],
       },
