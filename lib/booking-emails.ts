@@ -3,15 +3,17 @@ import { checkIn, checkOut } from "@/content/policies";
 import { site } from "@/content/site";
 import { markEmailed, type Booking } from "./bookings";
 import { sendEmail } from "./email";
+import { render, type Design, type Part } from "./email-design";
+import { nightsBetween } from "./enquiry";
 import { isTestMode } from "./razorpay";
 import { deploymentUrl } from "./site-url";
-import { formatDate, money, refundDates } from "./stays";
+import { formatDate, money, refundDates, todayInIndia } from "./stays";
 
 export const managerEmail = () =>
   process.env.ENQUIRY_TO_EMAIL || site.contact.email!;
 
-const testNote = () =>
-  isTestMode() ? ["This is a test booking. No money was taken.", ""] : [];
+const testStrip = () =>
+  isTestMode() ? "This is a test booking. No money was taken." : undefined;
 
 export const bookingUrl = (booking: Booking) =>
   `${deploymentUrl}/booking?id=${booking.token}`;
@@ -23,53 +25,116 @@ export function placeName(booking: Booking) {
     : booking.place;
 }
 
-function stayLines(booking: Booking) {
-  return [
-    `Booking: ${booking.reference}`,
-    `Where: ${placeName(booking)}`,
-    `Arriving: ${formatDate(booking.arrival)}, from ${checkIn}`,
-    `Leaving: ${formatDate(booking.departure)}, by ${checkOut}`,
-    ...(booking.women ? [`Women: ${booking.women}`] : []),
-  ];
-}
+const nightsText = (booking: Booking) => {
+  const nights = nightsBetween(booking.arrival, booking.departure);
+  return `${nights} ${nights === 1 ? "night" : "nights"}`;
+};
 
-async function toGuest(booking: Booking, subject: string, lines: string[]) {
+const when = (date: string, time: string) => ({
+  weekday: new Date(date).toLocaleDateString("en-IN", {
+    weekday: "long",
+    timeZone: "UTC",
+  }),
+  date: formatDate(date),
+  time,
+});
+
+/** Leaves titles such as "Dr." with the name that follows. */
+const firstName = (booking: Booking) =>
+  booking.name?.match(/^(\S+\.\s+)?\S+/)?.[0] ?? "";
+
+const stay = (booking: Booking, rows: [string, string][] = []): Part => ({
+  type: "stay",
+  place: placeName(booking),
+  arriving: when(booking.arrival, `from ${checkIn}`),
+  leaving: when(booking.departure, `by ${checkOut}`),
+  rows: [
+    ["Staying", nightsText(booking)],
+    ...(booking.women
+      ? [["Women", String(booking.women)] satisfies [string, string]]
+      : []),
+    ...rows,
+    ["Booking", booking.reference],
+  ],
+});
+
+async function toGuest(
+  booking: Booking,
+  subject: string,
+  design: Omit<Design, "audience" | "strip">,
+) {
   if (!booking.email) return;
   await sendEmail({
     to: booking.email,
     replyTo: site.contact.email ?? undefined,
     subject,
-    text: [
-      ...testNote(),
-      `Dear ${booking.name},`,
-      "",
-      ...lines,
-      "",
-      "Warmly,",
-      "Freyja Living",
-      ...(site.contact.whatsapp ? [`WhatsApp: +${site.contact.whatsapp}`] : []),
-      `Email: ${site.contact.email}`,
-    ].join("\n"),
+    ...render({ ...design, audience: "guest", strip: testStrip() }),
   });
 }
 
-function toManager(subject: string, booking: Booking, lines: string[]) {
+/** Everything about the booking, with ways to reach her. */
+function toManager(
+  booking: Booking,
+  subject: string,
+  {
+    preview,
+    title,
+    before = [],
+    rows = [],
+  }: {
+    preview: string;
+    title: string;
+    before?: Part[];
+    rows?: [string, string][];
+  },
+) {
+  const { name, email, phone, message } = booking;
   return sendEmail({
     to: managerEmail(),
-    replyTo: booking.email ?? undefined,
+    replyTo: email ?? undefined,
     subject,
-    text: [
-      ...testNote(),
-      ...stayLines(booking),
-      `Name: ${booking.name}`,
-      `Email: ${booking.email}`,
-      `Phone: ${booking.phone}`,
-      ...(booking.message ? [`Message: ${booking.message}`] : []),
-      "",
-      ...lines,
-      "",
-      `See all bookings: ${deploymentUrl}/manage`,
-    ].join("\n"),
+    ...render({
+      audience: "team",
+      strip: testStrip(),
+      preview,
+      title,
+      parts: [
+        ...before,
+        stay(booking, rows),
+        { type: "heading", text: name ?? "Guest" },
+        ...(message
+          ? [{ type: "quote", title: "Her message", text: message } as const]
+          : []),
+        {
+          type: "rows",
+          rows: [
+            ...(phone ? [["Phone", phone] satisfies [string, string]] : []),
+            ...(email ? [["Email", email] satisfies [string, string]] : []),
+          ],
+        },
+        {
+          type: "actions",
+          links: [
+            ...(phone
+              ? [
+                  { label: "Call", href: `tel:${phone.replace(/[^+\d]/g, "")}` },
+                  {
+                    label: "WhatsApp",
+                    href: `https://wa.me/${phone.replace(/\D/g, "")}`,
+                  },
+                ]
+              : []),
+            ...(email
+              ? [{ label: "Email", href: `mailto:${encodeURIComponent(email)}` }]
+              : []),
+          ],
+        },
+        {
+          type: "button",
+          link: { label: "See all bookings", href: `${deploymentUrl}/manage` },
+        },
+      ],
+    }),
   });
 }
 
@@ -82,31 +147,85 @@ async function sendAll(reference: string, emails: Promise<unknown>[]) {
   }
 }
 
-export async function emailConfirmation(booking: Booking) {
+/** Only the refunds she can still get. */
+function refundPromise(booking: Booking) {
   const { full, half } = refundDates(booking.arrival);
-  await toGuest(booking, `Your stay is booked, ${booking.reference}`, [
-    "Your stay is booked, and we look forward to welcoming you.",
-    "",
-    ...stayLines(booking),
-    ...(booking.total ? [`Paid: ${money(booking.total)}, including GST`] : []),
-    "",
-    "We'll send you the address and how to reach us at any hour before you arrive. Please bring a government photo ID, or your passport and visa if you're visiting from abroad.",
-    "",
-    `If your plans change, you'll get a full refund if you cancel by ${formatDate(full)}, and half by ${formatDate(half)}. Just reply to this email.`,
-    "",
-    `Your booking and receipt: ${bookingUrl(booking)}`,
-  ]);
+  const today = todayInIndia();
+  if (today <= full) {
+    return `Cancel by ${formatDate(full)} for a full refund, or by ${formatDate(half)} for half. Just reply to this email.`;
+  }
+  if (today <= half) {
+    return `Cancel by ${formatDate(half)} and we’ll refund half. Just reply to this email.`;
+  }
+  return "Reply to this email and tell us. Your stay is less than two weeks away, so we can’t offer a refund if you cancel.";
+}
+
+export async function emailConfirmation(booking: Booking) {
+  const home = findSpace(booking.space)?.home.name ?? "Freyja";
+  await toGuest(booking, `Your stay is booked, ${booking.reference}`, {
+    preview: `${home}, from ${formatDate(booking.arrival)}. We look forward to welcoming you.`,
+    title: `We’ll have the kettle on, ${firstName(booking)}.`,
+    hasPhoto: true,
+    parts: [
+      {
+        type: "text",
+        text: `Your stay at ${home} is booked, and we look forward to welcoming you. There’ll be a desk of your own to work at, breakfast every morning, and good company when you want it.`,
+      },
+      stay(
+        booking,
+        booking.total
+          ? [["Paid", `${money(booking.total)}, including GST`]]
+          : [],
+      ),
+      {
+        type: "button",
+        link: { label: "See your booking and receipt", href: bookingUrl(booking) },
+      },
+      { type: "heading", text: "Before you arrive" },
+      {
+        type: "list",
+        items: [
+          {
+            title: "Finding us",
+            text: "We’ll send you the address, and how to reach us at any hour.",
+          },
+          {
+            title: "What to bring",
+            text: "A government photo ID, or your passport and visa if you’re visiting from abroad.",
+          },
+          {
+            title: "What to leave at home",
+            text: "Your bathrobe. We’ll have one ready for you, along with fresh linen and a proper desk chair.",
+          },
+          { title: "If your plans change", text: refundPromise(booking) },
+        ],
+      },
+    ],
+  });
   await markEmailed(booking.id, "emailed_at");
 }
 
 /** Only bookings paid for online are announced to the team. */
+export const isAnnounced = (booking: Booking) => booking.payment_id !== null;
+
 export const needsTeamEmail = (booking: Booking) =>
-  booking.payment_id !== null && !booking.team_emailed_at;
+  isAnnounced(booking) && !booking.team_emailed_at;
 
 export async function emailTeam(booking: Booking) {
-  await toManager(`New booking ${booking.reference}`, booking, [
-    `Paid: ${money(booking.total)}, including ${money(booking.gst)} GST`,
-  ]);
+  await toManager(
+    booking,
+    `New booking from ${formatDate(booking.arrival)}, ${booking.reference}`,
+    {
+      preview: `${booking.name}, ${placeName(booking)}, ${nightsText(booking)}, ${money(booking.total)}.`,
+      title: `${firstName(booking)} is coming to stay.`,
+      rows: [
+        [
+          "Paid",
+          `${money(booking.total)}, including ${money(booking.gst)} GST`,
+        ],
+      ],
+    },
+  );
   await markEmailed(booking.id, "team_emailed_at");
 }
 
@@ -120,8 +239,8 @@ const refundText = ({ refund_amount, refund_status }: Booking) =>
   refund_amount === 0
     ? "There is no refund for this booking."
     : refund_status === "sent"
-      ? `We've sent your refund of ${money(refund_amount)}. It usually reaches you within 5 to 7 working days.`
-      : `We're arranging your refund of ${money(refund_amount)}.`;
+      ? `We’ve sent your refund of ${money(refund_amount)}. It usually reaches you within 5 to 7 working days.`
+      : `We’re arranging your refund of ${money(refund_amount)}.`;
 
 const managerRefundText = (booking: Booking) =>
   booking.refund_status === "failed"
@@ -131,39 +250,70 @@ const managerRefundText = (booking: Booking) =>
 /** For a payment that arrived after the space had gone to someone else. */
 export const announceLatePayment = (booking: Booking) =>
   sendAll(booking.reference, [
-    toGuest(booking, `We couldn't complete your booking ${booking.reference}`, [
-      "Your payment reached us after we'd stopped holding your space, and someone else has booked it since. We're so sorry.",
-      "",
-      refundText(booking),
-      "",
-      "If you'd still like to stay, reply to this email and we'll look for other dates with you.",
-    ]),
-    toManager(`Payment came too late, ${booking.reference}`, booking, [
-      "The space had already been booked by someone else, so this booking was not made.",
-      managerRefundText(booking),
-    ]),
+    toGuest(booking, `We couldn’t complete your booking ${booking.reference}`, {
+      preview: refundText(booking),
+      title: `We’re so sorry, ${firstName(booking)}.`,
+      parts: [
+        {
+          type: "text",
+          text: "Your payment reached us after we’d stopped holding your space, and someone else has booked it since.",
+        },
+        { type: "alert", text: refundText(booking) },
+        {
+          type: "text",
+          text: "If you’d still like to stay, reply to this email and we’ll look for other dates with you.",
+        },
+      ],
+    }),
+    toManager(booking, `Payment came too late, ${booking.reference}`, {
+      preview: managerRefundText(booking),
+      title: "This booking was not made.",
+      before: [
+        {
+          type: "text",
+          text: "The payment came after we’d stopped holding the space, and someone else had booked it.",
+        },
+        { type: "alert", text: managerRefundText(booking) },
+      ],
+    }),
   ]);
 
 export const announceCancellation = (booking: Booking) =>
   sendAll(booking.reference, [
-    toGuest(booking, `Your booking ${booking.reference} is cancelled`, [
-      "Your booking is cancelled.",
-      "",
-      ...stayLines(booking),
-      "",
-      ...(booking.total ? [refundText(booking)] : []),
-    ]),
+    toGuest(booking, `Your booking ${booking.reference} is cancelled`, {
+      preview: booking.total ? refundText(booking) : "Your booking is cancelled.",
+      title: "Your booking is cancelled.",
+      parts: [
+        {
+          type: "text",
+          text: `We’re sorry you won’t be with us this time, ${firstName(booking)}. If Goa calls again, we’d love to have you.`,
+        },
+        ...(booking.total
+          ? [{ type: "alert", text: refundText(booking) } as const]
+          : []),
+        { type: "heading", text: "The stay you cancelled" },
+        stay(booking),
+      ],
+    }),
   ]);
 
 export const announceMove = (booking: Booking) =>
   sendAll(booking.reference, [
-    toGuest(booking, `New dates for your stay, ${booking.reference}`, [
-      "Your booking has new dates.",
-      "",
-      ...stayLines(booking),
-      "",
-      `Your booking: ${bookingUrl(booking)}`,
-    ]),
+    toGuest(booking, `New dates for your stay, ${booking.reference}`, {
+      preview: `Now from ${formatDate(booking.arrival)} to ${formatDate(booking.departure)}.`,
+      title: `Your new dates are set, ${firstName(booking)}.`,
+      parts: [
+        {
+          type: "text",
+          text: "We’ve moved your stay, and we look forward to seeing you then.",
+        },
+        stay(booking),
+        {
+          type: "button",
+          link: { label: "See your booking", href: bookingUrl(booking) },
+        },
+      ],
+    }),
   ]);
 
 /** Tells everyone who needs to know how a payment turned out. */

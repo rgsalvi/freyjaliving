@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { managerEmail } from "./booking-emails";
 import { database, isDatabaseReady, tables } from "./db";
 import { sendEmail } from "./email";
+import { render } from "./email-design";
 import { deploymentUrl } from "./site-url";
 
 const sessionCookie = "freyja-manager";
@@ -41,12 +42,25 @@ export async function emailSignInLink() {
   await sendEmail({
     to: managerEmail(),
     subject: "Sign in to your bookings",
-    text: [
-      "Open this link to see and manage bookings:",
-      `${deploymentUrl}/manage/sign-in?key=${key}`,
-      "",
-      `It works once, for ${linkMinutes} minutes. If you didn't ask for it, you can ignore this email.`,
-    ].join("\n"),
+    ...render({
+      audience: "team",
+      preview: `Your link works once, for ${linkMinutes} minutes.`,
+      title: "Here’s your way in.",
+      parts: [
+        { type: "text", text: "Open your bookings to see who’s coming, change dates or close a room." },
+        {
+          type: "button",
+          link: {
+            label: "Open your bookings",
+            href: `${deploymentUrl}/manage/sign-in?key=${key}`,
+          },
+        },
+        {
+          type: "text",
+          text: `This link works once, for ${linkMinutes} minutes. If you didn’t ask for it, you can ignore this email.`,
+        },
+      ],
+    }),
   });
   return true;
 }

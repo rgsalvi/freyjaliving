@@ -5,7 +5,12 @@ import { ManageForm } from "@/components/manage-form";
 import { MissedPayments } from "@/components/missed-payments";
 import { beds, spaces } from "@/content/booking";
 import { homes } from "@/content/homes";
-import { bookingUrl, needsTeamEmail, placeName } from "@/lib/booking-emails";
+import {
+  bookingUrl,
+  isAnnounced,
+  needsTeamEmail,
+  placeName,
+} from "@/lib/booking-emails";
 import { listBookings, type Booking } from "@/lib/bookings";
 import { addDays, nightsBetween, parseDate } from "@/lib/enquiry";
 import { requireManager } from "@/lib/manager";
@@ -278,7 +283,7 @@ function BookingItem({ booking, today }: { booking: Booking; today: string }) {
             <ManageForm
               action={resendConfirmation}
               label={
-                needsTeamEmail(booking)
+                isAnnounced(booking)
                   ? "Send both emails again"
                   : "Send her confirmation again"
               }
