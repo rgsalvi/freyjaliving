@@ -19,6 +19,8 @@ export type Rate = {
   label: string;
   /** Tells this rate apart when a way of staying has more than one. */
   where?: string;
+  /** What she gets for this price, when that's why the rates differ. */
+  note?: string;
   /** In rupees, before GST. For the whole space, however many women share it. */
   perNight: number;
 };
@@ -115,7 +117,20 @@ export const marigold: Home = {
       maxGuests: 1,
       tooMany:
         "A bed is for one woman. Choose a room or the whole apartment instead.",
-      rates: [{ label: "Twin bed", perNight: 2000 }],
+      rates: [
+        {
+          label: "Twin bed, standard bedroom",
+          where: "in the standard bedroom",
+          note: "Our best-value stay: a calm room to sleep in, shared with one other woman, and first call on the long work table in the living area, which opens onto a balcony for everyone. The room has no bathroom, balcony or desk of its own, so you use the second bathroom.",
+          perNight: 1700,
+        },
+        {
+          label: "Twin bed, master bedroom",
+          where: "in the master bedroom",
+          note: "Room to spread out, shared with one other woman: a desk of your own, and an attached bathroom and a large balcony for the two of you.",
+          perNight: 2100,
+        },
+      ],
     },
     {
       type: "room",
@@ -130,11 +145,13 @@ export const marigold: Home = {
         {
           label: "Standard bedroom",
           where: "for the standard bedroom",
-          perNight: 3800,
+          note: "Our best-value bedroom: a calm room to sleep in, for you alone or with a friend, and first call on the long work table in the living area, which opens onto a balcony for everyone. The room has no bathroom, balcony or desk of its own, so you use the second bathroom.",
+          perNight: 3400,
         },
         {
-          label: "Master bedroom, with its own bathroom",
+          label: "Master bedroom",
           where: "for the master bedroom",
+          note: "Room to spread out, for you alone or with a friend: two desks, an attached bathroom and a large balcony.",
           perNight: 4200,
         },
       ],
@@ -349,7 +366,7 @@ export function rupees(amount: number) {
   return `₹${amount.toLocaleString("en-IN")}`;
 }
 
-/** Such as "₹3,800 a night for the standard bedroom, or ₹4,200 for the master bedroom". */
+/** Such as "₹3,400 a night for the standard bedroom, or ₹4,200 for the master bedroom". */
 export function rateText(option: StayOption) {
   return option.rates
     .map(({ perNight, where }, index) =>

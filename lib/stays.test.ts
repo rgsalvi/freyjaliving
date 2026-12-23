@@ -40,7 +40,8 @@ describe("which spaces are free", () => {
 
   it("closes the room and the home around a booked bed, but not the other bed", () => {
     const free = freeWith(takes("marigold-master-a"));
-    expect(free).toContain("marigold-bed");
+    expect(free).toContain("marigold-master-bed");
+    expect(free).toContain("marigold-standard-bed");
     expect(free).toContain("marigold-standard-room");
     expect(free).not.toContain("marigold-master-room");
     expect(free).not.toContain("marigold-whole");
@@ -70,12 +71,12 @@ describe("which spaces are free", () => {
 
   it("puts a second bed guest in the room that is already shared", () => {
     const place = choosePlace(
-      space("marigold-bed"),
-      [takes("marigold-master-a")],
+      space("enso-ground-bed"),
+      [takes("enso-ground-2-a")],
       from,
       to,
     );
-    expect(place?.beds).toEqual(["marigold-master-b"]);
+    expect(place?.beds).toEqual(["enso-ground-2-b"]);
   });
 
   it("finds the next dates that fit", () => {
@@ -89,7 +90,10 @@ describe("which spaces are free", () => {
 
 describe("prices", () => {
   it.each([
-    ["marigold-bed", 7, 5, 1_470_000],
+    ["marigold-standard-bed", 7, 5, 1_249_500],
+    ["marigold-master-bed", 7, 5, 1_543_500],
+    ["marigold-standard-room", 7, 5, 2_499_000],
+    ["marigold-master-room", 7, 5, 3_087_000],
     ["marigold-whole", 7, 5, 5_439_000],
     ["enso-ground-floor", 7, 18, 6_690_600],
     ["enso-whole", 10, 18, 22_420_000],
@@ -149,7 +153,7 @@ describe("booking form", () => {
   const good = {
     arrival: from,
     departure: to,
-    space: "marigold-bed",
+    space: "marigold-standard-bed",
     women: "1",
     name: "Asha",
     email: "asha@example.com",
@@ -177,6 +181,8 @@ describe("booking form", () => {
   it.each([
     [{ women: "2" }, "space"],
     [{ space: "villa" }, "space"],
+    // Sold until the two bedrooms had their own prices.
+    [{ space: "marigold-bed" }, "space"],
     [
       { space: "enso-first-bed", arrival: "2027-04-28", departure: "2027-05-08" },
       "space",
