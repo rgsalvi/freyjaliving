@@ -136,7 +136,8 @@ export default function HomePage() {
               We have two homes in the village. Marigold is an apartment with
               two shared bedrooms, opening in {marigold.opening.month}. Enso
               Villa opens its ground floor in {ensoVilla.opening.month} and its
-              first floor in April. Both come with the same care.
+              first floor in April. Both come with the same care,
+              and with ample parking for bikes and a car.
             </p>
             <div className="actions">
               <Link href="/homes" className="button">

@@ -120,7 +120,7 @@ export function HomePage({ home }: { home: Home }) {
         </div>
         <dl className="ruled-list">
           <div>
-            <dt>Steps, parking and access</dt>
+            <dt>Steps and access</dt>
             <dd>
               {home.access} If you need to know something now,{" "}
               <Link href="/contact">ask us</Link>.

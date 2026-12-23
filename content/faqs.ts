@@ -41,10 +41,9 @@ export const faqGroups: FaqGroup[] = [
         ],
       },
       {
-        question: "Do I have an ensuite?",
+        question: "What are the bathrooms like?",
         answer: [
-          "Not in Marigold. Both bedrooms share one bathroom area equally. It is planned with two separate WCs and two separate showers, each enclosed and lockable.",
-          "It also has four individual vanity stations. When Marigold is full, that is still a mirror and a basin for each woman.",
+          "Marigold has two bathrooms, and one of them is attached to the master bedroom. If that matters to you, tell us when you get in touch.",
           "We will describe Enso Villa’s bathrooms here before it opens.",
         ],
       },
@@ -94,6 +93,12 @@ export const faqGroups: FaqGroup[] = [
         answer: [
           "Every guest is a woman, and so is the team working in our homes. There is a concierge during the day, an SOS contact you can reach all night, every night, video doorbells, and drivers who have been verified by the police if you want a car for an evening.",
           "You will get the contact details privately when you check in.",
+        ],
+      },
+      {
+        question: "Is there parking?",
+        answer: [
+          "Yes. Marigold and Enso Villa both have ample parking for bikes and a car.",
         ],
       },
       {

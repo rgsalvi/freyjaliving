@@ -59,7 +59,7 @@ export default function FreyjaWayPage() {
           <div>
             <h2>The joy of being looked after.</h2>
             <p>
-              Fresh linen. A mirror and a basin that nobody else is waiting for.
+              Fresh linen. A desk that nobody else is waiting for.
               Morning tea and breakfast, made for you. Rooms that are tidied every day, and
               washing that comes back clean every week.
             </p>

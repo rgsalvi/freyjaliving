@@ -45,14 +45,13 @@ export const marigold: Home = {
         "Each has two single beds. Take one bed, or keep the whole room to yourself.",
     },
     {
-      name: "Four vanity stations",
-      detail:
-        "A mirror, a basin and a little space just for you, even when the apartment is full.",
+      name: "Two bathrooms",
+      detail: "One of them is attached to the master bedroom.",
     },
     {
-      name: "Two showers and two WCs",
+      name: "Ample parking",
       detail:
-        "Each one is separately enclosed and locks from the inside. The showers are rain showers. Both bedrooms share this area equally, so it isn’t an ensuite.",
+        "Room for bikes and a car, which you can’t count on everywhere in Goa.",
     },
     {
       name: "Four desks",
@@ -66,14 +65,14 @@ export const marigold: Home = {
     },
   ],
   access:
-    "We’ll publish measurements for steps, doorways, parking and the bathrooms before Marigold opens.",
+    "We’ll publish measurements for steps, doorways and the bathrooms before Marigold opens.",
   stayOptions: [
     {
       type: "bed",
       name: "A bed",
       summary: "Your own twin bed, in a room you share with one other woman.",
       detail:
-        "Good if you are travelling alone and comfortable sharing a bedroom. Your desk and vanity station are yours for the whole stay.",
+        "Good if you are travelling alone and comfortable sharing a bedroom. Your desk is yours for the whole stay.",
       maxGuests: 1,
       tooMany:
         "A bed is for one woman. Choose a room or the whole apartment instead.",
@@ -84,7 +83,7 @@ export const marigold: Home = {
       name: "A room",
       summary: "A whole bedroom, for you alone or with a friend.",
       detail:
-        "Both twin beds are reserved for you, so nobody else sleeps in your room. Showers, WCs, the kitchen and living room are shared with the other bedroom.",
+        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the kitchen and living room with the other bedroom.",
       maxGuests: 2,
       tooMany: "A room sleeps two. Choose the whole apartment for three or four.",
       basis: "Priced per room",
@@ -134,13 +133,18 @@ export const ensoVilla: Home = {
         "One for each woman, with Wi-Fi and sockets that keep working in a power cut.",
     },
     {
+      name: "Ample parking",
+      detail:
+        "Room for bikes and a car, which you can’t count on everywhere in Goa.",
+    },
+    {
       name: "The same service",
       detail:
         "Breakfast every morning, daily housekeeping, weekly washing and e-bikes to use, just as in Marigold.",
     },
   ],
   access:
-    "We’ll publish measurements for steps, doorways, parking and the bathrooms before Enso Villa opens.",
+    "We’ll publish measurements for steps, doorways and the bathrooms before Enso Villa opens.",
   stayOptions: [
     {
       type: "bed",
