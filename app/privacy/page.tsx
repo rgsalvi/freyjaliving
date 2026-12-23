@@ -29,7 +29,8 @@ export default function PrivacyPage() {
       <p>
         We use it to reply to you and to plan the stay you asked about. The form
         reaches us as an email, sent by a delivery service called Resend. This
-        website doesn’t keep its own copy.
+        website doesn’t keep its own copy. If you write to us on WhatsApp,
+        WhatsApp’s own privacy terms apply as well.
       </p>
       <h2>Cookies and tracking</h2>
       <p>

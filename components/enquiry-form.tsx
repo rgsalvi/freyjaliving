@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { sendEnquiry, type EnquiryState } from "@/app/actions";
+import { site, whatsappLinkWith } from "@/content/site";
 import type { EnquiryErrors, EnquiryField } from "@/lib/enquiry";
 
 /** Sends the form and shows the outcome. Used by both enquiry forms. */
@@ -71,7 +72,8 @@ export function EnquiryForm({
       {children(state.status === "invalid" ? state.errors : {})}
       {state.status === "failed" && (
         <div className="form-failed" ref={outcome} tabIndex={-1} role="alert">
-          {state.message}
+          <p>{state.message}</p>
+          <OtherWays enquiry={state.enquiry} />
         </div>
       )}
       <button className="button" type="submit" aria-disabled={pending}>
@@ -82,6 +84,32 @@ export function EnquiryForm({
         <Link href="/privacy">privacy notice</Link>.
       </p>
     </form>
+  );
+}
+
+/** Hands over what was written to WhatsApp or the visitor's own email. */
+function OtherWays({ enquiry }: { enquiry: string }) {
+  const whatsapp = whatsappLinkWith(enquiry);
+  const { email } = site.contact;
+  return (
+    <ul>
+      {whatsapp && (
+        <li>
+          <a href={whatsapp} target="_blank" rel="noopener">
+            Send this on WhatsApp
+          </a>
+        </li>
+      )}
+      {email && (
+        <li>
+          <a
+            href={`mailto:${email}?subject=${encodeURIComponent("Freyja Living enquiry")}&body=${encodeURIComponent(enquiry)}`}
+          >
+            Send this by email
+          </a>
+        </li>
+      )}
+    </ul>
   );
 }
 

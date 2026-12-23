@@ -1414,6 +1414,17 @@ input[type="checkbox"] {
   font-weight: 500;
 }
 
+.form-failed ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.form-failed a {
+  display: inline-block;
+  padding-block: 0.625rem;
+}
+
 .form-sent {
   display: grid;
   align-content: start;
