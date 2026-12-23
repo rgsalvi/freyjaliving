@@ -12,25 +12,22 @@ const pexels = "https://www.pexels.com/photo";
 /** Photographs of the homes themselves. */
 const homePhotos = {
   marigoldLivingRoom: {
-    file: "marigold-living-room.jpg",
+    file: "marigold-lounge.jpg",
     alt: "The living room at Marigold, with a blue sofa and armchairs around a long wooden table set with flowers and tarts, and the kitchen through an arch",
     focus: "96% 50%",
   },
   marigoldBalcony: {
-    file: "marigold-balcony.jpg",
+    file: "marigold-balcony-flowers.jpg",
     alt: "The enclosed balcony at Marigold, with two chairs, a vase of sunflowers and trees outside the windows",
   },
   marigoldLivingRoomBalcony: {
-    file: "marigold-living-room-balcony.jpg",
+    file: "marigold-lounge-balcony.jpg",
     alt: "The living room at Marigold, with a television and glass doors that open to the balcony",
   },
   marigoldKitchen: {
-    file: "marigold-kitchen.jpg",
-    alt: "The kitchen at Marigold, with colourful patterned tiles, a long counter and a large refrigerator",
-  },
-  marigoldDining: {
-    file: "marigold-dining.jpg",
-    alt: "A white dining table with four grey chairs and a vase of sunflowers at Marigold",
+    file: "marigold-kitchen-counter.jpg",
+    alt: "The kitchen at Marigold, with colourful patterned tiles above a long counter, a hob and a kettle",
+    focus: "15% 50%",
   },
   ensoOutside: {
     file: "enso-outside.jpg",

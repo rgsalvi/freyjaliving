@@ -550,27 +550,6 @@ body:has(.menu-dialog[open]) {
   }
 }
 
-/* Four wide pictures, all one size */
-
-.home-gallery-wide .photo:first-child .photo-frame {
-  aspect-ratio: 3 / 2;
-}
-
-@media (min-width: 56.25rem) {
-  .home-gallery-wide {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .home-gallery-wide .photo:first-child {
-    grid-row: auto;
-  }
-
-  .home-gallery-wide .photo:first-child .photo-frame {
-    height: auto;
-    aspect-ratio: 3 / 2;
-  }
-}
-
 .split-list {
   display: grid;
   gap: 2.5rem;
