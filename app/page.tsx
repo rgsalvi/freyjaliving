@@ -100,15 +100,15 @@ export default function HomePage() {
               <dt>Internet and power you can depend on</dt>
               <dd>
                 Fast Wi-Fi, a second connection ready if the first one drops,
-                and full power backup. We’ll publish the tested figures before
-                we open.
+                and backup power for the Wi-Fi, the lights and every socket you
+                plug into.
               </dd>
             </div>
             <div>
               <dt>A team that takes care of the details</dt>
               <dd>
                 An all-women team in the home, a concierge through the day and
-                an SOS contact at night.
+                an SOS contact all night, every night.
               </dd>
             </div>
           </dl>
@@ -164,7 +164,8 @@ export default function HomePage() {
               to you. At Freyja, the little things matter.
             </p>
             <p>
-              A morning chef when you’d like one. Your washing done every week.
+              A chef every morning, with breakfast included. Your washing done
+              every week.
               Fresh 300-thread-count linen, and a home that’s tidied every day
               while you get on with yours.
             </p>
@@ -214,8 +215,8 @@ export default function HomePage() {
           <h2>Go at your own pace.</h2>
           <p className="lead">Make Goa yours, one little road at a time.</p>
           <p>
-            We plan to keep low-speed e-bikes and helmets at the home for quiet
-            local roads. When you’d rather be driven, we’ll help you arrange a
+            There are low-speed e-bikes and helmets at the home for quiet local
+            roads, free to use while you stay. When you’d rather be driven, we’ll help you arrange a
             car with a police-verified driver.
           </p>
           <Link href="/living-with-us#explore" className="text-link">

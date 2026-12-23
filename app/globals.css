@@ -1516,6 +1516,10 @@ input[type="checkbox"] {
   color: var(--wine);
 }
 
+.date-strip-note {
+  grid-column: 1 / -1;
+}
+
 @media (min-width: 40rem) {
   .date-strip {
     grid-template-columns: 1fr 1fr;

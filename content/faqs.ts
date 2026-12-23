@@ -1,3 +1,5 @@
+import { minimumNights } from "./homes";
+
 export type Faq = { question: string; answer: string[] };
 export type FaqGroup = { id: string; title: string; faqs: Faq[] };
 
@@ -53,8 +55,9 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is the internet and work setup?",
         answer: [
-          "We are planning a desk for every guest, fast Wi-Fi with a second connection ready if the first one drops, and full power backup.",
-          "We will publish tested speeds and backup times here before we open, along with any limits you should know about.",
+          "There is a desk for every guest, and fast Wi-Fi with a second connection ready if the first one drops.",
+          "Backup power covers the whole property except the air conditioning and refrigerators. In a power cut, the Wi-Fi and every socket keep working, so your laptop does too.",
+          "We will publish tested Wi-Fi speeds here before we open.",
         ],
       },
       {
@@ -73,21 +76,21 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is included?",
         answer: [
-          "Our plan for every stay is 300-thread-count linen, daily housekeeping, weekly washing and a serviced kitchen. Washing means laundry. It does not include dry cleaning.",
-          "A morning chef will be available on request for your first cup of tea or coffee. We will publish service hours, and anything that costs extra, before bookings open.",
+          "Breakfast made by our chef every morning, daily housekeeping, weekly washing, 300-thread-count linen, a serviced kitchen and the use of our e-bikes. Washing means laundry. It does not include dry cleaning.",
+          "We will publish service hours, and anything that costs extra, before bookings open.",
         ],
       },
       {
         question: "How do you support a guest who travels alone?",
         answer: [
-          "Every guest is a woman, and so is the team working in the home. We are planning a concierge during the day, an SOS contact at night, video doorbells, and drivers who have been verified by the police if you want a car for an evening.",
+          "Every guest is a woman, and so is the team working in the home. There is a concierge during the day, an SOS contact you can reach all night, every night, video doorbells, and drivers who have been verified by the police if you want a car for an evening.",
           "You will get the contact details privately when you check in.",
         ],
       },
       {
         question: "How can I get around?",
         answer: [
-          "We plan to keep low-speed e-bikes for local roads, with helmets, and to arrange a car and driver when you would rather not ride. Availability, prices and conditions of use will be published before we open.",
+          "We keep low-speed e-bikes and helmets for local roads, and they are free for you to use. When you would rather not ride, we can help you hire a car and driver. We will publish those prices, and the rules for riding, before we open.",
         ],
       },
     ],
@@ -99,7 +102,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How long can I stay?",
         answer: [
-          "Stays are flexible, from a few days to a few weeks or longer. There will be weekly and monthly rates for longer stays.",
+          `The minimum stay is ${minimumNights} nights. Beyond that it is up to you, for a few weeks or longer. There will be weekly and monthly rates.`,
         ],
       },
       {

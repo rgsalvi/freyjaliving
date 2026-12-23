@@ -37,6 +37,12 @@ describe("stay enquiries", () => {
     ).toEqual([]);
   });
 
+  it("accepts a stay of exactly seven nights", () => {
+    expect(
+      errorsFor({ arrival: "2027-02-01", departure: "2027-02-08" }),
+    ).toEqual([]);
+  });
+
   it.each([
     [{ contact: "asha@" }, "contact"],
     [{ contact: "12345" }, "contact"],
@@ -45,6 +51,7 @@ describe("stay enquiries", () => {
     [{ arrival: "2027-02-30" }, "arrival"],
     [{ departure: "2027-02-01" }, "arrival"],
     [{ arrival: "2027-02-01", departure: "2027-02-01" }, "departure"],
+    [{ arrival: "2027-02-01", departure: "2027-02-07" }, "departure"],
     [{ women: "5" }, "women"],
     [{ women: "2" }, "stay"],
     [{ stay: "villa" }, "stay"],

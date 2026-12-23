@@ -9,6 +9,9 @@ export type StayOption = {
   basis: string;
 };
 
+/** The shortest stay offered, in nights. */
+export const minimumNights = 7;
+
 export type Home = {
   slug: string;
   name: string;

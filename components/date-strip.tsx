@@ -1,5 +1,5 @@
 import Form from "next/form";
-import { siolim } from "@/content/homes";
+import { minimumNights, siolim } from "@/content/homes";
 
 /** Carries dates, group size and space across to the booking page. */
 export function DateStrip() {
@@ -35,6 +35,9 @@ export function DateStrip() {
       <button className="button" type="submit">
         Plan this stay
       </button>
+      <p className="date-strip-note">
+        Stays are {minimumNights} nights or longer.
+      </p>
     </Form>
   );
 }

@@ -4,6 +4,7 @@ import { Closing } from "@/components/closing";
 import { DateStrip } from "@/components/date-strip";
 import { Photo } from "@/components/photo";
 import { StayExplorer } from "@/components/stay-explorer";
+import { minimumNights } from "@/content/homes";
 
 export const metadata: Metadata = {
   title: { absolute: "Freyja Living Siolim | Women-only Workcation Home in Goa" },
@@ -71,7 +72,7 @@ export default function SiolimPage() {
           </div>
           <div>
             <dt>Four desks</dt>
-            <dd>One for each woman, with Wi-Fi and backup power to match.</dd>
+            <dd>One for each woman, with Wi-Fi and sockets that keep working in a power cut.</dd>
           </div>
           <div>
             <dt>A living room and serviced kitchen</dt>
@@ -132,16 +133,22 @@ export default function SiolimPage() {
             </dd>
           </div>
           <div>
+            <dt>Length of stay</dt>
+            <dd>
+              Stays are {minimumNights} nights or longer.
+            </dd>
+          </div>
+          <div>
             <dt>Rates</dt>
             <dd>
-              You’ll see nightly, weekly and monthly rates here before bookings
-              open, each marked as per bed, per room or per apartment.
+              You’ll see weekly and monthly rates here before bookings open,
+              each marked as per bed, per room or per apartment.
             </dd>
           </div>
           <div>
             <dt>Services</dt>
             <dd>
-              Housekeeping, laundry, linen, morning tea and support are
+              Housekeeping, laundry, linen, breakfast and support are
               described in <Link href="/living-with-us">Living with us</Link>.
             </dd>
           </div>

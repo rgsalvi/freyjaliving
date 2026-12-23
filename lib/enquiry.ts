@@ -1,4 +1,9 @@
-import { isStayType, stayOption, type StayType } from "@/content/homes";
+import {
+  isStayType,
+  minimumNights,
+  stayOption,
+  type StayType,
+} from "@/content/homes";
 
 export type EnquiryField =
   | "name"
@@ -60,6 +65,15 @@ export function nightsBetween(arrival: string, departure: string) {
   return from === null || to === null ? null : Math.round((to - from) / DAY);
 }
 
+/** Explains why a stay is too short, or returns null. */
+export function lengthProblem(arrival: string, departure: string) {
+  const nights = nightsBetween(arrival, departure);
+  if (nights === null || nights >= minimumNights) return null;
+  return nights < 1
+    ? "Choose a date after you arrive."
+    : `Stays are ${minimumNights} nights or longer. Choose a later date.`;
+}
+
 /** Explains why a stay type cannot hold this many women, or returns null. */
 export function capacityProblem(stay: StayType, women: number) {
   const { maxGuests } = stayOption(stay);
@@ -107,13 +121,13 @@ export function readEnquiry(form: FormData, today: string): Result {
     errors.arrival = "Choose today or a later date.";
   }
   if (departure) {
-    const nights = nightsBetween(arrival, departure);
+    const problem = lengthProblem(arrival, departure);
     if (parseDate(departure) === null) {
       errors.departure = "Enter a full date.";
     } else if (!arrival) {
       errors.arrival = "Add an arrival date, or clear the departure date.";
-    } else if (nights !== null && nights < 1) {
-      errors.departure = "Choose a date after you arrive.";
+    } else if (problem) {
+      errors.departure = problem;
     }
   }
   if (!Number.isInteger(women) || women < 1 || women > 4) {
