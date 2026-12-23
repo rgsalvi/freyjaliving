@@ -21,17 +21,18 @@ export const photos = {
     source: `${pexels}/smiling-brunette-woman-sitting-and-talking-on-phone-18766134/`,
     focus: "50% 22%",
   },
-  takingNotes: {
-    file: "taking-notes.jpg",
-    alt: "A woman writing in a notebook beside her laptop and a blue cup",
-    creator: "George Milton",
-    source: `${pexels}/pensive-woman-taking-notes-at-table-with-laptop-and-cup-of-coffee-7034439/`,
+  writingAtDesk: {
+    file: "writing-at-desk.jpg",
+    alt: "A woman writing in a notebook at a bright desk, with her laptop open beside her",
+    creator: "Mikhail Nilov",
+    source: `${pexels}/a-woman-writing-in-the-notebook-while-in-front-of-the-laptop-9159641/`,
   },
-  videoCall: {
-    file: "video-call.jpg",
-    alt: "A woman in a dark blazer talking on a video call at a wooden desk",
-    creator: "Mizuno K",
-    source: `${pexels}/businesswoman-using-laptop-for-communication-12911738/`,
+  callAtWork: {
+    file: "call-at-work.jpg",
+    alt: "A woman talking into her phone as she types on a laptop beside a leafy window",
+    creator: "Yan Krukau",
+    source: `${pexels}/woman-using-laptop-while-holding-cellphone-8837758/`,
+    focus: "50% 55%",
   },
   morningMug: {
     file: "morning-mug.jpg",
@@ -45,23 +46,26 @@ export const photos = {
     creator: "Misa S.",
     source: `${pexels}/coffee-cup-on-tray-in-sunlight-11325318/`,
   },
-  teaAndBook: {
-    file: "tea-and-book.jpg",
-    alt: "A woman sitting on a white bed with a yellow mug and an open book",
-    creator: "Anna Pou",
-    source: `${pexels}/happy-woman-sitting-in-bed-with-tea-8330302/`,
+  readingOutdoors: {
+    file: "reading-outdoors.jpg",
+    alt: "A woman in a cream outfit and silver earrings looking up from her book in a garden",
+    creator: "Portraits By PB",
+    source: `${pexels}/young-woman-reading-in-outdoor-setting-38150375/`,
+    focus: "50% 35%",
   },
-  balconyReading: {
-    file: "balcony-reading.jpg",
-    alt: "A woman reading a book on a leafy balcony",
-    creator: "Nam Phong Bùi",
-    source: `${pexels}/woman-sitting-on-chair-beside-table-reading-a-book-2912515/`,
+  leafyTerrace: {
+    file: "leafy-terrace.jpg",
+    alt: "A woman in a red dress sitting on a terrace, seen through green leaves",
+    creator: "Uday Veeru",
+    source: `${pexels}/contemplative-woman-on-balcony-surrounded-by-greenery-39212191/`,
+    focus: "50% 58%",
   },
-  conversation: {
-    file: "conversation.jpg",
-    alt: "Two women talking over coffee",
-    creator: "George Milton",
-    source: `${pexels}/positive-diverse-women-chatting-and-enjoying-coffee-at-home-6953846/`,
+  friendsLaughing: {
+    file: "friends-laughing.jpg",
+    alt: "Two women sitting close together outdoors, laughing",
+    creator: "Ashok Ayer",
+    source: `${pexels}/smiling-friends-enjoying-outdoor-leisure-33772005/`,
+    focus: "49% 50%",
   },
   palmRoad: {
     file: "palm-road.jpg",

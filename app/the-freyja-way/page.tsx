@@ -36,7 +36,7 @@ export default function FreyjaWayPage() {
 
       <section className="chapter chapter-photo-left wrap">
         <Photo
-          name="videoCall"
+          name="callAtWork"
           ratio="4 / 5"
           sizes="(min-width: 900px) 42vw, 100vw"
         />
@@ -78,7 +78,7 @@ export default function FreyjaWayPage() {
 
       <section className="chapter chapter-photo-left wrap">
         <Photo
-          name="balconyReading"
+          name="leafyTerrace"
           ratio="1 / 1"
           sizes="(min-width: 900px) 42vw, 100vw"
         />
