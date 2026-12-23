@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { nav, site, whatsappLink } from "@/content/site";
+import { enquiryPath, nav, site, whatsappLink } from "@/content/site";
 import lockup from "@/public/brand/lockup.png";
 
 const policies = [
@@ -31,7 +31,7 @@ export function Footer() {
           </ul>
           <ul>
             <li>
-              <Link href="/book">{site.cta}</Link>
+              <Link href={enquiryPath}>{site.cta}</Link>
             </li>
             <li>
               <Link href="/contact">Talk to us</Link>

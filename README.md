@@ -39,7 +39,7 @@ Guests choose dates and a space on `/book`, pay in full through Razorpay, and ge
 
 ### The test
 
-Anyone can try booking on the live site. To switch the test off, set `NEXT_PUBLIC_BOOKING` to `off` in Vercel and redeploy.
+Anyone with the link to `/book` can try booking on the live site. The rest of the site leads to the enquiry form instead, and search engines are asked not to list `/book`. To switch the test off, set `NEXT_PUBLIC_BOOKING` to `off` in Vercel and redeploy.
 
 - Without Razorpay keys, a practice step stands in for the payment. With test keys, Razorpay's test cards work.
 - The enquiry form moves to `/enquire`, and the test pages link to it.

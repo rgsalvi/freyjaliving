@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/content/site";
+import { enquiryPath, site } from "@/content/site";
 
 export function Closing() {
   return (
@@ -12,7 +12,7 @@ export function Closing() {
             away from home for a while.
           </p>
           <div className="actions">
-            <Link href="/book" className="button button-light">
+            <Link href={enquiryPath} className="button button-light">
               {site.cta}
             </Link>
             <Link href="/contact" className="text-link">

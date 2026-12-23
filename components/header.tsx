@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { nav, site } from "@/content/site";
+import { enquiryPath, nav, site } from "@/content/site";
 import wordmark from "@/public/brand/wordmark.png";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
@@ -21,7 +21,7 @@ export function Header() {
         </nav>
         <div className="desktop-actions">
           <NavLink href="/contact">Talk to us</NavLink>
-          <Link href="/book" className="button button-small">
+          <Link href={enquiryPath} className="button button-small">
             {site.cta}
           </Link>
         </div>

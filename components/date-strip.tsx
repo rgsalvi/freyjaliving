@@ -5,11 +5,12 @@ import {
   womenLabels,
   type Home,
 } from "@/content/homes";
+import { enquiryPath } from "@/content/site";
 
-/** Carries dates, group size and space across to the booking page. */
+/** Carries dates, group size and space across to the enquiry form, or to booking once it's open. */
 export function DateStrip({ home }: { home: Home }) {
   return (
-    <Form action="/book" className="date-strip">
+    <Form action={enquiryPath} className="date-strip">
       <input type="hidden" name="home" value={home.slug} />
       <div className="field">
         <label htmlFor="strip-arrival">Arriving</label>

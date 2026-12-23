@@ -6,7 +6,7 @@ import { Photo } from "@/components/photo";
 import { Portrait } from "@/components/portrait";
 import { StayExplorer } from "@/components/stay-explorer";
 import { ensoVilla, firstFloorOpening, marigold } from "@/content/homes";
-import { site } from "@/content/site";
+import { enquiryPath, site } from "@/content/site";
 import { team } from "@/content/women";
 import { siteUrl } from "@/lib/site-url";
 
@@ -37,7 +37,7 @@ export default function HomePage() {
             explore on their own terms. Our first two homes are in Siolim, Goa.
           </p>
           <div className="actions">
-            <Link href="/book" className="button">
+            <Link href={enquiryPath} className="button">
               {site.cta}
             </Link>
             <Link href="/the-freyja-way" className="text-link">
