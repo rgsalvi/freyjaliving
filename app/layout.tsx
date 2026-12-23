@@ -29,7 +29,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: "%s | Freyja Living" },
   description,
-  openGraph: { siteName: site.name, locale: "en_IN", type: "website" },
+  openGraph: {
+    siteName: site.name,
+    locale: "en_IN",
+    type: "website",
+    url: "./",
+  },
   twitter: { card: "summary_large_image" },
   robots: isIndexable ? undefined : { index: false, follow: false },
 };
