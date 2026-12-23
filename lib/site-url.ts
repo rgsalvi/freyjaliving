@@ -1,9 +1,16 @@
-const publicUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+/**
+ * Vercel reports the project's shortest custom domain here, which is
+ * freyja.living, or a vercel.app address until a domain is connected.
+ */
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
-export const siteUrl =
-  publicUrl || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
+/** Overrides the address above, if the main domain ever needs to differ. */
+const chosenUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
 
-/** Search engines are only invited in once the final address is configured. */
+export const siteUrl =
+  chosenUrl || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
+
+/** Search engines are only invited in on the live site, at its own domain. */
 export const isIndexable =
-  Boolean(publicUrl) && process.env.VERCEL_ENV !== "preview";
+  process.env.VERCEL_ENV === "production" &&
+  !new URL(siteUrl).hostname.endsWith(".vercel.app");
