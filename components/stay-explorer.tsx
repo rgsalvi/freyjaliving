@@ -39,7 +39,7 @@ export function StayExplorer() {
         </div>
       </div>
       <figure className="stay-figure">
-        <StayMap stay={stay} />
+        <StayMap stay={option} />
         <figcaption>
           Marigold, as planned. This shows what you would share, not the
           layout of the rooms. There are two bathrooms, one of them attached to

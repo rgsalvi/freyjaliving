@@ -1,5 +1,7 @@
 import {
   findHome,
+  homes,
+  maxWomen,
   minimumNights,
   stayOption,
   type Home,
@@ -68,8 +70,17 @@ export function nightsBetween(arrival: string, departure: string) {
   return from === null || to === null ? null : Math.round((to - from) / DAY);
 }
 
-export function openingProblem(home: Home) {
-  return `${home.name} opens in ${home.opening.month}. Choose a date from then on.`;
+/** The first day a guest can arrive for this way of staying. */
+export function earliestArrival(home: Home, stay?: StayOption) {
+  return (stay?.opening ?? home.opening).earliestArrival;
+}
+
+export function openingProblem(home: Home, stay?: StayOption) {
+  const { subject, when } = stay?.opening ?? {
+    subject: home.name,
+    when: home.opening.when,
+  };
+  return `${subject} opens ${when}. Choose a date from then on.`;
 }
 
 /** Explains why a stay is too short, or returns null. */
@@ -122,8 +133,8 @@ export function readEnquiry(form: FormData, today: string): Result {
   if (!home) errors.home = "Choose Marigold or Enso Villa.";
   if (arrival && parseDate(arrival) === null) {
     errors.arrival = "Enter a full date.";
-  } else if (home && arrival && arrival < home.opening.earliestArrival) {
-    errors.arrival = openingProblem(home);
+  } else if (home && arrival && arrival < earliestArrival(home, stay)) {
+    errors.arrival = openingProblem(home, stay);
   } else if (arrival && arrival < today) {
     errors.arrival = "Choose today or a later date.";
   }
@@ -137,8 +148,9 @@ export function readEnquiry(form: FormData, today: string): Result {
       errors.departure = problem;
     }
   }
-  if (!Number.isInteger(women) || women < 1 || women > 4) {
-    errors.women = "Choose between one and four women.";
+  const most = Math.max(...(home ? [home] : homes).map(maxWomen));
+  if (!Number.isInteger(women) || women < 1 || women > most) {
+    errors.women = `Choose between 1 and ${most} women.`;
   }
   if (home && !stay) {
     errors.stay = "Choose the space you would like.";

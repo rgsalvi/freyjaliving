@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import {
-  marigold,
   findHome,
   homes,
+  marigold,
+  maxWomen,
   minimumNights,
   stayOption,
+  womenLabels,
   type Home,
   type StayOption,
 } from "@/content/homes";
@@ -16,6 +18,7 @@ import { site } from "@/content/site";
 import {
   addDays,
   capacityProblem,
+  earliestArrival,
   lengthProblem,
   nightsBetween,
   openingProblem,
@@ -30,8 +33,6 @@ const lengths = [
   { nights: 21, label: "Three weeks" },
   { nights: 28, label: "Four weeks" },
 ];
-
-const womenLabels = ["One", "Two", "Three", "Four"];
 
 function localToday() {
   const now = new Date();
@@ -80,7 +81,7 @@ export function StayFormFromAddress() {
     const value = params.get(name) ?? "";
     return parseDate(value) === null ? "" : value;
   };
-  const count = women >= 1 && women <= 4 ? Math.floor(women) : 1;
+  const count = women >= 1 && women <= maxWomen(home) ? Math.floor(women) : 1;
   return (
     <StayForm
       defaults={{
@@ -101,17 +102,23 @@ function smallestFit(home: Home, stay: StayOption, women: number) {
 }
 
 function spaceIn(home: Home, stay: StayOption) {
-  return stay.type === "whole" ? home.name : `${stay.name.toLowerCase()} in ${home.name}`;
+  if (stay.type === "whole") return `all of ${home.name}`;
+  const isFloor = stay.type === "ground-floor" || stay.type === "first-floor";
+  return `${stay.name.toLowerCase()} ${isFloor ? "of" : "in"} ${home.name}`;
 }
 
-export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) {
+export function StayForm({
+  defaults = noChoices,
+}: {
+  defaults?: StayDefaults;
+}) {
   const [arrival, setArrival] = useState(defaults.arrival);
   const [departure, setDeparture] = useState(defaults.departure);
   const [women, setWomen] = useState(defaults.women);
   const [stay, setStay] = useState(defaults.stay);
   const [home, setHome] = useState(defaults.home);
   const today = useToday();
-  const opens = home.opening.earliestArrival;
+  const opens = earliestArrival(home, stay);
   const earliest = today && today > opens ? today : opens;
 
   const nights = nightsBetween(arrival, departure);
@@ -142,32 +149,36 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
           <>
             <fieldset className="form-part">
               <legend>Which home?</legend>
-              {homes.map((item) => (
-                <label key={item.slug} className="stay-choice">
-                  <input
-                    type="radio"
-                    name="home"
-                    value={item.slug}
-                    checked={home === item}
-                    onChange={() => {
-                      setHome(item);
-                      setStay(
-                        smallestFit(
-                          item,
-                          stayOption(item, stay.type) ?? item.stayOptions[0],
-                          women,
-                        ),
-                      );
-                    }}
-                  />
-                  <span className="stay-choice-name">{item.name}</span>
-                  <span className="stay-choice-summary">
-                    {item.status === "opening-soon" &&
-                      `Opening ${item.opening.month}. `}
-                    {item.summary}
-                  </span>
-                </label>
-              ))}
+              {homes.map((item) => {
+                const tooSmall = women > maxWomen(item);
+                return (
+                  <label key={item.slug} className="stay-choice">
+                    <input
+                      type="radio"
+                      name="home"
+                      value={item.slug}
+                      checked={home === item}
+                      disabled={tooSmall}
+                      onChange={() => {
+                        setHome(item);
+                        setStay(
+                          smallestFit(
+                            item,
+                            stayOption(item, stay.type) ?? item.stayOptions[0],
+                            women,
+                          ),
+                        );
+                      }}
+                    />
+                    <span className="stay-choice-name">{item.name}</span>
+                    <span className="stay-choice-summary">
+                      {tooSmall
+                        ? `${item.name} has room for ${womenLabels[maxWomen(item) - 1].toLowerCase()} women.`
+                        : `${item.status === "opening-soon" ? `Opening ${item.opening.date}. ` : ""}${item.summary}`}
+                    </span>
+                  </label>
+                );
+              })}
               <FieldError name="home" error={errors.home} />
             </fieldset>
 
@@ -183,7 +194,7 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
                   label="Arriving"
                   error={
                     parseDate(arrival) !== null && arrival < opens
-                      ? openingProblem(home)
+                      ? openingProblem(home, stay)
                       : errors.arrival
                   }
                 >
@@ -225,7 +236,11 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
                 </Field>
               </div>
               {arrival && (
-                <div className="lengths" role="group" aria-label="Length of stay">
+                <div
+                  className="lengths"
+                  role="group"
+                  aria-label="Length of stay"
+                >
                   {lengths.map((length) => (
                     <button
                       key={length.nights}
@@ -246,7 +261,7 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
             <fieldset className="form-part">
               <legend>How many women?</legend>
               <div className="counts">
-                {womenLabels.map((label, index) => (
+                {womenLabels.slice(0, maxWomen(home)).map((label, index) => (
                   <label key={label} className="chip">
                     <input
                       type="radio"
@@ -262,11 +277,12 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
                   </label>
                 ))}
               </div>
-              <p className="field-hint">
-                Five or more of you?{" "}
-                <Link href="/contact">Ask us about the whole of Enso Villa</Link>,
-                which has room for ten from April 2027.
-              </p>
+              {maxWomen(home) < womenLabels.length && (
+                <p className="field-hint">
+                  Five or more of you? Choose Enso Villa, which has room for ten
+                  from April 2027.
+                </p>
+              )}
               <FieldError name="women" error={errors.women} />
             </fieldset>
 
@@ -297,7 +313,10 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
             <fieldset className="form-part">
               <legend>How do we reach you?</legend>
               <PersonFields errors={errors} />
-              <Field name="message" label="Anything you’d like to ask (optional)">
+              <Field
+                name="message"
+                label="Anything you’d like to ask (optional)"
+              >
                 {(props) => <textarea {...props} rows={4} maxLength={3000} />}
               </Field>
               <label className="check">
@@ -346,12 +365,12 @@ export function StayForm({ defaults = noChoices }: { defaults?: StayDefaults }) 
           <div>
             <dt>Rate</dt>
             <dd>
-              {stay.basis}. We’ll publish weekly and monthly rates
-              before bookings open.
+              {stay.basis}. We’ll publish weekly and monthly rates before
+              bookings open.
             </dd>
           </div>
         </dl>
-        {home.hasStayMap && <StayMap stay={stay.type} />}
+        {home.hasStayMap && <StayMap stay={stay} />}
       </aside>
     </div>
   );

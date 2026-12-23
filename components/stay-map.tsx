@@ -1,4 +1,4 @@
-import type { StayType } from "@/content/homes";
+import type { StayOption } from "@/content/homes";
 
 type Access = "yours" | "shared" | "others";
 
@@ -6,11 +6,10 @@ type Access = "yours" | "shared" | "others";
  * Who has the use of each space in the apartment, for each way of
  * staying. It is a diagram of sharing, not a floor plan.
  */
-function accessFor(stay: StayType) {
-  const yoursUpTo = { bed: 1, room: 2, whole: 4 }[stay];
+function accessFor(stay: StayOption) {
   const personal = (index: number): Access =>
-    index < yoursUpTo ? "yours" : "others";
-  const common: Access = stay === "whole" ? "yours" : "shared";
+    index < stay.maxGuests ? "yours" : "others";
+  const common: Access = stay.type === "whole" ? "yours" : "shared";
   return { personal, common };
 }
 
@@ -29,7 +28,7 @@ function Space({ name, access }: { name: string; access: Access }) {
   );
 }
 
-export function StayMap({ stay }: { stay: StayType }) {
+export function StayMap({ stay }: { stay: StayOption }) {
   const { personal, common } = accessFor(stay);
   const each = (name: string, from: number, count: number) =>
     Array.from({ length: count }, (_, i) => (

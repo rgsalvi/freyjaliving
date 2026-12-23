@@ -49,7 +49,7 @@ describe("stay enquiries", () => {
     [{ contact: "asha@" }, "contact"],
     [{ contact: "12345" }, "contact"],
     [{ name: "  " }, "name"],
-    [{ arrival: "2027-01-09" }, "arrival"],
+    [{ arrival: "2027-01-05" }, "arrival"],
     [{ arrival: "2027-02-30" }, "arrival"],
     [{ departure: "2027-02-01" }, "arrival"],
     [{ arrival: "2027-02-01", departure: "2027-02-01" }, "departure"],
@@ -58,8 +58,17 @@ describe("stay enquiries", () => {
     [{ women: "2" }, "stay"],
     [{ stay: "villa" }, "stay"],
     [{ home: "hotel" }, "home"],
+    [{ arrival: "2027-01-14" }, "arrival"],
     [{ home: "enso-villa", women: "3", stay: "room" }, "stay"],
     [{ home: "enso-villa", arrival: "2027-01-31" }, "arrival"],
+    [{ home: "enso-villa", women: "11", stay: "whole" }, "women"],
+    [{ home: "enso-villa", women: "5", stay: "ground-floor" }, "stay"],
+    [
+      { home: "enso-villa", stay: "first-floor", arrival: "2027-03-31" },
+      "arrival",
+    ],
+    [{ home: "enso-villa", stay: "whole", arrival: "2027-03-31" }, "arrival"],
+    [{ stay: "ground-floor" }, "stay"],
     [{ womenOnly: "" }, "womenOnly"],
   ])("refuses %o", (changes, field) => {
     expect(errorsFor(changes)).toEqual([field]);
@@ -70,9 +79,24 @@ it("refuses arrivals before the home opens", () => {
   const early = form({ ...stay, arrival: "2026-12-30" });
   expect(readEnquiry(early, "2026-12-23")).toMatchObject({
     ok: false,
-    errors: { arrival: "Marigold opens in January 2027. Choose a date from then on." },
+    errors: {
+      arrival: "Marigold opens on 15 January 2027. Choose a date from then on.",
+    },
   });
 });
+
+it.each([
+  ["ground-floor", "4", "2027-02-01"],
+  ["first-floor", "6", "2027-04-01"],
+  ["whole", "10", "2027-04-01"],
+])(
+  "accepts a full %s of Enso Villa from its opening day",
+  (type, women, arrival) => {
+    expect(
+      errorsFor({ home: "enso-villa", stay: type, women, arrival }),
+    ).toEqual([]);
+  },
+);
 
 describe("questions", () => {
   it("needs a question but no stay details", () => {
@@ -86,7 +110,13 @@ describe("questions", () => {
 
 it("names the home in the email", () => {
   const result = readEnquiry(
-    form({ ...stay, home: "enso-villa", women: "2", stay: "room", arrival: "2027-02-01" }),
+    form({
+      ...stay,
+      home: "enso-villa",
+      women: "2",
+      stay: "room",
+      arrival: "2027-02-01",
+    }),
     today,
   );
   expect(result.ok && enquiryEmail(result.enquiry).text).toContain(

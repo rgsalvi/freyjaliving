@@ -1,4 +1,17 @@
-export type StayType = "bed" | "room" | "whole";
+export type StayType =
+  | "bed"
+  | "room"
+  | "ground-floor"
+  | "first-floor"
+  | "whole";
+
+type Opening = {
+  /** Such as "15 January 2027". */
+  date: string;
+  /** The same date as it reads after "opens". */
+  when: string;
+  earliestArrival: string;
+};
 
 export type StayOption = {
   type: StayType;
@@ -9,13 +22,15 @@ export type StayOption = {
   /** Shown when more women are coming than this option can hold. */
   tooMany: string;
   basis: string;
+  /** Set when this opens later than the home itself. */
+  opening?: Opening & { subject: string };
 };
 
 export type Home = {
   slug: string;
   name: string;
   status: "opening-soon" | "open";
-  opening: { month: string; earliestArrival: string };
+  opening: Opening;
   summary: string;
   intro: string;
   spaces: { name: string; detail: string }[];
@@ -33,7 +48,11 @@ export const marigold: Home = {
   slug: "marigold",
   name: "Marigold",
   status: "opening-soon",
-  opening: { month: "January 2027", earliestArrival: "2027-01-01" },
+  opening: {
+    date: "15 January 2027",
+    when: "on 15 January 2027",
+    earliestArrival: "2027-01-15",
+  },
   summary:
     "Two shared bedrooms, a living room and a serviced kitchen, for up to four women.",
   intro:
@@ -103,11 +122,21 @@ export const marigold: Home = {
   photo: "goanHouse",
 };
 
+const firstFloorOpening: Opening = {
+  date: "April 2027",
+  when: "in April 2027",
+  earliestArrival: "2027-04-01",
+};
+
 export const ensoVilla: Home = {
   slug: "enso-villa",
   name: "Enso Villa",
   status: "opening-soon",
-  opening: { month: "February 2027", earliestArrival: "2027-02-01" },
+  opening: {
+    date: "February 2027",
+    when: "in February 2027",
+    earliestArrival: "2027-02-01",
+  },
   summary:
     "A villa on two floors. The ground floor opens first, with two shared bedrooms for up to four women. The first floor follows in April 2027, with three more.",
   intro:
@@ -123,14 +152,19 @@ export const ensoVilla: Home = {
         "One large bathroom, shared by the four women on this floor. It has two WCs and two rain showers, each separately enclosed with a lock.",
     },
     {
-      name: "A vanity of your own",
+      name: "A vanity each on the ground floor",
       detail:
-        "There are four in the ground-floor bathroom, one for each guest. A mirror, a basin and a little space just for you, even when the floor is full.",
+        "On the ground floor there are four, one for each guest. A mirror, a basin and a little space just for you, even when the floor is full.",
     },
     {
       name: "The first floor",
       detail:
         "Three more bedrooms, opening in April 2027. That makes room for ten women in all.",
+    },
+    {
+      name: "The first-floor bathroom",
+      detail:
+        "One large bathroom, shared by up to six women. It has two WCs, two showers and four vanity stations, so you share those too when the floor is full.",
     },
     {
       name: "Twin beds",
@@ -163,7 +197,7 @@ export const ensoVilla: Home = {
       detail:
         "Good if you are travelling alone and comfortable sharing a bedroom.",
       maxGuests: 1,
-      tooMany: "A bed is for one woman. Choose a room or the whole villa instead.",
+      tooMany: "A bed is for one woman. Choose a room, a floor or the entire villa instead.",
       basis: "Priced per bed",
     },
     {
@@ -173,17 +207,42 @@ export const ensoVilla: Home = {
       detail:
         "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the bathroom and the rest of the villa with the other guests.",
       maxGuests: 2,
-      tooMany: "A room sleeps two. Choose the whole villa for three or four.",
+      tooMany: "A room sleeps two. Choose a floor or the entire villa for a larger group.",
       basis: "Priced per room",
     },
     {
-      type: "whole",
-      name: "The whole villa",
-      summary: "Every room, for you or your group of women.",
-      detail: "Nobody else stays in the villa while you are there.",
+      type: "ground-floor",
+      name: "The ground floor",
+      summary: "Both bedrooms and their bathroom, for up to four women.",
+      detail: "Nobody else stays on this floor while you are there.",
       maxGuests: 4,
-      tooMany: "Ask us about groups of more than four.",
-      basis: "Priced for the whole villa",
+      tooMany: "The ground floor sleeps four.",
+      basis: "Priced for the whole floor",
+    },
+    {
+      type: "first-floor",
+      name: "The first floor",
+      summary:
+        "All three bedrooms and their bathroom, for up to six women. From April 2027.",
+      detail: "Nobody else stays on this floor while you are there.",
+      maxGuests: 6,
+      tooMany: "The first floor sleeps six.",
+      basis: "Priced for the whole floor",
+      opening: {
+        ...firstFloorOpening,
+        subject: "The first floor of Enso Villa",
+      },
+    },
+    {
+      type: "whole",
+      name: "The entire villa",
+      summary:
+        "Both floors and all five bedrooms, for up to ten women. From April 2027.",
+      detail: "Nobody else stays in the villa while you are there.",
+      maxGuests: 10,
+      tooMany: "Enso Villa sleeps ten.",
+      basis: "Priced for the entire villa",
+      opening: { ...firstFloorOpening, subject: "The entire villa" },
     },
   ],
   hasStayMap: false,
@@ -200,3 +259,21 @@ export function findHome(slug: unknown) {
 export function stayOption(home: Home, type: unknown) {
   return home.stayOptions.find((option) => option.type === type);
 }
+
+/** The most women a home can hold. */
+export function maxWomen(home: Home) {
+  return Math.max(...home.stayOptions.map((option) => option.maxGuests));
+}
+
+export const womenLabels = [
+  "One",
+  "Two",
+  "Three",
+  "Four",
+  "Five",
+  "Six",
+  "Seven",
+  "Eight",
+  "Nine",
+  "Ten",
+];
