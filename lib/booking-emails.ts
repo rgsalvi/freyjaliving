@@ -1,5 +1,6 @@
 import { findSpace } from "@/content/booking";
 import { checkIn, checkOut } from "@/content/policies";
+import { instagramName, sharingPath, welcomeGift } from "@/content/sharing";
 import { site } from "@/content/site";
 import { markEmailed, type Booking } from "./bookings";
 import { sendEmail } from "./email";
@@ -80,7 +81,12 @@ async function toGuest(
     to: booking.email,
     replyTo: site.contact.email ?? undefined,
     subject: subjectFor(subject),
-    ...render({ ...design, audience: "guest", strip: testStrip() }),
+    ...render({
+      ...design,
+      audience: "guest",
+      strip: testStrip(),
+      reference: booking.reference,
+    }),
   });
 }
 
@@ -172,6 +178,25 @@ function refundPromise(booking: Booking) {
   return "Reply to this email and tell us. Your stay is less than two weeks away, so we can’t offer a refund if you cancel.";
 }
 
+/** The gift is only promised to guests who really are coming. */
+const share = (): Part[] =>
+  instagramName
+    ? [
+        {
+          type: "share",
+          title: "Tell your people you’re coming",
+          text: isTestMode()
+            ? `A preview: once booking opens, guests who share this post and tag ${instagramName}${welcomeGift ? ` will get ${welcomeGift}` : " can use it on Instagram"}.`
+            : `We’ve made you a post for Instagram. Share it and tag ${instagramName}${welcomeGift ? `, and we’ll have ${welcomeGift} waiting for you` : ""}.`,
+          link: {
+            label: isTestMode() ? "See the post" : "Get your post",
+            href: `${deploymentUrl}${sharingPath}`,
+          },
+          isPreview: isTestMode(),
+        },
+      ]
+    : [];
+
 export async function emailConfirmation(booking: Booking) {
   const home = findSpace(booking.space)?.home.name ?? "Freyja";
   await toGuest(booking, `Your stay is booked, ${booking.reference}`, {
@@ -225,6 +250,7 @@ export async function emailConfirmation(booking: Booking) {
           { title: "If your plans change", text: refundPromise(booking) },
         ],
       },
+      ...share(),
     ],
   });
   await markEmailed(booking.id, "emailed_at");

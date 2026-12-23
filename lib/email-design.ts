@@ -5,6 +5,7 @@
  * Email apps ignore most modern CSS, so the layout uses tables and inline
  * styles. Gmail drops web fonts and falls back to Georgia and Arial.
  */
+import { instagramName } from "@/content/sharing";
 import { site } from "@/content/site";
 import type { InlineImage } from "./email";
 
@@ -32,6 +33,8 @@ const images = {
   lockup: { file: "lockup.png", type: "image/png" },
   wordmark: { file: "wordmark.png", type: "image/png" },
   palmRoad: { file: "palm-road.jpg", type: "image/jpeg" },
+  post: { file: "post.jpg", type: "image/jpeg" },
+  previewPost: { file: "post-preview.jpg", type: "image/jpeg" },
 } satisfies Record<string, Omit<InlineImage, "id">>;
 
 type When = { weekday: string; date: string; time: string };
@@ -55,7 +58,15 @@ export type Part =
   | { type: "alert"; text: string }
   | { type: "button"; link: Link }
   /** Quick actions side by side. The plain-text version leaves them out. */
-  | { type: "actions"; links: Link[] };
+  | { type: "actions"; links: Link[] }
+  /** The ready-made Instagram post, small, beside a way to share it. */
+  | {
+      type: "share";
+      title: string;
+      text: string;
+      link: Link;
+      isPreview: boolean;
+    };
 
 export type Design = {
   /** Shown after the subject in the inbox list. */
@@ -66,6 +77,8 @@ export type Design = {
   /** Emails to guests get the full logo and a signature. */
   audience: "guest" | "team";
   hasPhoto?: boolean;
+  /** The booking she would be writing to us about. */
+  reference?: string;
   parts: Part[];
 };
 
@@ -109,6 +122,9 @@ const dateCell = (
   padding: string,
 ) =>
   `<td width="50%" valign="top" style="padding:${padding};"><div style="${small}">${name}</div><div style="font-family:${display};font-size:21px;line-height:1.25;font-weight:500;color:${colour.wine};padding:2px 0;">${escapeHtml(date)}</div><div style="${small}">${escapeHtml(`${weekday}, ${time}`)}</div></td>`;
+
+const button = ({ href, label }: Link, margin: string) =>
+  `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:${margin};"><tr><td bgcolor="${colour.brick}" style="background-color:${colour.brick};border-radius:${sweep};"><a href="${escapeHtml(href)}" style="display:inline-block;padding:15px 28px;font-family:${body};font-size:16px;line-height:1.3;font-weight:600;color:#ffffff;text-decoration:none;">${escapeHtml(label)}</a></td></tr></table>`;
 
 function partHtml(part: Part): string {
   switch (part.type) {
@@ -169,7 +185,17 @@ function partHtml(part: Part): string {
         "margin:0 0 22px;",
       );
     case "button":
-      return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 26px;"><tr><td bgcolor="${colour.brick}" style="background-color:${colour.brick};border-radius:${sweep};"><a href="${escapeHtml(part.link.href)}" style="display:inline-block;padding:15px 28px;font-family:${body};font-size:16px;line-height:1.3;font-weight:600;color:#ffffff;text-decoration:none;">${escapeHtml(part.link.label)}</a></td></tr></table>`;
+      return button(part.link, "0 0 26px");
+    case "share":
+      return table(
+        `<tr><td class="stack" width="150" valign="middle" align="center" style="padding:22px 0 22px 22px;"><img src="cid:${part.isPreview ? "previewPost" : "post"}" width="150" alt="A ready-made Instagram post that says “Next stop, Freyja.”" style="display:block;border:0;width:150px;height:auto;border-radius:12px;"></td><td class="stack" valign="middle" style="padding:22px 24px;">` +
+          `<div style="font-family:${display};font-size:23px;line-height:1.25;font-weight:500;color:${colour.wine};padding-bottom:8px;">${escapeHtml(part.title)}</div>` +
+          paragraph(multiline(part.text), "margin:0 0 16px;font-size:15px;") +
+          button(part.link, "0") +
+          "</td></tr>",
+        `margin:6px 0 26px;background-color:${colour.ivory};border-radius:${sweep};`,
+        `bgcolor="${colour.ivory}"`,
+      );
     case "actions":
       return table(
         `<tr>${part.links
@@ -185,6 +211,77 @@ function partHtml(part: Part): string {
 
 const whenText = ({ weekday, date, time }: When) =>
   `${weekday}, ${date}, ${time}`;
+
+const whatsappNumber = site.contact.whatsapp;
+/** Indian numbers get their usual spacing. */
+const phoneText =
+  whatsappNumber &&
+  `+${whatsappNumber.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")}`;
+
+/** Ways to reach Freyja, ready to mention the booking. */
+function contactLinks(reference?: string): Link[] {
+  const { email } = site.contact;
+  const message = `Hello, this is about my booking ${reference}.`;
+  const about = (name: string, text: string) =>
+    reference ? `?${name}=${encodeURIComponent(text)}` : "";
+  return [
+    ...(whatsappNumber
+      ? [
+          {
+            label: "WhatsApp",
+            href: `https://wa.me/${whatsappNumber}${about("text", message)}`,
+          },
+          { label: "Call", href: `tel:+${whatsappNumber}` },
+        ]
+      : []),
+    ...(email
+      ? [
+          {
+            label: "Email",
+            href: `mailto:${email}${about("subject", `Booking ${reference}`)}`,
+          },
+        ]
+      : []),
+  ];
+}
+
+/** Buttons for the dark footer, sharing the width equally. */
+const footerButtons = (links: Link[], isFilled: boolean) =>
+  table(
+    `<tr>${links
+      .map(
+        ({ label, href }, index) =>
+          `${index ? '<td width="10" style="font-size:0;">&nbsp;</td>' : ""}<td align="center" width="${Math.floor(100 / links.length) - 2}%" ${isFilled ? `bgcolor="${colour.blush}"` : ""} style="${isFilled ? `background-color:${colour.blush};` : ""}border:1px solid ${colour.blush};border-radius:24px;"><a href="${escapeHtml(href)}" style="display:block;padding:13px 6px;font-family:${body};font-size:15px;line-height:1.3;font-weight:600;color:${isFilled ? colour.wine : colour.blush};text-decoration:none;">${escapeHtml(label)}</a></td>`,
+      )
+      .join("")}</tr>`,
+    "margin:0 0 12px;",
+  );
+
+function guestFooter(reference?: string) {
+  const { instagram, email } = site.contact;
+  const quiet = `font-family:${body};font-size:14px;line-height:1.6;color:${colour.blush};`;
+  return row(
+    `<div style="font-family:${display};font-size:25px;line-height:1.25;font-weight:500;color:${colour.ivory};padding-bottom:6px;">We’re here if you need anything.</div>` +
+      `<div style="${quiet}padding-bottom:20px;">Message, call or write, whichever suits you.</div>` +
+      footerButtons(contactLinks(reference), true) +
+      (instagram
+        ? footerButtons(
+            [{ label: `Follow ${instagramName} on Instagram`, href: instagram }],
+            false,
+          )
+        : "") +
+      `<div style="${quiet}padding-top:12px;">Freyja Living, Siolim, Goa<br>${[
+        phoneText &&
+          `<a href="tel:+${whatsappNumber}" style="color:${colour.blush};text-decoration:none;">${phoneText}</a>`,
+        email &&
+          `<a href="mailto:${email}" style="color:${colour.blush};text-decoration:none;">${email}</a>`,
+      ]
+        .filter(Boolean)
+        .join("<br>")}</div>`,
+    `padding:32px 40px 32px;background-color:${colour.wine};text-align:center;`,
+    `class="main" align="center" bgcolor="${colour.wine}"`,
+  );
+}
 
 const rowsText = (rows: [string, string][]) =>
   rows.map(([name, value]) => `${name}: ${value}`).join("\n");
@@ -212,24 +309,19 @@ function partText(part: Part): string | null {
       return `${part.title}: ${part.text}`;
     case "button":
       return `${part.link.label}: ${part.link.href}`;
+    case "share":
+      return `${part.title}\n${part.text}\n${part.link.label}: ${part.link.href}`;
     case "actions":
       return null;
   }
 }
 
-const contacts: Link[] = [
-  ...(site.contact.whatsapp
-    ? [
-        {
-          label: `WhatsApp +${site.contact.whatsapp}`,
-          href: `https://wa.me/${site.contact.whatsapp}`,
-        },
-      ]
-    : []),
-  ...(site.contact.email
-    ? [{ label: site.contact.email, href: `mailto:${site.contact.email}` }]
-    : []),
-];
+/** Written out, for anyone reading without the buttons. */
+const contactText = [
+  phoneText && `WhatsApp or call: ${phoneText}`,
+  site.contact.email && `Email: ${site.contact.email}`,
+  site.contact.instagram && `Instagram: ${site.contact.instagram}`,
+].filter(Boolean);
 
 function toText({ strip, title, audience, parts }: Design) {
   return [
@@ -237,15 +329,21 @@ function toText({ strip, title, audience, parts }: Design) {
     title,
     ...parts.map(partText),
     audience === "guest" &&
-      ["Warmly,", "Freyja Living", ...contacts.map(({ label }) => label)].join(
-        "\n",
-      ),
+      ["Warmly,", "Freyja Living", ...contactText].join("\n"),
   ]
     .filter(Boolean)
     .join("\n\n");
 }
 
-function toHtml({ preview, strip, title, audience, hasPhoto, parts }: Design) {
+function toHtml({
+  preview,
+  strip,
+  title,
+  audience,
+  hasPhoto,
+  reference,
+  parts,
+}: Design) {
   const isGuest = audience === "guest";
   const logo = isGuest
     ? { id: "lockup", width: 164, height: 165 }
@@ -281,18 +379,7 @@ function toHtml({ preview, strip, title, audience, hasPhoto, parts }: Design) {
       `padding:${isGuest ? 34 : 28}px 40px 38px;`,
       'class="main"',
     ),
-    isGuest &&
-      row(
-        paragraph("We’re here if you need anything.", `margin:0 0 6px;color:${colour.ivory};`) +
-          contacts
-            .map(
-              ({ label, href }) =>
-                `<a href="${escapeHtml(href)}" style="display:block;padding:5px 0;font-family:${body};font-size:15px;line-height:1.5;color:${colour.blush};text-decoration:underline;">${escapeHtml(label)}</a>`,
-            )
-            .join(""),
-        `padding:26px 40px 28px;background-color:${colour.wine};`,
-        `class="main" bgcolor="${colour.wine}"`,
-      ),
+    isGuest && guestFooter(reference),
   ]
     .filter(Boolean)
     .join("");
@@ -313,6 +400,10 @@ function toHtml({ preview, strip, title, audience, hasPhoto, parts }: Design) {
 .main{padding-left:22px !important;padding-right:22px !important}
 .card{padding-left:20px !important;padding-right:20px !important}
 .photo{padding:14px 14px 0 !important}
+.stack{display:block !important;width:auto !important;padding:20px 20px 0 !important;text-align:center !important}
+.stack:last-child{padding-bottom:22px !important}
+.stack img{width:200px !important;margin:0 auto !important}
+.stack table{margin:0 auto !important}
 }
 </style>
 </head>
@@ -337,7 +428,7 @@ export function render(design: Design) {
     html,
     text: toText(design),
     images: Object.entries(images)
-      .filter(([id]) => html.includes(`cid:${id}`))
+      .filter(([id]) => html.includes(`"cid:${id}"`))
       .map(([id, image]): InlineImage => ({ id, ...image })),
   };
 }
