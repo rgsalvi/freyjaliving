@@ -121,16 +121,34 @@ describe.skipIf(!url)("bookings in the database", () => {
 
   it("sells four beds in Marigold, then no more", async () => {
     const sold = [];
-    for (let bed = 0; bed < 4; bed++) sold.push(await held("marigold-bed"));
+    for (const id of ["marigold-standard-bed", "marigold-master-bed"]) {
+      for (let bed = 0; bed < 2; bed++) sold.push(await held(id));
+      await expect(held(id)).rejects.toThrow("taken");
+    }
     expect(new Set(sold.flatMap(({ beds }) => beds)).size).toBe(4);
-    await expect(held("marigold-bed")).rejects.toThrow("taken");
+    await expect(held("marigold-standard-bed")).rejects.toThrow("taken");
     await expect(held("marigold-standard-room")).rejects.toThrow("taken");
+  });
+
+  it("keeps the price and place of a bed booked before the bedrooms had their own prices", async () => {
+    const old = await held("marigold-master-bed");
+    await settle(paymentFor(old));
+    const sql = await database();
+    await sql`
+      update ${sql(tables().bookings)}
+      set space = 'marigold-bed', total = 1470000 where id = ${old.id}`;
+    const later = addDays(arrival, 30);
+    expect(await moveBooking(old.id, later, addDays(later, 7))).toMatchObject({
+      total: 1_470_000,
+      beds: old.beds,
+    });
+    expect(findSpace("marigold-bed")).toMatchObject({ label: "Twin bed" });
   });
 
   it("stops a test booking from blocking its dates after a day", async () => {
     const whole = await held("marigold-whole");
     await settle(paymentFor(whole));
-    await expect(held("marigold-bed")).rejects.toThrow("taken");
+    await expect(held("marigold-standard-bed")).rejects.toThrow("taken");
     const sql = await database();
     await sql`
       update ${sql(tables().bookings)}
@@ -152,14 +170,14 @@ describe.skipIf(!url)("bookings in the database", () => {
         from generate_series(1, ${total}::int) as n`;
     };
     await addTests(15, "keen");
-    await expect(held("marigold-bed", "keen")).rejects.toThrow("enough-tests");
-    await held("marigold-bed", "someone-else");
+    await expect(held("marigold-standard-bed", "keen")).rejects.toThrow("enough-tests");
+    await held("marigold-standard-bed", "someone-else");
     await addTests(25, "others");
-    await expect(held("marigold-bed", "new")).rejects.toThrow("enough-tests");
+    await expect(held("marigold-standard-bed", "new")).rejects.toThrow("enough-tests");
   });
 
   it("never lets the database hold one bed twice", async () => {
-    const booking = await held("marigold-bed");
+    const booking = await held("marigold-standard-bed");
     const sql = await database();
     await expect(
       sql`insert into ${sql(tables().bedNights)}
@@ -189,7 +207,7 @@ describe.skipIf(!url)("bookings in the database", () => {
   });
 
   it("refuses a payment of the wrong amount", async () => {
-    const booking = await held("marigold-bed");
+    const booking = await held("marigold-standard-bed");
     await expect(
       settle({ ...paymentFor(booking), amount: 100 }),
     ).rejects.toThrow("doesn't match");
@@ -197,14 +215,14 @@ describe.skipIf(!url)("bookings in the database", () => {
   });
 
   it("ignores a failed payment", async () => {
-    const booking = await held("marigold-bed");
+    const booking = await held("marigold-standard-bed");
     expect(
       await settle({ ...paymentFor(booking), status: "failed" }),
     ).toEqual({ outcome: "unpaid" });
   });
 
   it("sends back a second payment for the same booking", async () => {
-    const booking = await held("marigold-bed");
+    const booking = await held("marigold-standard-bed");
     await settle(paymentFor(booking));
     const second = paymentFor(booking);
     expect((await settle(second)).outcome).toBe("already");
@@ -226,7 +244,7 @@ describe.skipIf(!url)("bookings in the database", () => {
     const other = await held("enso-whole");
     expect(other.beds).toHaveLength(10);
     expect((await settle(paymentFor(booking))).outcome).toBe("confirmed");
-    await expect(held("marigold-bed")).rejects.toThrow("taken");
+    await expect(held("marigold-standard-bed")).rejects.toThrow("taken");
   });
 
   it("refunds a late payment in full if the space has gone", async () => {
@@ -246,7 +264,7 @@ describe.skipIf(!url)("bookings in the database", () => {
   });
 
   it("finds a payment nobody told us about", async () => {
-    const booking = await held("marigold-bed");
+    const booking = await held("marigold-standard-bed");
     expect((await checkPayment(booking)).outcome).toBe("unpaid");
     orderPayments = [
       { ...paymentFor(booking), status: "failed" },
@@ -289,7 +307,7 @@ describe.skipIf(!url)("bookings in the database", () => {
   });
 
   it("remembers a refund that failed, and can send it again", async () => {
-    const booking = await held("marigold-bed");
+    const booking = await held("marigold-standard-bed");
     await settle(paymentFor(booking));
     isRefundBroken = true;
     const cancelled = (await cancelBooking(booking.id, booking.total))!;

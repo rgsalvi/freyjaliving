@@ -31,7 +31,8 @@ const {
  * content/booking.ts can't hide here. "one" means any one of them.
  */
 const layout: Record<string, { rooms: string[]; takes: "bed" | "one" | "all" }> = {
-  "marigold-bed": { rooms: ["M1", "M2"], takes: "bed" },
+  "marigold-standard-bed": { rooms: ["M1"], takes: "bed" },
+  "marigold-master-bed": { rooms: ["M2"], takes: "bed" },
   "marigold-standard-room": { rooms: ["M1"], takes: "one" },
   "marigold-master-room": { rooms: ["M2"], takes: "one" },
   "marigold-whole": { rooms: ["M1", "M2"], takes: "all" },
@@ -141,7 +142,10 @@ describe.skipIf(!url)("overlapping bookings", () => {
   });
 
   it.each([
-    ["marigold-bed", "marigold-whole"],
+    ["marigold-standard-bed", "marigold-whole"],
+    ["marigold-master-bed", "marigold-whole"],
+    ["marigold-standard-bed", "marigold-standard-room"],
+    ["marigold-master-bed", "marigold-master-room"],
     ["marigold-master-room", "marigold-whole"],
     ["enso-ground-bed", "enso-ground-floor"],
     ["enso-ground-bed", "enso-whole"],
@@ -164,8 +168,8 @@ describe.skipIf(!url)("overlapping bookings", () => {
       [2, 4], // Inside it.
     ]) {
       const dates = [addDays(arrival, from), addDays(arrival, to)] as const;
-      expect(await isOffered("marigold-bed", ...dates)).toBe(false);
-      expect(await book("marigold-bed", ...dates)).toBe("taken");
+      expect(await isOffered("marigold-master-bed", ...dates)).toBe(false);
+      expect(await book("marigold-master-bed", ...dates)).toBe("taken");
     }
     expect(typeof (await book("marigold-whole", addDays(arrival, -7), arrival))).toBe("object");
     expect(typeof (await book("marigold-whole", departure, addDays(departure, 7)))).toBe("object");
@@ -209,7 +213,7 @@ describe.skipIf(!url)("overlapping bookings", () => {
     await sql`
       update ${sql(tables().bookings)}
       set paid_at = now() - interval '60 days' where id = ${booking.id}`;
-    expect(await book("marigold-bed")).toBe("taken");
+    expect(await book("marigold-master-bed")).toBe("taken");
   });
 
   it("lets only bookings that fit through when everyone books at once", async () => {

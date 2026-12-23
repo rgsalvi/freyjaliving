@@ -81,7 +81,7 @@ export type Space = {
   maxGuests: number;
   summary: string;
   opening: { date: string; earliestArrival: string };
-  /** Tried in this order, so the master bedroom is given away last. */
+  /** Tried in this order. */
   places: Place[];
 };
 
@@ -122,7 +122,8 @@ const [standard, master] = rooms.marigold;
 const upstairs = { rate: 1, opensWith: "first-floor" } as const;
 
 export const spaces: Space[] = [
-  space("marigold-bed", marigold, "bed", rooms.marigold),
+  space("marigold-standard-bed", marigold, "bed", [standard]),
+  space("marigold-master-bed", marigold, "bed", [master], { rate: 1 }),
   space("marigold-standard-room", marigold, "room", [standard]),
   space("marigold-master-room", marigold, "room", [master], { rate: 1 }),
   space("marigold-whole", marigold, "whole", rooms.marigold),
@@ -135,6 +136,18 @@ export const spaces: Space[] = [
   space("enso-whole", ensoVilla, "whole", [...rooms.ground, ...rooms.first]),
 ];
 
+/**
+ * No longer sold, but some bookings are for it. Until December 2026 a bed at
+ * Marigold cost the same in either bedroom.
+ */
+const retiredSpaces: Space[] = [
+  {
+    ...space("marigold-bed", marigold, "bed", rooms.marigold),
+    label: "Twin bed",
+  },
+];
+
+/** The space a booking is for, even if it's no longer sold. */
 export function findSpace(id: unknown) {
-  return spaces.find((item) => item.id === id);
+  return [...spaces, ...retiredSpaces].find((item) => item.id === id);
 }

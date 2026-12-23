@@ -1,4 +1,4 @@
-import { findSpace, type Space } from "@/content/booking";
+import { spaces, type Space } from "@/content/booking";
 import { isEmail } from "./enquiry";
 import { dateErrors } from "./stays";
 
@@ -42,7 +42,7 @@ export function readBooking(
       .slice(0, max);
   const arrival = text("arrival", 10);
   const departure = text("departure", 10);
-  const space = findSpace(form.get("space"));
+  const space = spaces.find(({ id }) => id === form.get("space"));
   const women = Number(form.get("women"));
   const name = text("name", 120).replace(/\s+/g, " ");
   const email = text("email", 200);

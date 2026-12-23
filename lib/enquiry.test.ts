@@ -148,7 +148,7 @@ it("has room for up to four women in every home", () => {
 it("writes out one rate, or two that depend on the space", () => {
   expect(rateText(stayOption(ensoVilla, "whole")!)).toBe("₹19,000 a night");
   expect(rateText(stayOption(marigold, "room")!)).toBe(
-    "₹3,800 a night for the standard bedroom, or ₹4,200 for the master bedroom",
+    "₹3,400 a night for the standard bedroom, or ₹4,200 for the master bedroom",
   );
 });
 
