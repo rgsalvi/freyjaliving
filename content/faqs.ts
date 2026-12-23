@@ -1,5 +1,5 @@
 import { apartment, minimumNights, villa } from "./homes";
-import { cancellationTerms, checkIn, checkOut } from "./policies";
+import { cancellationTerms, checkIn, checkOut, drugsPolicy } from "./policies";
 
 export type Faq = { question: string; answer: string[] };
 export type FaqGroup = { id: string; title: string; faqs: Faq[] };
@@ -71,7 +71,8 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Can I work late or take calls?",
         answer: [
-          "Freyja is built for women with real working days, and calls are part of that. We are still settling quiet hours and the best places to take a call, and will publish both before bookings open.",
+          "Freyja is built for women with real working days, and calls are part of that. Take them wherever you are comfortable. If you can, choose your desk or a balcony, wear headphones, and step out of a shared bedroom when someone is resting.",
+          "Quiet hours are between 10pm and 8am.",
           "If you keep unusual hours, tell us when you get in touch and we will answer for your situation.",
         ],
       },
@@ -98,7 +99,8 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How can I get around?",
         answer: [
-          "We keep low-speed e-bikes and helmets for local roads, and they are free for you to use. When you would rather not ride, we can help you hire a car and driver. We will publish those prices, and the rules for riding, before we open.",
+          "We keep low-speed e-bikes and helmets for local roads, and they are free for you to use. When you would rather not ride, we can help you hire a car and driver. We will publish those prices before we open.",
+          "On an e-bike, always wear a helmet, follow traffic rules, never ride after drinking, and lock the bike when you park it.",
         ],
       },
     ],
@@ -111,6 +113,7 @@ export const faqGroups: FaqGroup[] = [
         question: "How long can I stay?",
         answer: [
           `The minimum stay is ${minimumNights} nights. Beyond that it is up to you, for a few weeks or longer. There will be weekly and monthly rates.`,
+          "Once you have booked, you can add more nights, subject to availability and the price at the time. Tell us as early as you can.",
         ],
       },
       {
@@ -137,10 +140,40 @@ export const faqGroups: FaqGroup[] = [
         answer: [`Check-in is from ${checkIn} and check-out is by ${checkOut}.`],
       },
       {
-        question: "What about ID and changing my dates?",
+        question: "Can I change my dates?",
         answer: [
-          "We are finalising these policies. You will be able to read all of them before you are asked to pay for anything.",
+          "Yes, once, free of charge, up to 1 month before your stay. It depends on availability, and you would pay any difference in price. After that, our cancellation terms apply.",
         ],
+      },
+      {
+        question: "What ID do I need?",
+        answer: [
+          "A government photo ID, or your passport and visa if you are visiting from abroad. We share guest details with the authorities where the law requires it, including Form C for foreign guests.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "house-rules",
+    title: "What are the house rules?",
+    faqs: [
+      {
+        question: "Can I have friends over?",
+        answer: [
+          "Your women friends are welcome between 8am and 10pm, up to two at a time for each guest. If you are sharing the home, please check with the others first. Visitors do not stay overnight.",
+          "Enjoy a drink and good company. We just ask for no parties or events, including when you have booked the whole home.",
+        ],
+      },
+      {
+        question: "Can I smoke, or bring a pet?",
+        answer: [
+          "You are welcome to smoke or vape on the balconies, but not indoors. If we find signs of it inside, there is a charge of Rs\u00a010,000.",
+          "We love pets, but we cannot host them.",
+        ],
+      },
+      {
+        question: "What is your policy on drugs?",
+        answer: [drugsPolicy.text],
       },
     ],
   },

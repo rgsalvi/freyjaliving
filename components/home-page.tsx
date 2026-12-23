@@ -134,6 +134,16 @@ export function HomePage({ home }: { home: Home }) {
             </dd>
           </div>
           <div>
+            <dt>House rules</dt>
+            <dd>
+              Visitors, quiet hours, smoking and more are in our{" "}
+              <Link href="/cancellation-and-house-rules#house-rules">
+                house rules
+              </Link>
+              .
+            </dd>
+          </div>
+          <div>
             <dt>Rates</dt>
             <dd>You’ll see weekly and monthly rates here before bookings open.</dd>
           </div>

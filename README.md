@@ -31,7 +31,7 @@ Search engines can index the site only when it was deployed with a custom domain
 | --- | --- |
 | Main domain, opening status, button labels, email, WhatsApp, Instagram, milestone gift | `content/site.ts` |
 | The apartment and the villa: opening months, spaces, ways to stay, maximum guests. Also the minimum stay | `content/homes.ts` |
-| Cancellation refunds, check-in and check-out times | `content/policies.ts` |
+| Cancellation refunds, check-in and check-out times, house rules, drugs policy | `content/policies.ts` |
 | Questions and answers | `content/faqs.ts` |
 | Photographs, descriptions, credits | `content/photos.ts`, with files in `public/photos` |
 | Page copy | `app/<page>/page.tsx` |
@@ -41,7 +41,7 @@ Search engines can index the site only when it was deployed with a custom domain
 The site is in opening-soon mode. It collects interest and takes no payments. When the homes are ready:
 
 - Replace the illustrative photographs on the two home pages with real ones.
-- Confirm every service described on the site, and publish rates, tested Wi-Fi and backup figures, booking terms and house rules.
+- Confirm every service described on the site, and publish rates, tested Wi-Fi and backup figures, and booking terms.
 - Choose a booking engine that works with Razorpay, which will take the payments. Guests pay in full when they book. The engine must treat the bed, room and whole home as overlapping stock: a booked bed blocks its room and the whole home, and a booked room blocks the whole home.
 - Then change `status` in `content/site.ts`, and update the pages and questions that say the homes are not open yet.
 

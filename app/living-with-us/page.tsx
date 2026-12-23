@@ -144,8 +144,8 @@ export default function LivingPage() {
               away, we can arrange a car and a driver.
             </p>
             <p>
-              We’ll publish the rules for riding, and what it costs to hire
-              a car and driver, before bookings open.
+              Always wear a helmet, and never ride after drinking. We’ll publish
+              what it costs to hire a car and driver before bookings open.
             </p>
             <Link href="/faq#inclusions" className="text-link">
               More about getting around

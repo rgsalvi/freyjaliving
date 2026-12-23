@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/book",
     "/contact",
+    "/cancellation-and-house-rules",
     "/privacy",
   ].map((path) => ({ url: `${siteUrl}${path}` }));
 }
