@@ -29,7 +29,7 @@ export default function HomesPage() {
               name={home.photo}
               ratio="4 / 3"
               sizes="(min-width: 900px) 56vw, 100vw"
-              caption="Goa. Photographs of the home itself will follow soon."
+              caption={`A view of Goa, not ${home.name}`}
               priority={index === 0}
             />
             <div>

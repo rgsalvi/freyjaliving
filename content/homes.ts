@@ -34,7 +34,6 @@ export type Home = {
   summary: string;
   intro: string;
   spaces: { name: string; detail: string }[];
-  access: string;
   stayOptions: StayOption[];
   /** Shows the diagram of what is shared, which is drawn for the apartment. */
   hasStayMap: boolean;
@@ -83,8 +82,6 @@ export const marigold: Home = {
         "For reading, talking or doing very little. Unless you’ve taken the whole apartment, you share these with the other guests.",
     },
   ],
-  access:
-    "We’ll publish measurements for steps, doorways and the bathrooms before Marigold opens.",
   stayOptions: [
     {
       type: "bed",
@@ -187,8 +184,6 @@ export const ensoVilla: Home = {
         "Breakfast every morning, daily housekeeping, weekly washing and e-bikes to use, just as in Marigold.",
     },
   ],
-  access:
-    "We’ll publish measurements for steps, doorways and the bathrooms before Enso Villa opens.",
   stayOptions: [
     {
       type: "bed",

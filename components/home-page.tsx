@@ -25,9 +25,7 @@ export function HomePage({ home }: { home: Home }) {
           <h1>{home.name}</h1>
           <p className="lead">{home.intro}</p>
           <p>
-            {home.status === "opening-soon" &&
-              `Opening ${home.opening.when}. `}
-            Photographs of every room will appear here as soon as they’re ready.
+            {home.status === "opening-soon" && `Opening ${home.opening.when}. `}
           </p>
         </div>
         <Photo
@@ -35,7 +33,7 @@ export function HomePage({ home }: { home: Home }) {
           ratio="1 / 1"
           shape="sweep-left"
           sizes="(min-width: 900px) 44vw, 100vw"
-          caption="Goa, not the home itself"
+          caption={`A view of Goa, not ${home.name}`}
           priority
         />
       </section>
@@ -47,9 +45,6 @@ export function HomePage({ home }: { home: Home }) {
       <section className="wrap split-list">
         <div className="split-list-head">
           <h2>What’s in {home.name}</h2>
-          {home.status === "opening-soon" && (
-            <p>As planned for {home.opening.date}.</p>
-          )}
         </div>
         <dl className="ruled-list">
           {home.spaces.map((space) => (
@@ -109,7 +104,7 @@ export function HomePage({ home }: { home: Home }) {
             name={home.photo === "palmRoad" ? "goanHouse" : "palmRoad"}
             ratio="4 / 5"
             sizes="(min-width: 900px) 42vw, 100vw"
-            caption="Goa, not the home itself"
+            caption="Elsewhere in Goa"
           />
         </div>
       </section>
@@ -122,8 +117,9 @@ export function HomePage({ home }: { home: Home }) {
           <div>
             <dt>Steps and access</dt>
             <dd>
-              {home.access} If you need to know something now,{" "}
-              <Link href="/contact">ask us</Link>.
+              If steps, doorways or the bathrooms matter to you,{" "}
+              <Link href="/contact">ask us</Link> and we’ll describe them in
+              detail.
             </dd>
           </div>
           <div>
@@ -145,7 +141,10 @@ export function HomePage({ home }: { home: Home }) {
           </div>
           <div>
             <dt>Rates</dt>
-            <dd>You’ll see weekly and monthly rates here before bookings open.</dd>
+            <dd>
+              Stays are priced by the week and by the month.{" "}
+              <Link href="/contact">Ask us</Link> about your dates.
+            </dd>
           </div>
           <div>
             <dt>Services</dt>
