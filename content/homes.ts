@@ -13,6 +13,14 @@ type Opening = {
   earliestArrival: string;
 };
 
+export type Rate = {
+  label: string;
+  /** Tells this rate apart when a way of staying has more than one. */
+  where?: string;
+  /** In rupees, before GST. For the whole space, however many women share it. */
+  perNight: number;
+};
+
 export type StayOption = {
   type: StayType;
   name: string;
@@ -21,7 +29,7 @@ export type StayOption = {
   maxGuests: number;
   /** Shown when more women are coming than this option can hold. */
   tooMany: string;
-  basis: string;
+  rates: Rate[];
   /** Set when this opens later than the home itself. */
   opening?: Opening & { subject: string };
 };
@@ -92,7 +100,7 @@ export const marigold: Home = {
       maxGuests: 1,
       tooMany:
         "A bed is for one woman. Choose a room or the whole apartment instead.",
-      basis: "Priced per bed",
+      rates: [{ label: "Twin bed", perNight: 2000 }],
     },
     {
       type: "room",
@@ -101,8 +109,20 @@ export const marigold: Home = {
       detail:
         "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the kitchen and living room with the other bedroom.",
       maxGuests: 2,
-      tooMany: "A room sleeps two. Choose the whole apartment for three or four.",
-      basis: "Priced per room",
+      tooMany:
+        "A room sleeps two. Choose the whole apartment for three or four.",
+      rates: [
+        {
+          label: "Standard bedroom",
+          where: "for the standard bedroom",
+          perNight: 3800,
+        },
+        {
+          label: "Master bedroom, with its own bathroom",
+          where: "for the master bedroom",
+          perNight: 4200,
+        },
+      ],
     },
     {
       type: "whole",
@@ -112,7 +132,7 @@ export const marigold: Home = {
         "Both bedrooms and every space in the apartment are reserved for you. Nobody else stays in it while you are there.",
       maxGuests: 4,
       tooMany: "The apartment sleeps four.",
-      basis: "Priced for the whole apartment",
+      rates: [{ label: "The whole apartment", perNight: 7400 }],
     },
   ],
   hasStayMap: true,
@@ -192,8 +212,20 @@ export const ensoVilla: Home = {
       detail:
         "Good if you are travelling alone and comfortable sharing a bedroom.",
       maxGuests: 1,
-      tooMany: "A bed is for one woman. Choose a room, a floor or the entire villa instead.",
-      basis: "Priced per bed",
+      tooMany:
+        "A bed is for one woman. Choose a room, a floor or the entire villa instead.",
+      rates: [
+        {
+          label: "Twin bed, ground floor",
+          where: "on the ground floor",
+          perNight: 2400,
+        },
+        {
+          label: "Twin bed, first floor",
+          where: "on the first floor",
+          perNight: 2200,
+        },
+      ],
     },
     {
       type: "room",
@@ -202,8 +234,20 @@ export const ensoVilla: Home = {
       detail:
         "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the bathroom and the rest of the villa with the other guests.",
       maxGuests: 2,
-      tooMany: "A room sleeps two. Choose a floor or the entire villa for a larger group.",
-      basis: "Priced per room",
+      tooMany:
+        "A room sleeps two. Choose a floor or the entire villa for a larger group.",
+      rates: [
+        {
+          label: "Bedroom, ground floor",
+          where: "on the ground floor",
+          perNight: 4600,
+        },
+        {
+          label: "Bedroom, first floor",
+          where: "on the first floor",
+          perNight: 4200,
+        },
+      ],
     },
     {
       type: "ground-floor",
@@ -212,7 +256,7 @@ export const ensoVilla: Home = {
       detail: "Nobody else stays on this floor while you are there.",
       maxGuests: 4,
       tooMany: "The ground floor sleeps four.",
-      basis: "Priced for the whole floor",
+      rates: [{ label: "The whole ground floor", perNight: 8100 }],
     },
     {
       type: "first-floor",
@@ -222,7 +266,7 @@ export const ensoVilla: Home = {
       detail: "Nobody else stays on this floor while you are there.",
       maxGuests: 6,
       tooMany: "The first floor sleeps six.",
-      basis: "Priced for the whole floor",
+      rates: [{ label: "The whole first floor", perNight: 11200 }],
       opening: {
         ...firstFloorOpening,
         subject: "The first floor of Enso Villa",
@@ -236,7 +280,7 @@ export const ensoVilla: Home = {
       detail: "Nobody else stays in the villa while you are there.",
       maxGuests: 10,
       tooMany: "Enso Villa sleeps ten.",
-      basis: "Priced for the entire villa",
+      rates: [{ label: "The entire villa", perNight: 19000 }],
       opening: { ...firstFloorOpening, subject: "The entire villa" },
     },
   ],
@@ -272,3 +316,26 @@ export const womenLabels = [
   "Nine",
   "Ten",
 ];
+
+export function rupees(amount: number) {
+  return `₹${amount.toLocaleString("en-IN")}`;
+}
+
+/** Such as "₹3,800 a night for the standard bedroom, or ₹4,200 for the master bedroom". */
+export function rateText(option: StayOption) {
+  return option.rates
+    .map(({ perNight, where }, index) =>
+      [rupees(perNight), index === 0 && "a night", where]
+        .filter(Boolean)
+        .join(" "),
+    )
+    .join(", or ");
+}
+
+export function lowestRate(home: Home) {
+  return Math.min(
+    ...home.stayOptions.flatMap(({ rates }) =>
+      rates.map(({ perNight }) => perNight),
+    ),
+  );
+}

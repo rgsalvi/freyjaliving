@@ -9,6 +9,7 @@ import {
   marigold,
   maxWomen,
   minimumNights,
+  rateText,
   stayOption,
   womenLabels,
   type Home,
@@ -302,7 +303,7 @@ export function StayForm({
                     />
                     <span className="stay-choice-name">{item.name}</span>
                     <span className="stay-choice-summary">
-                      {problem ?? item.summary}
+                      {problem ?? `${item.summary} ${rateText(item)}, plus GST.`}
                     </span>
                   </label>
                 );
@@ -364,7 +365,7 @@ export function StayForm({
           </div>
           <div>
             <dt>Rate</dt>
-            <dd>{stay.basis}, by the week or the month.</dd>
+            <dd>{rateText(stay)}, plus GST</dd>
           </div>
         </dl>
         {home.hasStayMap && <StayMap stay={stay} />}

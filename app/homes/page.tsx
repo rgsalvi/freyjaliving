@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Closing } from "@/components/closing";
 import { Photo } from "@/components/photo";
-import { homes } from "@/content/homes";
+import { homes, lowestRate, rupees } from "@/content/homes";
 
 export const metadata: Metadata = {
   title: "Our Homes",
@@ -42,6 +42,7 @@ export default function HomesPage() {
                   : "Open for stays"}
               </p>
               <p>{home.summary}</p>
+              <p>From {rupees(lowestRate(home))} a night, plus GST.</p>
               <Link href={`/homes/${home.slug}`} className="button">
                 See {home.name}
               </Link>

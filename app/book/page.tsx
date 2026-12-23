@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const intro = {
   "opening-soon": {
     title: "Tell us about the stay you have in mind.",
-    text: `Marigold opens ${marigold.opening.when} and Enso Villa ${ensoVilla.opening.when}. Share your plans and we’ll reply about dates and rates. This is an enquiry, not a booking, so there’s nothing to pay.`,
+    text: `Marigold opens ${marigold.opening.when} and Enso Villa ${ensoVilla.opening.when}. Share your plans and we’ll reply about your dates. This is an enquiry, not a booking, so there’s nothing to pay.`,
   },
   "taking-requests": {
     title: "Tell us about the stay you have in mind.",
