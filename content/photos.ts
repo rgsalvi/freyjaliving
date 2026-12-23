@@ -25,12 +25,9 @@ const homePhotos = {
     alt: "The living room at Marigold, with a television and glass doors that open to the balcony",
   },
   marigoldKitchen: {
-    file: "marigold-kitchen-tiles.jpg",
+    file: "marigold-kitchen-counter.jpg",
     alt: "The kitchen at Marigold, with colourful patterned tiles above a long counter, a hob and a kettle",
-  },
-  marigoldDining: {
-    file: "marigold-dining-table.jpg",
-    alt: "A white dining table with four grey chairs and a vase of sunflowers at Marigold",
+    focus: "15% 50%",
   },
   ensoOutside: {
     file: "enso-outside.jpg",
