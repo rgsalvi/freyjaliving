@@ -41,6 +41,25 @@ export function HomePage({ home }: { home: Home }) {
         <DateStrip home={home} />
       </section>
 
+      {home.gallery && (
+        <section
+          className="wrap home-gallery"
+          aria-label={`Inside ${home.name}`}
+        >
+          {home.gallery.map((name, index) => (
+            <Photo
+              key={name}
+              name={name}
+              sizes={
+                index === 0
+                  ? "(min-width: 900px) 40vw, 100vw"
+                  : "(min-width: 900px) 50vw, 100vw"
+              }
+            />
+          ))}
+        </section>
+      )}
+
       <section className="wrap split-list">
         <div className="split-list-head">
           <h2>What’s in {home.name}</h2>

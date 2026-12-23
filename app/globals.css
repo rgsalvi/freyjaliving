@@ -519,6 +519,37 @@ body:has(.menu-dialog[open]) {
   background: var(--coral);
 }
 
+/* One upright picture beside two wide ones. The columns make their heights match. */
+.home-gallery {
+  display: grid;
+  gap: 1rem;
+  padding-top: var(--section);
+}
+
+.home-gallery .photo-frame {
+  aspect-ratio: 3 / 2;
+}
+
+.home-gallery .photo:first-child .photo-frame {
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 56.25rem) {
+  .home-gallery {
+    grid-template-columns: 8fr 9fr;
+    gap: 1.5rem;
+  }
+
+  .home-gallery .photo:first-child {
+    grid-row: span 2;
+  }
+
+  .home-gallery .photo:first-child .photo-frame {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
 .split-list {
   display: grid;
   gap: 2.5rem;

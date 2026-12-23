@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/photos";
+import { stockPhotos } from "@/content/photos";
 
 export const metadata: Metadata = {
   title: "Photo Credits",
@@ -12,11 +12,12 @@ export default function CreditsPage() {
     <article className="wrap prose page-end">
       <h1>Photo credits</h1>
       <p className="lead">
-        These photographs are from Pexels. The people in them have no connection
-        with Freyja, and none of the places is one of our homes.
+        The photographs of Enso Villa show the villa itself. The ones listed
+        here are from Pexels. The people in them have no connection with Freyja,
+        and none of the places is one of our homes.
       </p>
       <ul className="credits">
-        {Object.values(photos).map((photo) => (
+        {Object.values(stockPhotos).map((photo) => (
           <li key={photo.file}>
             <a href={photo.source}>{photo.alt}</a>
             <span>{photo.creator}</span>

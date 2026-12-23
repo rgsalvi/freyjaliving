@@ -48,6 +48,8 @@ export type Home = {
   /** Shows the diagram of what is shared, which is drawn for the apartment. */
   hasStayMap: boolean;
   photo: PhotoName;
+  /** An upright picture, then two wide ones. All must show this home. */
+  gallery?: [PhotoName, PhotoName, PhotoName];
   neighbourhoodPhoto: PhotoName;
 };
 
@@ -293,7 +295,8 @@ export const ensoVilla: Home = {
     },
   ],
   hasStayMap: false,
-  photo: "choraoRiver",
+  photo: "ensoVeranda",
+  gallery: ["ensoDoor", "ensoLivingRoom", "ensoBalconyRoom"],
   neighbourhoodPhoto: "mandremCoast",
 };
 
