@@ -46,7 +46,7 @@ export default function HomePage() {
             Women-only workcation stays. Take a bed, a room or a whole
             home.
             {site.status === "opening-soon" &&
-              ` We open ${marigold.opening.when}, so there is nothing to pay yet.`}
+              ` We open ${marigold.opening.when}.`}
           </p>
         </div>
         <Photo
@@ -123,7 +123,7 @@ export default function HomePage() {
             name="goanHouse"
             shape="sweep-right"
             sizes="(min-width: 900px) 46vw, 100vw"
-            caption="Goa. Photographs of the homes themselves will follow soon."
+            caption="A house in Goa, not one of ours"
             className="siolim-photo"
           />
           <div className="siolim-text">

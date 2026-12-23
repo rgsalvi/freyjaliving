@@ -17,8 +17,7 @@ export default function LivingPage() {
       <section className="page-intro wrap">
         <h1>Room for your work. Room for yourself.</h1>
         <p className="lead">
-          This is the everyday life we’re preparing in Siolim. We’ll confirm
-          the finer points, such as service hours, before bookings open.
+          This is what everyday life looks like in our Siolim homes.
         </p>
         <nav className="page-nav" aria-label="On this page">
           <a href="#work">Work</a>
@@ -62,9 +61,9 @@ export default function LivingPage() {
           <div>
             <h2>Let us take care of the little things.</h2>
             <p>
-              Your first cup of tea. Already taken care of. A chef is
-              here every morning, breakfast is included, and the kitchen is kept
-              in order around you.
+              Your first cup of tea. Already taken care of. A chef is here every
+              morning, breakfast is included, and the kitchen is kept in order
+              around you.
             </p>
             <ul className="plain-list">
               <li>Breakfast every morning</li>
@@ -138,12 +137,13 @@ export default function LivingPage() {
             <h2>The freedom to go where you want.</h2>
             <p>
               There are low-speed e-bikes for the quiet roads nearby, with a
-              helmet for every ride. They’re free to use while you stay. For an evening out, or a day further
-              away, we can arrange a car and a driver.
+              helmet for every ride. They’re free to use while you stay. For an
+              evening out, or a day further away, we can arrange a car and a
+              driver.
             </p>
             <p>
-              Always wear a helmet, and never ride after drinking. We’ll publish
-              what it costs to hire a car and driver before bookings open.
+              Always wear a helmet, and never ride after drinking. A car and
+              driver cost extra, so ask us for a price.
             </p>
             <p>
               Coming on your own wheels? Both homes have ample parking for bikes

@@ -42,7 +42,8 @@ The site is in opening-soon mode. It collects interest and takes no payments. Wh
 
 - Replace the illustrative photographs on the two home pages with real ones.
 - Confirm every service described on the site, and publish rates, tested Wi-Fi and backup figures, and booking terms.
-- Choose a booking engine that works with Razorpay, which will take the payments. Guests pay in full when they book. The engine must treat the bed, room and whole home as overlapping stock: a booked bed blocks its room and the whole home, and a booked room blocks the whole home.
+- Choose a booking engine that works with Razorpay, which will take the payments. Guests pay in full when they book. The engine must treat the bed, room, floor and whole home as overlapping stock: a booked bed blocks its room, its floor and the whole home, and so on upwards.
+- Still to be decided or measured: service hours, car and driver prices, and step and doorway measurements.
 - Then change `status` in `content/site.ts`, and update the pages and questions that say the homes are not open yet.
 
 ## Working on the code

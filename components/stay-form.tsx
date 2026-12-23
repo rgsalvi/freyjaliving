@@ -364,10 +364,7 @@ export function StayForm({
           </div>
           <div>
             <dt>Rate</dt>
-            <dd>
-              {stay.basis}. We’ll publish weekly and monthly rates before
-              bookings open.
-            </dd>
+            <dd>{stay.basis}, by the week or the month.</dd>
           </div>
         </dl>
         {home.hasStayMap && <StayMap stay={stay} />}

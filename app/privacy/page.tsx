@@ -12,8 +12,7 @@ export default function PrivacyPage() {
     <article className="wrap prose page-end">
       <h1>Privacy</h1>
       <p className="lead">
-        This notice describes what this website does today. We’ll extend it
-        before we start taking bookings.
+        This is what we do with the details you send us through this website.
       </p>
       <h2>What we ask for</h2>
       <p>

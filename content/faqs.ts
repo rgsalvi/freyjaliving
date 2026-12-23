@@ -49,7 +49,8 @@ export const faqGroups: FaqGroup[] = [
         ],
       },
       {
-        question: "What is the difference between a bed, a room and a whole home?",
+        question:
+          "What is the difference between a bed, a room and a whole home?",
         answer: [
           "A bed is your own twin bed in a bedroom shared with one other woman. A room is the entire bedroom, with nobody else sleeping in it. A whole home is every room in Marigold or Enso Villa, for you or your group of women.",
           "At Enso Villa you can also book one floor. The ground floor sleeps four, from February 2027. The first floor sleeps six, from April 2027. The entire villa sleeps ten, once both floors are open.",
@@ -66,7 +67,6 @@ export const faqGroups: FaqGroup[] = [
         answer: [
           "There is a desk for every guest, and fast Wi-Fi with a second connection ready if the first one drops.",
           "Backup power covers the whole property except the air conditioning and refrigerators. In a power cut, the Wi-Fi and every socket keep working, so your laptop does too.",
-          "We will publish tested Wi-Fi speeds here before we open.",
         ],
       },
       {
@@ -87,7 +87,6 @@ export const faqGroups: FaqGroup[] = [
         question: "What is included?",
         answer: [
           "Breakfast made by our chef every morning, daily housekeeping, weekly washing, 300-thread-count linen, a serviced kitchen and the use of our e-bikes. Washing means laundry. It does not include dry cleaning.",
-          "We will publish service hours, and anything that costs extra, before bookings open.",
         ],
       },
       {
@@ -106,7 +105,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How can I get around?",
         answer: [
-          "We keep low-speed e-bikes and helmets for local roads, and they are free for you to use. When you would rather not ride, we can help you hire a car and driver. We will publish those prices before we open.",
+          "We keep low-speed e-bikes and helmets for local roads, and they are free for you to use. When you would rather not ride, we can help you hire a car and driver. That costs extra, so ask us for a price.",
           "On an e-bike, always wear a helmet, follow traffic rules, never ride after drinking, and lock the bike when you park it.",
         ],
       },
@@ -119,20 +118,20 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How long can I stay?",
         answer: [
-          `The minimum stay is ${minimumNights} nights. Beyond that it is up to you, for a few weeks or longer. There will be weekly and monthly rates.`,
+          `The minimum stay is ${minimumNights} nights. Beyond that it is up to you, for a few weeks or longer. Stays are priced by the week and by the month.`,
           "Once you have booked, you can add more nights, subject to availability and the price at the time. Tell us as early as you can.",
         ],
       },
       {
         question: "Can I book now?",
         answer: [
-          `Not yet. Marigold opens ${marigold.opening.when} and Enso Villa ${ensoVilla.opening.when}. Until bookings start, you can register your interest with the dates and space you have in mind. It costs nothing and commits you to nothing.`,
+          `Marigold opens ${marigold.opening.when} and Enso Villa ${ensoVilla.opening.when}. You can register your interest with the dates and space you have in mind. It is an enquiry, not a booking, so it costs nothing and commits you to nothing.`,
         ],
       },
       {
         question: "When would I pay?",
         answer: [
-          "You pay the full amount when you book. Bookings are not open yet, so there is nothing to pay now.",
+          "You pay the full amount when you book. Registering your interest is free.",
         ],
       },
       {
@@ -144,7 +143,9 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         question: "When can I check in and check out?",
-        answer: [`Check-in is from ${checkIn} and check-out is by ${checkOut}.`],
+        answer: [
+          `Check-in is from ${checkIn} and check-out is by ${checkOut}.`,
+        ],
       },
       {
         question: "Can I change my dates?",

@@ -33,7 +33,10 @@ export function StayExplorer() {
           <p className="stay-detail" aria-live="polite">
             {option.detail} {option.basis}.
           </p>
-          <Link href={`/book?home=${marigold.slug}&stay=${stay}`} className="button">
+          <Link
+            href={`/book?home=${marigold.slug}&stay=${stay}`}
+            className="button"
+          >
             {site.cta}
           </Link>
         </div>
@@ -41,9 +44,9 @@ export function StayExplorer() {
       <figure className="stay-figure">
         <StayMap stay={option} />
         <figcaption>
-          Marigold, as planned. This shows what you would share, not the
-          layout of the rooms. There are two bathrooms, one of them attached to
-          the master bedroom.
+          This shows what you would share in Marigold, not the layout of the
+          rooms. There are two bathrooms, one of them attached to the master
+          bedroom.
         </figcaption>
       </figure>
     </div>
