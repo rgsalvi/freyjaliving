@@ -29,6 +29,10 @@ export const team: Woman[] = [
     role: "Head of admin and operations",
     line: "She keeps the lights on.",
     drawing: "lamp",
+    photo: {
+      file: "pranjal.jpg",
+      alt: "Pranjal smiling at a table with her laptop, in a pink Freyja Living shirt",
+    },
   },
   {
     name: "Seema",
@@ -41,6 +45,10 @@ export const team: Woman[] = [
     role: "Guest relations",
     line: "Got a problem? She’ll solve it.",
     drawing: "thread",
+    photo: {
+      file: "queen.jpg",
+      alt: "Queen sitting at a white table, in black-framed glasses and a pink Freyja Living shirt",
+    },
   },
   {
     name: "Sandisha",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Closing } from "@/components/closing";
+import { Photo } from "@/components/photo";
 import { Portrait } from "@/components/portrait";
 import { partners, reviews, team, type Woman } from "@/content/women";
 
@@ -29,13 +30,21 @@ function Women({ women }: { women: Woman[] }) {
 export default function WomenOfFreyjaPage() {
   return (
     <>
-      <div className="page-intro wrap">
-        <h1>Women of Freyja</h1>
-        <p className="lead">
-          It takes good people to make a house feel like home. These are ours,
-          and we love them.
-        </p>
-      </div>
+      <section className="page-hero wrap">
+        <div>
+          <h1>Women of Freyja</h1>
+          <p className="lead">
+            It takes good people to make a house feel like home. These are ours,
+            and we love them.
+          </p>
+        </div>
+        <Photo
+          name="pranjalAndQueen"
+          ratio="5 / 4"
+          sizes="(min-width: 900px) 44vw, 100vw"
+          priority
+        />
+      </section>
 
       <section aria-labelledby="team">
         <h2 id="team" className="women-heading wrap">

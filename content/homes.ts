@@ -48,8 +48,13 @@ export type Home = {
   /** Shows the diagram of what is shared, which is drawn for the apartment. */
   hasStayMap: boolean;
   photo: PhotoName;
-  /** An upright picture, then two wide ones. All must show this home. */
-  gallery?: [PhotoName, PhotoName, PhotoName];
+  /**
+   * Three pictures (an upright one, then two wide ones) or four wide ones. All
+   * must show this home.
+   */
+  gallery?:
+    | [PhotoName, PhotoName, PhotoName]
+    | [PhotoName, PhotoName, PhotoName, PhotoName];
   neighbourhoodPhoto: PhotoName;
 };
 
@@ -141,8 +146,14 @@ export const marigold: Home = {
     },
   ],
   hasStayMap: true,
-  photo: "siolimRiver",
-  neighbourhoodPhoto: "anjunaBoats",
+  photo: "marigoldLivingRoom",
+  gallery: [
+    "marigoldBalcony",
+    "marigoldLivingRoomBalcony",
+    "marigoldKitchen",
+    "marigoldDining",
+  ],
+  neighbourhoodPhoto: "siolimRiver",
 };
 
 const groundFloorOpening: Opening = {
