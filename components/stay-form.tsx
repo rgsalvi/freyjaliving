@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import {
   findHome,
+  firstFloorOpening,
   homes,
   marigold,
   maxWomen,
@@ -281,7 +282,7 @@ export function StayForm({
               {maxWomen(home) < womenLabels.length && (
                 <p className="field-hint">
                   Five or more of you? Choose Enso Villa, which has room for ten
-                  from April 2027.
+                  from {firstFloorOpening.date}.
                 </p>
               )}
               <FieldError name="women" error={errors.women} />
@@ -303,7 +304,8 @@ export function StayForm({
                     />
                     <span className="stay-choice-name">{item.name}</span>
                     <span className="stay-choice-summary">
-                      {problem ?? `${item.summary} ${rateText(item)}, plus GST.`}
+                      {problem ??
+                        `${item.summary} ${rateText(item)}, plus GST.`}
                     </span>
                   </label>
                 );

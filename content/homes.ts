@@ -139,29 +139,30 @@ export const marigold: Home = {
   photo: "goanHouse",
 };
 
-const firstFloorOpening: Opening = {
-  date: "April 2027",
-  when: "in April 2027",
-  earliestArrival: "2027-04-01",
+const groundFloorOpening: Opening = {
+  date: "1 March 2027",
+  when: "on 1 March 2027",
+  earliestArrival: "2027-03-01",
+};
+
+/** The entire villa can be booked from this day too. */
+export const firstFloorOpening: Opening = {
+  date: "1 May 2027",
+  when: "on 1 May 2027",
+  earliestArrival: "2027-05-01",
 };
 
 export const ensoVilla: Home = {
   slug: "enso-villa",
   name: "Enso Villa",
   status: "opening-soon",
-  opening: {
-    date: "February 2027",
-    when: "in February 2027",
-    earliestArrival: "2027-02-01",
-  },
-  summary:
-    "A villa on two floors. The ground floor opens first, with two shared bedrooms for up to four women. The first floor follows in April 2027, with three more.",
-  intro:
-    "A villa on two floors, for up to four women at first and ten from April 2027, with a desk for every guest and a team looking after the details.",
+  opening: groundFloorOpening,
+  summary: `A villa on two floors. The ground floor opens first, with two shared bedrooms for up to four women. The first floor follows ${firstFloorOpening.when}, with three more.`,
+  intro: `A villa on two floors, for up to four women at first and ten from ${firstFloorOpening.date}, with a desk for every guest and a team looking after the details.`,
   spaces: [
     {
       name: "The ground floor",
-      detail: "Two bedrooms for up to four women, opening in February 2027.",
+      detail: `Two bedrooms for up to four women, opening ${groundFloorOpening.when}.`,
     },
     {
       name: "The ground-floor bathroom",
@@ -175,8 +176,7 @@ export const ensoVilla: Home = {
     },
     {
       name: "The first floor",
-      detail:
-        "Three more bedrooms, opening in April 2027. That makes room for ten women in all.",
+      detail: `Three more bedrooms, opening ${firstFloorOpening.when}. That makes room for ten women in all.`,
     },
     {
       name: "The first-floor bathroom",
@@ -261,8 +261,7 @@ export const ensoVilla: Home = {
     {
       type: "first-floor",
       name: "The first floor",
-      summary:
-        "All three bedrooms and their bathroom, for up to six women. From April 2027.",
+      summary: `All three bedrooms and their bathroom, for up to six women. From ${firstFloorOpening.date}.`,
       detail: "Nobody else stays on this floor while you are there.",
       maxGuests: 6,
       tooMany: "The first floor sleeps six.",
@@ -275,8 +274,7 @@ export const ensoVilla: Home = {
     {
       type: "whole",
       name: "The entire villa",
-      summary:
-        "Both floors and all five bedrooms, for up to ten women. From April 2027.",
+      summary: `Both floors and all five bedrooms, for up to ten women. From ${firstFloorOpening.date}.`,
       detail: "Nobody else stays in the villa while you are there.",
       maxGuests: 10,
       tooMany: "Enso Villa sleeps ten.",

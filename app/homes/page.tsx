@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Closing } from "@/components/closing";
 import { Photo } from "@/components/photo";
-import { homes, lowestRate, rupees } from "@/content/homes";
+import {
+  ensoVilla,
+  homes,
+  lowestRate,
+  marigold,
+  rupees,
+} from "@/content/homes";
 
 export const metadata: Metadata = {
   title: "Our Homes",
-  description:
-    "Two women-only workcation homes by Freyja Living in Siolim, Goa: Marigold, an apartment opening on 15 January 2027, and Enso Villa, opening from February 2027.",
+  description: `Two women-only workcation homes by Freyja Living in Siolim, Goa: Marigold, an apartment opening ${marigold.opening.when}, and Enso Villa, opening ${ensoVilla.opening.when}.`,
   alternates: { canonical: "/homes" },
 };
 
@@ -17,9 +22,9 @@ export default function HomesPage() {
       <section className="page-intro wrap">
         <h1>Two homes in Siolim.</h1>
         <p className="lead">
-          Marigold, an apartment, opens first. Enso Villa follows. The
-          same breakfast and the same team behind both, with ample parking for
-          bikes and a car.
+          Marigold, an apartment, opens first. Enso Villa follows. The same
+          breakfast and the same team behind both, with ample parking for bikes
+          and a car.
         </p>
       </section>
       <section className="wrap home-cards">
