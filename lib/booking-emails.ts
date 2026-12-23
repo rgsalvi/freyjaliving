@@ -218,7 +218,7 @@ export async function emailConfirmation(booking: Booking) {
         : []),
       {
         type: "text",
-        text: `Your stay at ${home} is booked, and we look forward to welcoming you. There’ll be a place for you to work, breakfast every morning, and good company when you want it.`,
+        text: `Your stay at ${home} is booked, and we look forward to welcoming you. There’ll be a dedicated work area, breakfast every morning, and good company when you want it.`,
       },
       stay(
         booking,

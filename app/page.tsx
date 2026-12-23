@@ -94,11 +94,10 @@ export default function HomePage() {
           </div>
           <dl className="ruled-list">
             <div>
-              <dt>A proper place to work</dt>
+              <dt>Dedicated work areas</dt>
               <dd>
-                A desk or a seat at the table for every guest, depending on the
-                home and the room, so you never have to work from your bed.
-                Every place has a charging dock and a good lamp.
+                Space set up for work in every home, with charging docks and
+                good lamps, so you never have to work from your bed.
               </dd>
             </div>
             <div>
