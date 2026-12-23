@@ -75,6 +75,35 @@ describe("booking emails", () => {
     expect(text).not.toMatch(/<[a-z]/);
   });
 
+  it("says in every email that a test is a test", async () => {
+    await emailConfirmation(booking);
+    await emailTeam(booking);
+    await announceCancellation(booking);
+    for (const { subject, html, text } of sent) {
+      expect(subject).toMatch(/^Test: /);
+      for (const version of [html, text]) {
+        expect(version).toContain("Nothing was charged and no stay is reserved.");
+      }
+    }
+  });
+
+  it("says nothing about tests once payments are live", async () => {
+    vi.stubEnv("RAZORPAY_KEY_ID", "rzp_live_x");
+    vi.stubEnv("RAZORPAY_KEY_SECRET", "secret");
+    await emailConfirmation(booking);
+    await emailTeam(booking);
+    for (const { subject, html, text } of sent) {
+      expect(subject + html + text).not.toMatch(/\btest\b/i);
+      expect(text).toContain("Paid: ₹12,345");
+    }
+  });
+
+  it("leaves out a name that an email app could turn into a link", async () => {
+    await emailConfirmation({ ...booking, name: "win.example.com now" });
+    expect(sent[0].text).toContain("We’ll have the kettle on.");
+    expect(sent[0].html).not.toContain("example.com");
+  });
+
   it("doesn't offer refund dates that have passed", async () => {
     await emailConfirmation({ ...booking, arrival: addDays(todayInIndia(), 5) });
     expect(sent[0].text).not.toContain("full refund");

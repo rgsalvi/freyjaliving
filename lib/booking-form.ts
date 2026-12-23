@@ -71,7 +71,7 @@ export function readBooking(
     errors.womenOnly = "Confirm that everyone in your group is a woman.";
   }
   if (form.get("terms") !== "yes") {
-    errors.terms = "Please read and agree to these before you pay.";
+    errors.terms = "Please tick this to go on.";
   }
 
   if (Object.keys(errors).length || !space) return { ok: false, errors };

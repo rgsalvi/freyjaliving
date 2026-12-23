@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { enquiryPath } from "@/content/site";
 import { homes } from "@/content/homes";
 import { siteUrl } from "@/lib/site-url";
 
@@ -11,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/living-with-us",
     "/faq",
     "/book",
+    ...(enquiryPath === "/book" ? [] : [enquiryPath]),
     "/contact",
     "/cancellation-and-house-rules",
     "/privacy",

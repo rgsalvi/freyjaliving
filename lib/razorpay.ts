@@ -17,11 +17,10 @@ function keys() {
 export const isRazorpayReady = () => keys() !== null;
 
 /**
- * On a preview without Razorpay keys, a marked practice step stands in for the
- * payment. The live site is never a preview, so it can't be booked this way.
+ * Without Razorpay keys, a marked practice step stands in for the payment. These
+ * bookings are always tests, kept apart from real ones.
  */
-export const isPractice = () =>
-  process.env.VERCEL_ENV === "preview" && !isRazorpayReady();
+export const isPractice = () => !isRazorpayReady();
 
 /** Test keys never move real money. */
 export const isTestMode = () => !keys()?.id.startsWith("rzp_live_");

@@ -44,7 +44,7 @@ export default function HomePage() {
           </div>
           <p className="hero-status">
             Women-only workcation stays. Take a bed, a room or a whole home.
-            {site.status === "opening-soon" &&
+            {(site.status === "opening-soon" || site.status === "testing") &&
               ` We open ${marigold.opening.when}.`}
           </p>
         </div>

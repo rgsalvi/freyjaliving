@@ -127,6 +127,37 @@ describe.skipIf(!url)("bookings in the database", () => {
     await expect(held("marigold-standard-room")).rejects.toThrow("taken");
   });
 
+  it("stops a test booking from blocking its dates after a day", async () => {
+    const whole = await held("marigold-whole");
+    await settle(paymentFor(whole));
+    await expect(held("marigold-bed")).rejects.toThrow("taken");
+    const sql = await database();
+    await sql`
+      update ${sql(tables().bookings)}
+      set paid_at = now() - interval '25 hours' where id = ${whole.id}`;
+    await expect(held("marigold-whole")).resolves.toMatchObject({
+      status: "hold",
+    });
+    expect((await findBooking(whole.token)).status).toBe("confirmed");
+  });
+
+  it("limits test bookings, for each visitor and for everyone", async () => {
+    const addTests = async (total: number, visitor: string) => {
+      const sql = await database();
+      await sql`
+        insert into ${sql(tables().bookings)}
+          (reference, token, status, place, beds, arrival, departure, visitor, payment_id, paid_at)
+        select ${visitor} || n, ${visitor} || n, 'cancelled', 'x', '{}',
+          ${arrival}, ${departure}, ${visitor}, ${visitor} || n, now()
+        from generate_series(1, ${total}::int) as n`;
+    };
+    await addTests(15, "keen");
+    await expect(held("marigold-bed", "keen")).rejects.toThrow("enough-tests");
+    await held("marigold-bed", "someone-else");
+    await addTests(25, "others");
+    await expect(held("marigold-bed", "new")).rejects.toThrow("enough-tests");
+  });
+
   it("never lets the database hold one bed twice", async () => {
     const booking = await held("marigold-bed");
     const sql = await database();

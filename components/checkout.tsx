@@ -129,17 +129,31 @@ export function CheckoutPanel({
         </>
       ) : (
         <>
-          <h2>Your space is held while you pay.</h2>
-          <p suppressHydrationWarning>
-            We’re keeping it for you until {until}. Your booking is confirmed
-            once your payment goes through.
-          </p>
-          {checkout.isTest && (
-            <p className="test-note">
-              {checkout.isPractice
-                ? "This is a practice step. On the live site, Razorpay’s payment window opens here. No money will move."
-                : "This is a test. Use Razorpay’s test cards. No money will move."}
-            </p>
+          {checkout.isPractice ? (
+            <>
+              <h2>This is where you’d pay.</h2>
+              <p>
+                In a real booking, we’d hold your space while Razorpay takes
+                your payment.
+              </p>
+              <p className="test-note">
+                This is a test. Nothing is charged and no stay is reserved.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2>Your space is held while you pay.</h2>
+              <p suppressHydrationWarning>
+                We’re keeping it for you until {until}. Your booking is
+                confirmed once your payment goes through.
+              </p>
+              {checkout.isTest && (
+                <p className="test-note">
+                  This is a test. Use Razorpay’s test cards. Nothing is charged
+                  and no stay is reserved.
+                </p>
+              )}
+            </>
           )}
           {state === "unavailable" && (
             <p className="field-error" role="alert">

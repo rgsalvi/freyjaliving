@@ -53,6 +53,21 @@ export default function PrivacyPage() {
           </p>
         </>
       )}
+      {site.status === "testing" && (
+        <>
+          <h2>When you try a test booking</h2>
+          <p>
+            We keep the name, email address, phone number, dates, space and
+            message you enter, and email you a sample confirmation. We use them
+            to test booking, and we may get in touch about the dates you
+            picked. We don’t ask for any payment details.
+          </p>
+          <p>
+            One cookie remembers the space you chose while you finish. It lasts{" "}
+            {holdMinutes} minutes.
+          </p>
+        </>
+      )}
       <h2>Cookies and tracking</h2>
       <p>
         This website doesn’t set advertising or analytics cookies. Our hosting
