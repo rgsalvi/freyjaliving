@@ -34,7 +34,7 @@ describe("the gift form", () => {
       expect(readGift(form({ instagram, booking: " fl-abc234 " }))).toEqual({
         ok: true,
         reference: "FL-ABC234",
-        pick: { name: "Asha", instagram: "asha.rao", gift: first },
+        pick: { name: "Asha", instagram: "asha.rao", gift: first, detail: null },
       });
     },
   );
@@ -50,6 +50,18 @@ describe("the gift form", () => {
       "name",
     ]);
   });
+
+  it("asks for her phone model with a phone case, and only then", () => {
+    const phoneCase = gifts.find(({ question }) => question)!.name;
+    const missing = readGift(form({ gift: phoneCase }));
+    expect(missing.ok || Object.keys(missing.errors)).toEqual(["detail"]);
+    expect(readGift(form({ gift: phoneCase, detail: " Pixel  9 " }))).toMatchObject({
+      pick: { gift: phoneCase, detail: "Pixel 9" },
+    });
+    expect(readGift(form({ detail: "Pixel 9" }))).toMatchObject({
+      pick: { gift: first, detail: null },
+    });
+  });
 });
 
 describe.skipIf(!url)("picking gifts", () => {
@@ -64,6 +76,7 @@ describe.skipIf(!url)("picking gifts", () => {
     name: instagram,
     instagram,
     gift,
+    detail: null as string | null,
   });
 
   beforeEach(async () => {
@@ -103,6 +116,16 @@ describe.skipIf(!url)("picking gifts", () => {
     ]);
     expect((await giftsFor([booking])).get(booking.id)).toMatchObject([
       { instagram: "asha", gift: first },
+    ]);
+  });
+
+  it("lets her correct her phone model", async () => {
+    const booking = await book();
+    for (const detail of ["Pixel 8", "Pixel 9"]) {
+      await pickGift(booking.reference, { ...pick("asha"), detail });
+    }
+    expect((await giftsFor([booking])).get(booking.id)).toMatchObject([
+      { detail: "Pixel 9" },
     ]);
   });
 

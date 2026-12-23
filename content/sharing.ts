@@ -1,6 +1,12 @@
 import { site } from "./site";
 
-export type Gift = { name: string; note: string; isOffered: boolean };
+export type Gift = {
+  name: string;
+  note: string;
+  isOffered: boolean;
+  /** Something we need to know to get this gift ready. */
+  question?: { label: string; hint: string; missing: string };
+};
 
 /**
  * What a guest can choose from when she shares that she's coming. The menu shows
@@ -23,6 +29,16 @@ const allGifts: Gift[] = [
     name: "Fresh tarts",
     note: "From the woman who bakes our morning tarts, with your name on the box.",
     isOffered: true,
+  },
+  {
+    name: "A postcard from Goa, for your phone",
+    note: "A beautiful case with a little of Goa on it, picked to fit your phone. Long after you’ve unpacked, Goa is still in your hand.",
+    isOffered: true,
+    question: {
+      label: "Which phone do you have?",
+      hint: "The exact model, such as iPhone 17 Pro or Galaxy S25. If we can’t find a case for it, you can pick another gift.",
+      missing: "Tell us which phone you have, so that the case fits.",
+    },
   },
 ];
 

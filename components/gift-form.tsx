@@ -24,6 +24,8 @@ export function GiftForm({ booking = "" }: { booking?: string }) {
     { status: "idle" },
   );
   const [isChanging, setIsChanging] = useState(false);
+  const [chosen, setChosen] = useState("");
+  const question = gifts.find(({ name }) => name === chosen)?.question;
   const form = useRef<HTMLFormElement>(null);
   const outcome = useRef<HTMLDivElement>(null);
   const errors = state.status === "invalid" ? state.errors : {};
@@ -82,6 +84,8 @@ export function GiftForm({ booking = "" }: { booking?: string }) {
                 type="radio"
                 name="gift"
                 value={name}
+                checked={chosen === name}
+                onChange={() => setChosen(name)}
                 aria-describedby={errors.gift ? "gift-error" : undefined}
               />
               <span className="stay-choice-name">{name}</span>
@@ -92,6 +96,18 @@ export function GiftForm({ booking = "" }: { booking?: string }) {
         </fieldset>
         {isBookingOpen && (
           <>
+            {question && (
+              <Field
+                name="detail"
+                label={question.label}
+                hint={question.hint}
+                error={errors.detail}
+              >
+                {(props) => (
+                  <input {...props} autoComplete="off" maxLength={80} />
+                )}
+              </Field>
+            )}
             <div className="field-pair">
               <Field name="name" label="Your name" error={errors.name}>
                 {(props) => (

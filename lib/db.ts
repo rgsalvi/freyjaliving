@@ -124,4 +124,5 @@ async function createTables(sql: Transaction) {
       picks integer not null default 1,
       primary key (booking_id, instagram)
     )`;
+  await sql`alter table ${sql(gifts)} add column if not exists detail text`;
 }

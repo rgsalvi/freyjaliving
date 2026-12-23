@@ -297,8 +297,8 @@ export async function emailTeam(booking: Booking) {
 /** Tells the team which welcome gift a guest picked. */
 export const announceGift = (booking: Booking, pick: GiftPick) =>
   sendAll(booking.reference, [
-    toManager(booking, `${pick.gift} for ${pick.name}, ${booking.reference}`, {
-      preview: `${pick.name} (@${pick.instagram}) picked a welcome gift.`,
+    toManager(booking, `${pick.name} picked a gift, ${booking.reference}`, {
+      preview: `${pick.gift}. Look for her post from @${pick.instagram}.`,
       title: "A guest picked her welcome gift.",
       before: [
         ...(isTestMode()
@@ -312,7 +312,7 @@ export const announceGift = (booking: Booking, pick: GiftPick) =>
         {
           type: "rows",
           rows: [
-            ["Gift", pick.gift],
+            ["Gift", pick.detail ? `${pick.gift} (${pick.detail})` : pick.gift],
             ["For", pick.name],
             ["Instagram", `@${pick.instagram}`],
           ],

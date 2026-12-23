@@ -52,7 +52,7 @@ Booking emails are written in `lib/booking-emails.ts` and drawn by `lib/email-de
 
 The confirmation email links to `/coming-to-freyja`, where a guest can share a ready-made post. Instagram doesn't let a link open the app with a picture and caption filled in, so the page helps her copy one and share the other. The caption is in `content/sharing.ts`. While booking is a test, the page and the picture are marked as a preview and can't be shared.
 
-Each woman who shares picks a welcome gift from the menu, which is also in `content/sharing.ts`: add a gift to the list, or set its `isOffered` to `false` to take it off. There's one gift for each woman on the booking. Freyja gets an email about each one, and they're listed with the booking on `/manage`. During the test guests can try picking one, but it earns nothing.
+Each woman who shares picks a welcome gift from the menu, which is also in `content/sharing.ts`: add a gift to the list, or set its `isOffered` to `false` to take it off. A gift can also have a `question`, such as which phone she has. There's one gift for each woman on the booking. Freyja gets an email about each one, and they're listed with the booking on `/manage`. During the test guests can try picking one, but it earns nothing.
 
 ### Setting it up
 

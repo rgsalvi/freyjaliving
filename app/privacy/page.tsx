@@ -75,6 +75,7 @@ export default function PrivacyPage() {
           <p>
             We keep your name, your Instagram name and the gift you picked with
             the booking, so that we can find your post and have the gift ready.
+            If you pick a phone case, we also keep your phone’s model.
           </p>
         </>
       )}
