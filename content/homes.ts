@@ -92,7 +92,7 @@ export const marigold: Home = {
     {
       name: "A place to work for each of you",
       detail:
-        "The master bedroom has two desks. If you’re in the other bedroom, you work at our dining table, with plenty of room for two. The Wi-Fi is fast, and it keeps working in a power cut, as do the sockets.",
+        "The master bedroom has two desks. If you’re in the other bedroom, you work at our dining table, with plenty of room for two. Either way, you’ll have a charging dock and a good lamp. The Wi-Fi and sockets keep working in a power cut.",
     },
     {
       name: "A living room and serviced kitchen",
@@ -213,7 +213,7 @@ export const ensoVilla: Home = {
     {
       name: "A desk of your own",
       detail:
-        "One for each woman, with Wi-Fi and sockets that keep working in a power cut.",
+        "One for each woman, with a charging dock and a good lamp. The Wi-Fi and sockets keep working in a power cut.",
     },
     {
       name: "Ample parking",
