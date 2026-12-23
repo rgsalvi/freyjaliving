@@ -51,7 +51,7 @@ export default function HomePage() {
           </p>
         </div>
         <Photo
-          name="workingAtHome"
+          name="callByTheWindow"
           shape="sweep-left"
           sizes="(min-width: 900px) 54vw, 100vw"
           className="hero-photo"
