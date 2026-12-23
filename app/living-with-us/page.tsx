@@ -149,7 +149,7 @@ export default function LivingPage() {
               Coming on your own wheels? Both homes have ample parking for bikes
               and a car.
             </p>
-            <Link href="/faq#inclusions" className="text-link">
+            <Link href="/faq#getting-around" className="text-link">
               More about getting around
             </Link>
           </div>

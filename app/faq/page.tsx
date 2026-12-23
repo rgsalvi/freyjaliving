@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Closing } from "@/components/closing";
+import { OpenAnswer } from "@/components/open-answer";
 import { faqGroups } from "@/content/faqs";
 
 export const metadata: Metadata = {
@@ -30,7 +31,7 @@ export default function FaqPage() {
             <h2>{group.title}</h2>
             <div>
               {group.faqs.map((faq) => (
-                <details key={faq.question}>
+                <details key={faq.question} id={faq.id}>
                   <summary>
                     <h3>{faq.question}</h3>
                   </summary>
@@ -43,6 +44,7 @@ export default function FaqPage() {
           </section>
         ))}
       </div>
+      <OpenAnswer />
       <Closing />
     </>
   );
