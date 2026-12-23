@@ -157,16 +157,22 @@ describe("booking form", () => {
     womenOnly: "yes",
     terms: "yes",
   };
-  const errors = (changes: Record<string, string>) => {
+  const errors = (changes: Record<string, string>, isTest = false) => {
     const form = new FormData();
     for (const [name, value] of Object.entries({ ...good, ...changes })) {
       form.set(name, value);
     }
-    const result = readBooking(form, "2027-02-01");
+    const result = readBooking(form, "2027-02-01", isTest);
     return result.ok ? [] : Object.keys(result.errors);
   };
 
   it("accepts a complete booking", () => expect(errors({})).toEqual([]));
+
+  it("asks for both the terms and the test to be ticked in a test", () => {
+    expect(errors({ test: "yes" }, true)).toEqual([]);
+    expect(errors({}, true)).toEqual(["test"]);
+    expect(errors({ test: "yes", terms: "" }, true)).toEqual(["terms"]);
+  });
 
   it.each([
     [{ women: "2" }, "space"],
