@@ -48,6 +48,10 @@ Anyone can try booking on the live site. To switch the test off, set `NEXT_PUBLI
 
 Booking emails are written in `lib/booking-emails.ts` and drawn by `lib/email-design.ts`. Their pictures are in `email-images/` and travel inside each email.
 
+### Sharing on Instagram
+
+The confirmation email links to `/coming-to-freyja`, where a guest can share a ready-made post. Instagram doesn't let a link open the app with a picture and caption filled in, so the page helps her copy one and share the other. The caption and the welcome gift are in `content/sharing.ts`. While booking is a test, the page and the picture are marked as a preview and can't be shared.
+
 ### Setting it up
 
 Do this first with Razorpay's test keys and only for Vercel's **Preview** environment.

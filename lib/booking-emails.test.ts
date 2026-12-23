@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { spaces } from "@/content/booking";
+import { caption } from "@/content/sharing";
 import {
   announceCancellation,
   announceLatePayment,
@@ -95,6 +96,31 @@ describe("booking emails", () => {
     for (const { subject, html, text } of sent) {
       expect(subject + html + text).not.toMatch(/\btest\b/i);
       expect(text).toContain("Paid: ₹12,345");
+    }
+  });
+
+  it("offers the gift only for a real stay, and never says when or where", async () => {
+    await emailConfirmation(booking);
+    expect(sent[0].text).toContain("A preview: once booking opens");
+    expect(sent[0].text).not.toContain("waiting for you");
+    vi.stubEnv("RAZORPAY_KEY_ID", "rzp_live_x");
+    vi.stubEnv("RAZORPAY_KEY_SECRET", "secret");
+    await emailConfirmation(booking);
+    expect(sent[1].text).toContain("a little welcome gift waiting for you");
+    expect(sent[1].html).toContain('/coming-to-freyja"');
+    expect(caption).toContain("@freyjaliving");
+    expect(caption).not.toMatch(/marigold|enso|siolim|\d/i);
+  });
+
+  it("gives guests buttons to reach us about their booking", async () => {
+    await emailConfirmation(booking);
+    await announceMove(booking);
+    await announceCancellation(booking);
+    for (const { html } of sent) {
+      expect(html).toMatch(/href="https:\/\/wa\.me\/\d+\?text=[^"]*FL-TEST12/);
+      expect(html).toMatch(/href="tel:\+\d+"/);
+      expect(html).toMatch(/href="mailto:[^"]*Booking%20FL-TEST12"/);
+      expect(html).toContain('href="https://www.instagram.com/freyjaliving/"');
     }
   });
 

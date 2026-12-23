@@ -1756,6 +1756,62 @@ li:nth-child(4n + 3) > .portrait {
   color: var(--wine);
 }
 
+.button:disabled {
+  background: var(--ink-soft);
+  color: var(--ivory);
+  cursor: not-allowed;
+}
+
+.share {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.share-picture {
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.share-steps {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share-steps h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.75rem;
+}
+
+.share-steps p {
+  margin-bottom: 1.25rem;
+}
+
+.share-steps p:last-child,
+.share-steps p:empty {
+  margin-bottom: 0;
+}
+
+.share-caption {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1.75rem 1.75rem 1.75rem 0.375rem;
+  background: var(--blush);
+  white-space: pre-line;
+}
+
+@media (min-width: 900px) {
+  .share {
+    grid-template-columns: 26rem 1fr;
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+}
+
 .test-note {
   padding: 0.75rem 1.25rem;
   border-radius: 0.5rem;
