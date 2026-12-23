@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Petrona } from "next/font/google";
-import { ViewTransition } from "react";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { MobileCta } from "@/components/mobile-cta";
@@ -44,11 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SweepShapes />
         <Header />
-        <ViewTransition>
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
-        </ViewTransition>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
         <MobileCta />
       </body>
