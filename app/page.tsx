@@ -15,6 +15,7 @@ const organisation = {
   name: site.name,
   url: siteUrl,
   logo: `${siteUrl}/brand/lockup.png`,
+  ...(site.contact.instagram && { sameAs: [site.contact.instagram] }),
 };
 
 export default function HomePage() {
