@@ -98,7 +98,7 @@ describe.skipIf(!url)("bookings in the database", () => {
     orderPayments = [];
     isRefundBroken = false;
     const sql = await database();
-    await sql`truncate ${sql(tables().bookings)}, ${sql(tables().bedNights)}`;
+    await sql`truncate ${sql(tables().bookings)}, ${sql(tables().bedNights)}, ${sql(tables().gifts)}`;
   });
 
   afterAll(async () => (await database()).end());

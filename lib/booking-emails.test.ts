@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { spaces } from "@/content/booking";
-import { caption } from "@/content/sharing";
+import { caption, gifts } from "@/content/sharing";
 import {
   announceCancellation,
+  announceGift,
   announceLatePayment,
   announceMove,
   emailConfirmation,
@@ -102,14 +103,24 @@ describe("booking emails", () => {
   it("offers the gift only for a real stay, and never says when or where", async () => {
     await emailConfirmation(booking);
     expect(sent[0].text).toContain("A preview: once booking opens");
-    expect(sent[0].text).not.toContain("waiting for you");
+    expect(sent[0].text).toContain("Test bookings don’t earn one.");
     vi.stubEnv("RAZORPAY_KEY_ID", "rzp_live_x");
     vi.stubEnv("RAZORPAY_KEY_SECRET", "secret");
     await emailConfirmation(booking);
-    expect(sent[1].text).toContain("a little welcome gift waiting for you");
-    expect(sent[1].html).toContain('/coming-to-freyja"');
+    expect(sent[1].text).toContain("then pick a welcome gift from us");
+    for (const { name } of gifts) expect(sent[1].html).toContain(name);
+    expect(sent[1].html).toContain('/coming-to-freyja?booking=FL-TEST12"');
     expect(caption).toContain("@freyjaliving");
     expect(caption).not.toMatch(/marigold|enso|siolim|\d/i);
+  });
+
+  it("tells the team which gift a guest picked", async () => {
+    const pick = { name: "Meera", instagram: "meera.w", gift: "A surf lesson" };
+    await announceGift(booking, pick);
+    expect(sent[0].subject).toBe("Test: A surf lesson for Meera, FL-TEST12");
+    expect(sent[0].text).toContain("Instagram: @meera.w");
+    expect(sent[0].text).toContain("no gift to give");
+    expect(sent[0].html).toContain('href="https://www.instagram.com/meera.w/"');
   });
 
   it("gives guests buttons to reach us about their booking", async () => {

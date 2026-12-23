@@ -13,6 +13,7 @@ import {
 } from "@/lib/booking-emails";
 import { listBookings, type Booking } from "@/lib/bookings";
 import { addDays, nightsBetween, parseDate } from "@/lib/enquiry";
+import { giftsFor, type GiftPick } from "@/lib/gifts";
 import { requireManager } from "@/lib/manager";
 import { isRazorpayReady, isTestMode } from "@/lib/razorpay";
 import { formatDate, money, refundPercent, todayInIndia } from "@/lib/stays";
@@ -57,6 +58,7 @@ async function Bookings({
   const upcoming = current.filter(
     ({ status, departure }) => status !== "hold" && departure > today,
   );
+  const gifts = await giftsFor(upcoming);
 
   return (
     <>
@@ -81,7 +83,12 @@ async function Bookings({
         {upcoming.length ? (
           <ul className="manage-list">
             {upcoming.map((booking) => (
-              <BookingItem key={booking.id} booking={booking} today={today} />
+              <BookingItem
+                key={booking.id}
+                booking={booking}
+                gifts={gifts.get(booking.id)}
+                today={today}
+              />
             ))}
           </ul>
         ) : (
@@ -231,7 +238,15 @@ function bedCells(bed: string, bookings: Booking[], start: string, end: string) 
   return cells;
 }
 
-function BookingItem({ booking, today }: { booking: Booking; today: string }) {
+function BookingItem({
+  booking,
+  gifts = [],
+  today,
+}: {
+  booking: Booking;
+  gifts?: GiftPick[];
+  today: string;
+}) {
   const { id, name, email, phone, message, arrival, departure, total } =
     booking;
   const isBlock = booking.status === "blocked";
@@ -261,6 +276,20 @@ function BookingItem({ booking, today }: { booking: Booking; today: string }) {
           </p>
         )}
         {message && <p className="manage-message">{message}</p>}
+        {gifts.length > 0 && (
+          <p>
+            Welcome gifts
+            {gifts.map(({ name, instagram, gift }) => (
+              <span key={instagram} className="manage-gift">
+                {gift}, for {name} (
+                <a href={`https://www.instagram.com/${instagram}/`}>
+                  @{instagram}
+                </a>
+                )
+              </span>
+            ))}
+          </p>
+        )}
         {email && !booking.emailed_at && (
           <p className="field-error">
             Her confirmation email hasn’t been sent. You can send it again under

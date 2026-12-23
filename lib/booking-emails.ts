@@ -1,12 +1,13 @@
 import { findSpace } from "@/content/booking";
 import { checkIn, checkOut } from "@/content/policies";
-import { instagramName, sharingPath, welcomeGift } from "@/content/sharing";
+import { gifts, hasGifts, instagramName, sharingPath } from "@/content/sharing";
 import { site } from "@/content/site";
 import { markEmailed, type Booking } from "./bookings";
 import { sendEmail } from "./email";
 import { render, type Design, type Part } from "./email-design";
 import { nightsBetween } from "./enquiry";
 import { isTestMode } from "./razorpay";
+import type { GiftPick } from "./gifts";
 import { deploymentUrl } from "./site-url";
 import { formatDate, money, refundDates, todayInIndia } from "./stays";
 
@@ -179,18 +180,21 @@ function refundPromise(booking: Booking) {
 }
 
 /** The gift is only promised to guests who really are coming. */
-const share = (): Part[] =>
+const share = ({ reference }: Booking): Part[] =>
   instagramName
     ? [
         {
           type: "share",
           title: "Tell your people you’re coming",
           text: isTestMode()
-            ? `A preview: once booking opens, guests who share this post and tag ${instagramName}${welcomeGift ? ` will get ${welcomeGift}` : " can use it on Instagram"}.`
-            : `We’ve made you a post for Instagram. Share it and tag ${instagramName}${welcomeGift ? `, and we’ll have ${welcomeGift} waiting for you` : ""}.`,
+            ? `A preview: once booking opens, guests who share this post and tag ${instagramName} can${hasGifts ? " pick a welcome gift" : " use it on Instagram"}.${hasGifts ? " Test bookings don’t earn one." : ""}`
+            : `We’ve made you a post for Instagram. Share it and tag ${instagramName}${hasGifts ? ", then pick a welcome gift from us. Each woman in your group who shares it picks her own" : ""}.`,
+          gifts,
           link: {
-            label: isTestMode() ? "See the post" : "Get your post",
-            href: `${deploymentUrl}${sharingPath}`,
+            label: isTestMode()
+              ? `See the post${hasGifts ? " and gifts" : ""}`
+              : `Get your post${hasGifts ? " and gift" : ""}`,
+            href: `${deploymentUrl}${sharingPath}?booking=${reference}`,
           },
           isPreview: isTestMode(),
         },
@@ -250,7 +254,7 @@ export async function emailConfirmation(booking: Booking) {
           { title: "If your plans change", text: refundPromise(booking) },
         ],
       },
-      ...share(),
+      ...share(booking),
     ],
   });
   await markEmailed(booking.id, "emailed_at");
@@ -289,6 +293,42 @@ export async function emailTeam(booking: Booking) {
   );
   await markEmailed(booking.id, "team_emailed_at");
 }
+
+/** Tells the team which welcome gift a guest picked. */
+export const announceGift = (booking: Booking, pick: GiftPick) =>
+  sendAll(booking.reference, [
+    toManager(booking, `${pick.gift} for ${pick.name}, ${booking.reference}`, {
+      preview: `${pick.name} (@${pick.instagram}) picked a welcome gift.`,
+      title: "A guest picked her welcome gift.",
+      before: [
+        ...(isTestMode()
+          ? [
+              {
+                type: "text",
+                text: "This came from a test booking, so there’s no gift to give.",
+              } as const,
+            ]
+          : []),
+        {
+          type: "rows",
+          rows: [
+            ["Gift", pick.gift],
+            ["For", pick.name],
+            ["Instagram", `@${pick.instagram}`],
+          ],
+        },
+        {
+          type: "actions",
+          links: [
+            {
+              label: "Look for her post",
+              href: `https://www.instagram.com/${pick.instagram}/`,
+            },
+          ],
+        },
+      ],
+    }),
+  ]);
 
 export const announceBooking = (booking: Booking) =>
   sendAll(booking.reference, [

@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   caption,
-  instagramName,
+  hasGifts,
   isSharingOpen,
   post,
-  welcomeGift,
 } from "@/content/sharing";
 
 const fileName = "next-stop-freyja.jpg";
@@ -37,7 +36,8 @@ function useShareablePicture() {
   return files;
 }
 
-export function SharePost() {
+/** `children` is the form for picking a gift, if there are any. */
+export function SharePost({ children }: { children?: ReactNode }) {
   const files = useShareablePicture();
   const [copied, setCopied] = useState<"yes" | "failed">();
 
@@ -75,7 +75,7 @@ export function SharePost() {
             ? "Choose Instagram, then paste your caption."
             : "Save it, add it to a new post on Instagram, then paste your caption."}{" "}
           Change the words if you like, and keep the tag so that we see it.
-          {welcomeGift &&
+          {hasGifts &&
             " Please keep #freegift too, because the gift is a thank-you for sharing."}
         </p>
         {!isSharingOpen ? (
@@ -102,6 +102,16 @@ export function SharePost() {
           </a>
         )}
       </li>
+      {children && (
+        <li id="gift">
+          <h2>Pick your gift</h2>
+          <p>
+            One for each woman who shares. If friends are staying with you, send
+            them this page so that they can pick their own.
+          </p>
+          {children}
+        </li>
+      )}
       <li>
         <h2>Keep the details to yourself</h2>
         <p>
@@ -110,7 +120,7 @@ export function SharePost() {
         </p>
         <p>
           If your account is private, we won’t see your tag. Show us the post
-          when you arrive{instagramName && welcomeGift && ", and the gift is yours"}.
+          when you arrive{hasGifts && ", and the gift is yours"}.
         </p>
       </li>
     </ol>
