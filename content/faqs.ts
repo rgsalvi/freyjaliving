@@ -61,7 +61,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What are the bathrooms like?",
         answer: [
-          "Marigold has two bathrooms, and one of them is attached to the master bedroom. The standard bedroom doesn’t have its own. If that matters to you, tell us when you get in touch.",
+          "Marigold has two bathrooms. One is attached to the master bedroom, and the other is just across from the standard bedroom’s door. If that matters to you, tell us when you get in touch.",
           "The ground floor of Enso Villa has one large bathroom, shared by up to four women and not attached to a bedroom. It has two WCs and two rain showers, each separately enclosed with a lock, and four vanities, so every guest has a mirror and a basin of her own.",
           "The first floor also has one large bathroom, shared by up to six women. It has two WCs, two showers and four vanity stations, so the vanities are shared when the floor is full.",
         ],

@@ -85,11 +85,12 @@ export const marigold: Home = {
     {
       name: "The standard bedroom",
       detail:
-        "A calm room to sleep in, with two twin beds. It has no bathroom, balcony or desk of its own, so the two of you get first call on the work table.",
+        "A calm room to sleep in, with two twin beds. There’s a bathroom just across from the bedroom door, a balcony for everyone off the living room, and first call on the work table for the two of you.",
     },
     {
       name: "Two bathrooms",
-      detail: "One of them is attached to the master bedroom.",
+      detail:
+        "One is attached to the master bedroom. The other is just across from the standard bedroom’s door.",
     },
     {
       name: "Ample parking",
@@ -113,7 +114,7 @@ export const marigold: Home = {
       name: "A bed",
       summary: "Your own twin bed, in a room you share with one other woman.",
       detail:
-        "Good if you are travelling alone and comfortable sharing a bedroom. In the master bedroom, you have a desk. In the standard bedroom, you have first call on the work table instead. Everyone shares the kitchen and living room.",
+        "Good if you are travelling alone and comfortable sharing a bedroom. In the master bedroom, you have a desk. In the standard bedroom, you have first call on the work table instead, and a bathroom just across from your door. Everyone shares the kitchen and living room.",
       maxGuests: 1,
       tooMany:
         "A bed is for one woman. Choose a room or the whole apartment instead.",
@@ -121,7 +122,7 @@ export const marigold: Home = {
         {
           label: "Twin bed, standard bedroom",
           where: "in the standard bedroom",
-          note: "Our best-value stay: a calm room to sleep in, shared with one other woman, and first call on the long work table in the living area, which opens onto a balcony for everyone. The room has no bathroom, balcony or desk of its own, so you use the second bathroom.",
+          note: "Our best-value stay: a calm room to sleep in, shared with one other woman. There’s a bathroom just across from your bedroom door. Instead of a desk in the room, you get first call on the long work table in the living area, with a balcony for everyone just off it.",
           perNight: 1700,
         },
         {
@@ -137,7 +138,7 @@ export const marigold: Home = {
       name: "A room",
       summary: "A whole bedroom, for you alone or with a friend.",
       detail:
-        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the kitchen and living room with the other bedroom. The master bedroom has its own bathroom, a balcony and two desks. The standard bedroom has none of these, so you get first call on the work table.",
+        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the kitchen and living room with the other bedroom. The master bedroom has its own bathroom, a balcony and two desks. The standard bedroom has a bathroom just across from its door, and first call on the work table in the living area.",
       maxGuests: 2,
       tooMany:
         "A room sleeps two. Choose the whole apartment for three or four.",
@@ -145,7 +146,7 @@ export const marigold: Home = {
         {
           label: "Standard bedroom",
           where: "for the standard bedroom",
-          note: "Our best-value bedroom: a calm room to sleep in, for you alone or with a friend, and first call on the long work table in the living area, which opens onto a balcony for everyone. The room has no bathroom, balcony or desk of its own, so you use the second bathroom.",
+          note: "Our best-value bedroom: a calm room to sleep in, for you alone or with a friend. There’s a bathroom just across from your bedroom door. Instead of a desk in the room, you get first call on the long work table in the living area, with a balcony for everyone just off it.",
           perNight: 3400,
         },
         {
