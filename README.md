@@ -30,7 +30,7 @@ Search engines can index the site only when it was deployed with a custom domain
 | What | Where |
 | --- | --- |
 | Main domain, opening status, button labels, email, WhatsApp, Instagram, milestone gift | `content/site.ts` |
-| Marigold (the apartment) and Enso Villa: opening dates, spaces, ways to stay, maximum guests. Also the minimum stay | `content/homes.ts` |
+| Marigold (the apartment) and Enso Villa: opening dates, spaces, ways to stay, nightly prices before GST, maximum guests. Also the minimum stay | `content/homes.ts` |
 | Cancellation refunds, check-in and check-out times, house rules, drugs policy | `content/policies.ts` |
 | Questions and answers | `content/faqs.ts` |
 | Photographs, descriptions, credits | `content/photos.ts`, with files in `public/photos` |
@@ -41,7 +41,7 @@ Search engines can index the site only when it was deployed with a custom domain
 The site is in opening-soon mode. It collects interest and takes no payments. When the homes are ready:
 
 - Replace the illustrative photographs on the two home pages with real ones.
-- Confirm every service described on the site, and publish rates, tested Wi-Fi and backup figures, and booking terms.
+- Confirm every service described on the site, and publish tested Wi-Fi and backup figures, and booking terms.
 - Choose a booking engine that works with Razorpay, which will take the payments. Guests pay in full when they book. The engine must treat the bed, room, floor and whole home as overlapping stock: a booked bed blocks its room, its floor and the whole home, and so on upwards.
 - Still to be decided or measured: service hours, car and driver prices, and step and doorway measurements.
 - Then change `status` in `content/site.ts`, and update the pages and questions that say the homes are not open yet.

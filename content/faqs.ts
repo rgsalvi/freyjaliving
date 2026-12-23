@@ -1,4 +1,10 @@
-import { ensoVilla, marigold, minimumNights } from "./homes";
+import {
+  ensoVilla,
+  marigold,
+  minimumNights,
+  rateText,
+  stayOption,
+} from "./homes";
 import { cancellationTerms, checkIn, checkOut, drugsPolicy } from "./policies";
 
 export type Faq = { question: string; answer: string[] };
@@ -118,7 +124,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How long can I stay?",
         answer: [
-          `The minimum stay is ${minimumNights} nights. Beyond that it is up to you, for a few weeks or longer. Stays are priced by the week and by the month.`,
+          `The minimum stay is ${minimumNights} nights. Beyond that it is up to you, for a few weeks or longer.`,
           "Once you have booked, you can add more nights, subject to availability and the price at the time. Tell us as early as you can.",
         ],
       },
@@ -126,6 +132,14 @@ export const faqGroups: FaqGroup[] = [
         question: "Can I book now?",
         answer: [
           `Marigold opens ${marigold.opening.when} and Enso Villa ${ensoVilla.opening.when}. You can register your interest with the dates and space you have in mind. It is an enquiry, not a booking, so it costs nothing and commits you to nothing.`,
+        ],
+      },
+      {
+        question: "What does a stay cost?",
+        answer: [
+          `At Marigold, a bed is ${rateText(stayOption(marigold, "bed")!)}. A bedroom is ${rateText(stayOption(marigold, "room")!)}. The whole apartment is ${rateText(stayOption(marigold, "whole")!)}.`,
+          `At Enso Villa, a bed is ${rateText(stayOption(ensoVilla, "bed")!)}. A bedroom is ${rateText(stayOption(ensoVilla, "room")!)}. The ground floor is ${rateText(stayOption(ensoVilla, "ground-floor")!)}, the first floor is ${rateText(stayOption(ensoVilla, "first-floor")!)}, and the entire villa is ${rateText(stayOption(ensoVilla, "whole")!)}.`,
+          "GST is extra. Breakfast, daily housekeeping, weekly washing and the e-bikes are included.",
         ],
       },
       {

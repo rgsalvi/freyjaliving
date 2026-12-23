@@ -580,6 +580,11 @@ body:has(.menu-dialog[open]) {
   }
 }
 
+.rates dd {
+  color: var(--wine);
+  font-size: 1.1875rem;
+}
+
 /* Cancellation and house rules */
 
 .rules-first {

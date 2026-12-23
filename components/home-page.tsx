@@ -4,7 +4,7 @@ import { Closing } from "@/components/closing";
 import { DateStrip } from "@/components/date-strip";
 import { Photo } from "@/components/photo";
 import { StayExplorer } from "@/components/stay-explorer";
-import { minimumNights, type Home } from "@/content/homes";
+import { minimumNights, rupees, type Home } from "@/content/homes";
 import { checkIn, checkOut } from "@/content/policies";
 
 export function homeMetadata(home: Home): Metadata {
@@ -77,13 +77,37 @@ export function HomePage({ home }: { home: Home }) {
               <div key={option.type}>
                 <dt>{option.name}</dt>
                 <dd>
-                  {option.summary} {option.detail} {option.basis}.
+                  {option.summary} {option.detail}
                 </dd>
               </div>
             ))}
           </dl>
         </section>
       )}
+
+      <section id="rates" className="wrap split-list rates">
+        <div className="split-list-head">
+          <h2>What it costs</h2>
+          <p>
+            Prices are per night. GST is extra. A bedroom, floor or whole home
+            costs the same however many of you share it.
+          </p>
+          <p>
+            Breakfast, daily housekeeping, weekly washing and the e-bikes are
+            included.
+          </p>
+        </div>
+        <dl className="ruled-list">
+          {home.stayOptions
+            .flatMap((option) => option.rates)
+            .map((rate) => (
+              <div key={rate.label}>
+                <dt>{rate.label}</dt>
+                <dd>{rupees(rate.perNight)} a night</dd>
+              </div>
+            ))}
+        </dl>
+      </section>
 
       <section className="chapter-band">
         <div className="chapter wrap">
@@ -137,13 +161,6 @@ export function HomePage({ home }: { home: Home }) {
                 house rules
               </Link>
               .
-            </dd>
-          </div>
-          <div>
-            <dt>Rates</dt>
-            <dd>
-              Stays are priced by the week and by the month.{" "}
-              <Link href="/contact">Ask us</Link> about your dates.
             </dd>
           </div>
           <div>

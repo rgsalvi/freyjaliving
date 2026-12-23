@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ensoVilla, homes, marigold, stayOption } from "@/content/homes";
+import {
+  ensoVilla,
+  homes,
+  marigold,
+  rateText,
+  stayOption,
+} from "@/content/homes";
 import { addDays, capacityProblem, enquiryEmail, readEnquiry } from "./enquiry";
 
 const today = "2027-01-10";
@@ -137,6 +143,13 @@ it("has room for up to four women in every home", () => {
   for (const home of homes) {
     expect(home.stayOptions.some((option) => option.maxGuests >= 4)).toBe(true);
   }
+});
+
+it("writes out one rate, or two that depend on the space", () => {
+  expect(rateText(stayOption(ensoVilla, "whole")!)).toBe("₹19,000 a night");
+  expect(rateText(stayOption(marigold, "room")!)).toBe(
+    "₹3,800 a night for the standard bedroom, or ₹4,200 for the master bedroom",
+  );
 });
 
 it("counts days across the end of a month", () => {
