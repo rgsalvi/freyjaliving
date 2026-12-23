@@ -118,6 +118,16 @@ export const ensoVilla: Home = {
       detail: "Two bedrooms for up to four women, opening in February 2027.",
     },
     {
+      name: "The ground-floor bathroom",
+      detail:
+        "One large bathroom, shared by the four women on this floor. It has two WCs and two rain showers, each separately enclosed with a lock.",
+    },
+    {
+      name: "A vanity of your own",
+      detail:
+        "There are four in the ground-floor bathroom, one for each guest. A mirror, a basin and a little space just for you, even when the floor is full.",
+    },
+    {
       name: "The first floor",
       detail:
         "Three more bedrooms, opening in April 2027. That makes room for ten women in all.",
@@ -161,7 +171,7 @@ export const ensoVilla: Home = {
       name: "A room",
       summary: "A whole bedroom, for you alone or with a friend.",
       detail:
-        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the rest of the villa with the other guests.",
+        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the bathroom and the rest of the villa with the other guests.",
       maxGuests: 2,
       tooMany: "A room sleeps two. Choose the whole villa for three or four.",
       basis: "Priced per room",

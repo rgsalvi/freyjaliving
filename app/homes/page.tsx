@@ -17,8 +17,9 @@ export default function HomesPage() {
       <section className="page-intro wrap">
         <h1>Two homes in Siolim.</h1>
         <p className="lead">
-          Marigold, an apartment, opens first. Enso Villa follows. The same breakfast
-          and the same team behind both, with ample parking for bikes and a car.
+          Marigold, an apartment, opens first. Enso Villa follows. The
+          same breakfast and the same team behind both, with ample parking for
+          bikes and a car.
         </p>
       </section>
       <section className="wrap home-cards">
