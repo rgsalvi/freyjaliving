@@ -1,4 +1,14 @@
 import type { NextConfig } from "next";
+import { site } from "./content/site";
+
+/** Other addresses that reach this site. Preview deployments are not listed. */
+const otherHosts = [
+  "freyjaliving.in",
+  "www.freyjaliving.in",
+  "freyja.living",
+  "www.freyja.living",
+  "freyjaliving.vercel.app",
+];
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -9,6 +19,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...otherHosts.map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host.replaceAll(".", "\\.") }],
+        destination: `https://${site.domain}/:path*`,
+        permanent: true,
+      })),
       { source: "/homes/siolim-goa", destination: "/homes", permanent: true },
     ];
   },

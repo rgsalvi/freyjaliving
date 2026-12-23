@@ -17,11 +17,11 @@ Every page works without these. The forms then tell visitors that their message 
 
 ### Domains
 
-`freyjaliving.com` is the main address, set in `content/site.ts`, and `freyja.living` redirects to it.
+`www.freyjaliving.com` is the main address, set in `content/site.ts`. Vercel sends `freyjaliving.com` to it.
 
-1. In the Vercel project, open **Domains** and add both. Vercel shows the DNS records to add where each domain was bought.
-2. Select **Edit** on `freyja.living` and set **Redirect to** to `freyjaliving.com`.
-3. Redeploy. The site then uses `freyjaliving.com` in its links and lets search engines index it. Until then, it asks them not to.
+`freyjaliving.in`, `freyja.living` and `freyjaliving.vercel.app` redirect to the main address, once they are connected to the project under **Domains** in Vercel. The list is in `next.config.ts`.
+
+Search engines can index the site only when it was deployed with a custom domain connected. If you connect the first one later, redeploy.
 
 ## Changing the content
 
