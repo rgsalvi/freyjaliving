@@ -1,0 +1,41 @@
+export type SiteStatus = "opening-soon" | "taking-requests";
+
+/**
+ * "opening-soon": visitors register their interest.
+ * "taking-requests": visitors ask for specific dates and the team confirms by
+ * reply. Neither mode takes a payment or confirms a booking by itself.
+ */
+const status: SiteStatus = "opening-soon";
+
+const ctaLabels: Record<SiteStatus, string> = {
+  "opening-soon": "Register your interest",
+  "taking-requests": "Request your stay",
+};
+
+export const site = {
+  name: "Freyja Living",
+  status: status as SiteStatus,
+  cta: ctaLabels[status],
+  /** Set to true once the gift's terms, supply and helmet safety are approved. */
+  showMilestoneGift: false,
+  /** Each of these appears on the site as soon as it has a value. */
+  contact: {
+    email: null as string | null,
+    /** Full number with country code, digits only. */
+    whatsapp: null as string | null,
+    instagram: null as string | null,
+  },
+};
+
+export const nav = [
+  { href: "/the-freyja-way", label: "The Freyja way" },
+  { href: "/homes", label: "Our homes" },
+  { href: "/living-with-us", label: "Living with us" },
+  { href: "/faq", label: "FAQs" },
+];
+
+export const whatsappLink = site.contact.whatsapp
+  ? `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(
+      "Hello, I'd like to ask about staying at Freyja Living.",
+    )}`
+  : null;

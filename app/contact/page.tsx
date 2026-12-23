@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { QuestionForm } from "@/components/question-form";
+import { site, whatsappLink } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: "Talk to Us",
+  description:
+    "Ask Freyja Living a question about staying in Siolim, Goa, before you make any plans.",
+  alternates: { canonical: "/contact" },
+};
+
+export default function ContactPage() {
+  const { email } = site.contact;
+  return (
+    <section className="wrap contact page-end">
+      <div>
+        <h1>Would you like to talk about your stay first?</h1>
+        <p className="lead">
+          Ask us anything. You don’t need to have dates in mind, and asking
+          doesn’t commit you to a stay.
+        </p>
+        {(email || whatsappLink) && (
+          <ul className="plain-list">
+            {email && (
+              <li>
+                <a href={`mailto:${email}`}>{email}</a>
+              </li>
+            )}
+            {whatsappLink && (
+              <li>
+                <a href={whatsappLink}>Message us on WhatsApp</a>
+              </li>
+            )}
+          </ul>
+        )}
+        <p>
+          Already know when you’d like to come?{" "}
+          <Link href="/book">Tell us about your stay</Link> instead.
+        </p>
+      </div>
+      <QuestionForm />
+    </section>
+  );
+}

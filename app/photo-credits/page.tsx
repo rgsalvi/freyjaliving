@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { photos } from "@/content/photos";
+
+export const metadata: Metadata = {
+  title: "Photo Credits",
+  robots: { index: false },
+};
+
+export default function CreditsPage() {
+  return (
+    <article className="wrap prose page-end">
+      <h1>Photo credits</h1>
+      <p className="lead">
+        These photographs are from Pexels. The people in them have no connection
+        with Freyja, and none of the places is our home.
+      </p>
+      <ul className="credits">
+        {Object.values(photos).map((photo) => (
+          <li key={photo.file}>
+            <a href={photo.source}>{photo.alt}</a>
+            <span>{photo.creator}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
