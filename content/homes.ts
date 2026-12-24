@@ -90,7 +90,7 @@ export const marigold: Home = {
     {
       name: "The standard bedroom",
       detail:
-        "A calm room to sleep in, with two twin beds. There’s a bathroom just across from the bedroom door, kept for the two of you, dedicated access to a work desk in the living area, and a balcony off the living room for everyone.",
+        "A calm room to sleep in, with two twin beds. Dedicated work desks, marigold chairs. Goa work vibe check. The desks are in the living area. There’s a bathroom just across from the bedroom door, kept for the two of you, and a balcony off the living room for everyone.",
     },
     {
       name: "Two bathrooms",
@@ -105,7 +105,7 @@ export const marigold: Home = {
     {
       name: "Dedicated work areas",
       detail:
-        "Two desks, two marigold-yellow chairs, zero office vibes. They’re in the living area, kept for the standard bedroom. The master bedroom has its own long work table by the balcony. You’ll find charging docks and good lamps at both, and the Wi-Fi and sockets keep working in a power cut.",
+        "Two work desks in the living area, kept for the standard bedroom, and a long work table by the balcony in the master bedroom. You’ll find charging docks and good lamps at both, and the Wi-Fi and sockets keep working in a power cut.",
     },
     {
       name: "A living room and serviced kitchen",
