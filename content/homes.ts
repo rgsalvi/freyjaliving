@@ -95,7 +95,7 @@ export const marigold: Home = {
     {
       name: "Two bathrooms",
       detail:
-        "One is attached to the master bedroom. The other is just across from the standard bedroom’s door, and kept for the women staying there.",
+        "One is attached to the master bedroom. The other is just across from the standard bedroom’s door, and kept for the women staying there. Three levels of water pressure. No gaslighting. You deal with enough of that.",
     },
     {
       name: "Ample parking",
