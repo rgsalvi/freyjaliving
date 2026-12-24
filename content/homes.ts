@@ -85,7 +85,7 @@ export const marigold: Home = {
     {
       name: "The master bedroom",
       detail:
-        "The big one, with two twin beds and its own bathroom. Laptops at the long table, coffee on the balcony. Meetings have never looked this good.",
+        "The big one, with two twin beds and its own bathroom. A dedicated work area bathed in sunlight, next to your room’s private grazing balcony. What was that about work-life balance?",
     },
     {
       name: "The standard bedroom",
