@@ -39,6 +39,10 @@ export const team: Woman[] = [
     role: "Head of housekeeping",
     line: "She makes the space feel like a home.",
     drawing: "linen",
+    photo: {
+      file: "seema.jpg",
+      alt: "Seema sitting in a blue armchair, in a bright pink patterned kurta",
+    },
   },
   {
     name: "Queen",
@@ -56,6 +60,10 @@ export const team: Woman[] = [
     line: "Morning tea with hot buttered poie? She’s got your back.",
     note: "Poie is a Goan bread.",
     drawing: "breakfast",
+    photo: {
+      file: "sandisha.jpg",
+      alt: "Sandisha smiling in a blue armchair with her hand by her cheek, in a navy patterned dress",
+    },
   },
 ];
 
