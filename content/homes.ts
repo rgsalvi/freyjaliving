@@ -220,7 +220,7 @@ export const ensoVilla: Home = {
     {
       name: "The ground-floor bathroom",
       detail:
-        "High-pressure hot showers, from an era brought back to life. One large bathroom, shared by the four women on this floor. It has two WCs and two rain showers, each separately enclosed with a lock.",
+        "One large bathroom, shared by the four women on this floor. It has two WCs and two rain showers, each separately enclosed with a lock.",
     },
     {
       name: "A vanity each on the ground floor",
