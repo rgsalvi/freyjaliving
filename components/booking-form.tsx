@@ -519,11 +519,15 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
       </div>
 
       <aside className="booking-summary" aria-label="Your stay so far">
-        <h2>Your stay in Siolim</h2>
+        <h2>Your stay</h2>
         <dl aria-live="polite">
           <div>
             <dt>Home</dt>
             <dd>{home.name}</dd>
+          </div>
+          <div>
+            <dt>Where</dt>
+            <dd>{home.location}</dd>
           </div>
           <div>
             <dt>Space</dt>

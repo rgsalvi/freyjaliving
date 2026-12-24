@@ -41,6 +41,8 @@ export type StayOption = {
 export type Home = {
   slug: string;
   name: string;
+  /** The village it is in. Never the street address, which only guests get. */
+  location: string;
   status: "opening-soon" | "open";
   opening: Opening;
   summary: string;
@@ -57,6 +59,8 @@ export type Home = {
   gallery?:
     | [PhotoName, PhotoName, PhotoName]
     | [PhotoName, PhotoName, PhotoName, PhotoName];
+  /** What the place around it is like. */
+  neighbourhood: string;
   neighbourhoodPhoto: PhotoName;
 };
 
@@ -66,6 +70,7 @@ export const minimumNights = 7;
 export const marigold: Home = {
   slug: "marigold",
   name: "Marigold",
+  location: "Colvale",
   status: "opening-soon",
   opening: {
     date: "15 January 2027",
@@ -75,22 +80,22 @@ export const marigold: Home = {
   summary:
     "Two shared bedrooms, a living room and a serviced kitchen, for up to four women.",
   intro:
-    "A two-bedroom apartment for up to four women, with room to work, room to unwind and a team looking after the details.",
+    "A two-bedroom apartment for up to four women in Colvale, Siolim’s lush, quiet neighbour. There’s room to work, room to unwind and a team looking after the details.",
   spaces: [
     {
       name: "The master bedroom",
       detail:
-        "The big one, with two twin beds, its own bathroom, a balcony and a long work table for the two of you.",
+        "The big one, with two twin beds and its own bathroom. A dedicated work area bathed in sunlight, next to your room’s private grazing balcony. What was that about work-life balance?",
     },
     {
       name: "The standard bedroom",
       detail:
-        "A calm room to sleep in, with two twin beds. There’s a bathroom just across from the bedroom door, kept for the two of you, dedicated access to a work desk in the living area, and a balcony off the living room for everyone.",
+        "A calm room to sleep in, with two twin beds. Dedicated work desks, marigold chairs. Goa work vibe check. The desks are in the living area. There’s a bathroom just across from the bedroom door, kept for the two of you, and a balcony off the living room for everyone.",
     },
     {
       name: "Two bathrooms",
       detail:
-        "One is attached to the master bedroom. The other is just across from the standard bedroom’s door, and kept for the women staying there.",
+        "One is attached to the master bedroom. The other is just across from the standard bedroom’s door, and kept for the women staying there. Each has a hand shower, and a rain shower with three levels of pressure. No gaslighting. You deal with enough of that.",
     },
     {
       name: "Ample parking",
@@ -100,7 +105,7 @@ export const marigold: Home = {
     {
       name: "Dedicated work areas",
       detail:
-        "A long work table for two in the master bedroom, and two work desks in the living area, kept for the standard bedroom. They have charging docks and good lamps, and the Wi-Fi and sockets keep working in a power cut.",
+        "Two work desks in the living area, kept for the standard bedroom, and a long work table by the balcony in the master bedroom. You’ll find charging docks and good lamps at both, and the Wi-Fi and sockets keep working in a power cut.",
     },
     {
       name: "A living room and serviced kitchen",
@@ -114,7 +119,7 @@ export const marigold: Home = {
       name: "A bed",
       summary: "Your own twin bed, in a room you share with one other woman.",
       detail:
-        "Good if you are travelling alone and comfortable sharing a bedroom. In the master bedroom, you have a long work table in your room, for the two of you. In the standard bedroom, you have dedicated access to a work desk in the living area, and a bathroom just across from your door, for the two of you. Everyone shares the kitchen and living room.",
+        "Good if you are travelling alone and comfortable sharing a bedroom. In the master bedroom, there’s a long work table by the balcony. In the standard bedroom, you have dedicated access to a work desk in the living area, and a bathroom just across from your door, for the two of you. Everyone shares the kitchen and living room.",
       maxGuests: 1,
       tooMany:
         "A bed is for one woman. Choose a room or the whole apartment instead.",
@@ -128,7 +133,7 @@ export const marigold: Home = {
         {
           label: "Twin bed, master bedroom",
           where: "in the master bedroom",
-          note: "Room to spread out, shared with one other woman: a long work table, an attached bathroom and a large balcony, all for the two of you.",
+          note: "Room to spread out, shared with one other woman: an attached bathroom, a large balcony and a long work table beside it.",
           perNight: 2100,
         },
       ],
@@ -138,7 +143,7 @@ export const marigold: Home = {
       name: "A room",
       summary: "A whole bedroom, for you alone or with a friend.",
       detail:
-        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the kitchen and living room with the other bedroom. The master bedroom has its own bathroom, a balcony and a long work table for two. The standard bedroom has a bathroom kept for it, just across from the door, and dedicated access to a work desk in the living area.",
+        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the kitchen and living room with the other bedroom. The master bedroom has its own bathroom, a balcony and a long work table beside it. The standard bedroom has a bathroom kept for it, just across from the door, and dedicated access to a work desk in the living area.",
       maxGuests: 2,
       tooMany:
         "A room sleeps two. Choose the whole apartment for three or four.",
@@ -152,7 +157,7 @@ export const marigold: Home = {
         {
           label: "Master bedroom",
           where: "for the master bedroom",
-          note: "Room to spread out, for you alone or with a friend: a long work table for two, an attached bathroom and a large balcony.",
+          note: "Room to spread out, for you alone or with a friend: an attached bathroom, a large balcony and a long work table beside it.",
           perNight: 4200,
         },
       ],
@@ -176,6 +181,8 @@ export const marigold: Home = {
     "marigoldKitchen",
     "marigoldDining",
   ],
+  neighbourhood:
+    "Colvale is in North Goa, near the Chapora river, with big trees and small roads. Siolim and its cafés are next door. People live ordinary lives here, which is what we like about it.",
   neighbourhoodPhoto: "siolimRiver",
 };
 
@@ -195,6 +202,7 @@ export const firstFloorOpening: Opening = {
 export const ensoVilla: Home = {
   slug: "enso-villa",
   name: "Enso Villa",
+  location: "Siolim",
   status: "opening-soon",
   opening: groundFloorOpening,
   summary: `A villa on two independent floors, each with its own living room and kitchen. The ground floor opens first, with two shared bedrooms for up to four women. The first floor follows ${firstFloorOpening.when}, with three more.`,
@@ -212,7 +220,7 @@ export const ensoVilla: Home = {
     {
       name: "The ground-floor bathroom",
       detail:
-        "One large bathroom, shared by the four women on this floor. It has two WCs and two rain showers, each separately enclosed with a lock.",
+        "High-pressure hot showers, from an era brought back to life. One large bathroom, shared by the four women on this floor. It has two WCs and two rain showers, each separately enclosed with a lock.",
     },
     {
       name: "A vanity each on the ground floor",
@@ -331,6 +339,8 @@ export const ensoVilla: Home = {
   hasStayMap: false,
   photo: "ensoVeranda",
   gallery: ["ensoDoor", "ensoLivingRoom", "ensoBalconyRoom"],
+  neighbourhood:
+    "Siolim is a village in North Goa, near the Chapora river, with old houses, big trees and small roads. People live ordinary lives here, which is what we like about it.",
   neighbourhoodPhoto: "mandremCoast",
 };
 

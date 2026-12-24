@@ -10,10 +10,10 @@ import { isBookingOpen, site } from "@/content/site";
 export const metadata: Metadata = {
   title: site.status === "testing" ? "Try Booking a Stay" : site.cta,
   description: site.status === "testing"
-    ? "Try out booking a bed, a room or a whole home at Marigold or Enso Villa in Siolim, Goa. It’s a test, so nothing is charged or reserved."
+    ? "Try out booking a bed, a room or a whole home at Marigold or Enso Villa in North Goa. It’s a test, so nothing is charged or reserved."
     : isBookingOpen
-    ? "Book a bed, a room or a whole home for your workcation in Siolim, Goa, at Marigold or Enso Villa."
-    : "Tell us when you would like to stay in Siolim, Goa, and whether you would prefer Marigold or Enso Villa.",
+    ? "Book a bed, a room or a whole home for your workcation in North Goa, at Marigold or Enso Villa."
+    : "Tell us when you would like to stay in North Goa, and whether you would prefer Marigold or Enso Villa.",
   alternates: { canonical: "/book" },
   // The test is for people who have the link.
   ...(site.status === "testing" && { robots: { index: false } }),

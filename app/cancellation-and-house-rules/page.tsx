@@ -10,7 +10,7 @@ import {
 export const metadata: Metadata = {
   title: "Cancellation and House Rules",
   description:
-    "Refunds, check-in, visitors, quiet hours and the other house rules at Freyja Living in Siolim, Goa.",
+    "Refunds, check-in, visitors, quiet hours and the other house rules at Freyja Living in North Goa.",
   alternates: { canonical: "/cancellation-and-house-rules" },
 };
 

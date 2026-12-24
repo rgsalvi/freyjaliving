@@ -6,7 +6,7 @@ import { enquiryPath, site, whatsappLink } from "@/content/site";
 export const metadata: Metadata = {
   title: "Talk to Us",
   description:
-    "Ask Freyja Living a question about staying in Siolim, Goa, before you make any plans.",
+    "Ask Freyja Living a question about staying in North Goa, before you make any plans.",
   alternates: { canonical: "/contact" },
 };
 

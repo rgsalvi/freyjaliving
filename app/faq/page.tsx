@@ -7,7 +7,7 @@ import { faqGroups } from "@/content/faqs";
 export const metadata: Metadata = {
   title: "Questions Before You Stay",
   description:
-    "Who can stay at Freyja Living, what you would share, how you would work, what is included and how long you can stay in Siolim, Goa.",
+    "Who can stay at Freyja Living, what you would share, how you would work, what is included and how long you can stay in North Goa.",
   alternates: { canonical: "/faq" },
 };
 

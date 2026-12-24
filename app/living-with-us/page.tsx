@@ -18,7 +18,7 @@ export default function LivingPage() {
       <section className="page-intro wrap">
         <h1>Room for your work. Room for yourself.</h1>
         <p className="lead">
-          This is what everyday life looks like in our Siolim homes.
+          This is what everyday life looks like in our homes.
         </p>
         <nav className="page-nav" aria-label="On this page">
           <a href="#work">Work</a>
@@ -41,8 +41,8 @@ export default function LivingPage() {
           <p>
             Both our homes have dedicated work areas, with charging docks for
             your devices and good lamps for the evenings. At Marigold, there’s a
-            long work table for two in the master bedroom, and guests in the
-            standard bedroom have dedicated access to two work desks in the
+            long work table by the balcony in the master bedroom, and guests in
+            the standard bedroom have dedicated access to two work desks in the
             living area. At Enso Villa, there’s a desk for every guest.
           </p>
           <p>
