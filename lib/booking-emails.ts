@@ -57,20 +57,24 @@ function firstName({ name }: Booking) {
 const greet = (words: string, booking: Booking) =>
   firstName(booking) ? `${words}, ${firstName(booking)}` : words;
 
-const stay = (booking: Booking, rows: [string, string][] = []): Part => ({
-  type: "stay",
-  place: placeName(booking),
-  arriving: when(booking.arrival, `from ${checkIn}`),
-  leaving: when(booking.departure, `by ${checkOut}`),
-  rows: [
-    ["Staying", nightsText(booking)],
-    ...(booking.women
-      ? [["Women", String(booking.women)] satisfies [string, string]]
-      : []),
-    ...rows,
-    ["Booking", booking.reference],
-  ],
-});
+function stay(booking: Booking, rows: [string, string][] = []): Part {
+  const home = findSpace(booking.space)?.home;
+  return {
+    type: "stay",
+    place: placeName(booking),
+    arriving: when(booking.arrival, `from ${checkIn}`),
+    leaving: when(booking.departure, `by ${checkOut}`),
+    rows: [
+      ...(home ? [["Where", `${home.location}, Goa`] satisfies [string, string]] : []),
+      ["Staying", nightsText(booking)],
+      ...(booking.women
+        ? [["Women", String(booking.women)] satisfies [string, string]]
+        : []),
+      ...rows,
+      ["Booking", booking.reference],
+    ],
+  };
+}
 
 async function toGuest(
   booking: Booking,

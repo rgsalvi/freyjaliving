@@ -7,7 +7,7 @@ import { partners, reviews, team, type Woman } from "@/content/women";
 export const metadata: Metadata = {
   title: "Women of Freyja",
   description:
-    "Meet the women who run Freyja Living in Siolim, Goa, from the first cup of tea in the morning to the lights at night.",
+    "Meet the women who run Freyja Living in North Goa, from the first cup of tea in the morning to the lights at night.",
   alternates: { canonical: "/women-of-freyja" },
 };
 

@@ -15,7 +15,7 @@ export default function NotFound() {
           Go to the home page
         </Link>
         <Link href="/homes" className="text-link">
-          See our Siolim homes
+          See our homes
         </Link>
       </div>
     </section>

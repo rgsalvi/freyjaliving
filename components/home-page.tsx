@@ -12,7 +12,7 @@ export function homeMetadata(home: Home): Metadata {
     title: {
       absolute: `${home.name} | Women-only Workcation Home in Goa | Freyja Living`,
     },
-    description: `${home.intro} In Siolim, Goa. Opening ${home.opening.date}.`,
+    description: `${home.intro} Opening in ${home.location}, Goa, on ${home.opening.date}.`,
     alternates: { canonical: `/homes/${home.slug}` },
   };
 }
@@ -134,11 +134,7 @@ export function HomePage({ home }: { home: Home }) {
         <div className="chapter wrap">
           <div>
             <h2>The neighbourhood</h2>
-            <p>
-              Siolim is a village in North Goa, near the Chapora river, with old
-              houses, big trees and small roads. People live ordinary lives
-              here, which is what we like about it.
-            </p>
+            <p>{home.neighbourhood}</p>
             <p>
               We’ll share the shops, cafés and everyday places we use ourselves
               before you arrive. You’ll get the exact address once your stay is

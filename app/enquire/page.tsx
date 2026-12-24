@@ -9,7 +9,7 @@ import { enquiryPath } from "@/content/site";
 export const metadata: Metadata = {
   title: "Register Your Interest",
   description:
-    "Tell us when you would like to stay in Siolim, Goa, and whether you would prefer Marigold or Enso Villa.",
+    "Tell us when you would like to stay in North Goa, and whether you would prefer Marigold or Enso Villa.",
   alternates: { canonical: "/enquire" },
 };
 

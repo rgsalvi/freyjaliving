@@ -35,7 +35,8 @@ export default function HomePage() {
           <h1>A life that makes room for all of you.</h1>
           <p className="lead">
             Thoughtfully serviced homes for women who want to work, live and
-            explore on their own terms. Our first two homes are in Siolim, Goa.
+            explore on their own terms. Our first two homes are in North Goa, in
+            Colvale and Siolim.
           </p>
           <div className="actions">
             <Link href={enquiryPath} className="button">
@@ -128,21 +129,22 @@ export default function HomePage() {
             className="siolim-photo"
           />
           <div className="siolim-text">
-            <h2>Make yourself at home in Siolim.</h2>
+            <h2>Make yourself at home in Goa.</h2>
             <p className="lead">
               Come for a change of scenery. Stay for the life you get to live
               here.
             </p>
             <p>
-              We have two homes in the village. Marigold is an apartment with
-              two shared bedrooms, opening {marigold.opening.when}. Enso Villa
-              opens its ground floor {ensoVilla.opening.when} and its first
-              floor {firstFloorOpening.when}. Both come with the same care, and
-              with ample parking for bikes and a car.
+              Marigold is an apartment with two shared bedrooms in Colvale,
+              Siolim’s lush, quiet neighbour, opening {marigold.opening.when}.
+              Enso Villa, in Siolim itself, opens its ground floor{" "}
+              {ensoVilla.opening.when} and its first floor{" "}
+              {firstFloorOpening.when}. Both come with the same care, and with
+              ample parking for bikes and a car.
             </p>
             <div className="actions">
               <Link href="/homes" className="button">
-                See our Siolim homes
+                See our homes
               </Link>
             </div>
           </div>

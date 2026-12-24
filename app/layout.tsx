@@ -20,9 +20,9 @@ const body = Hanken_Grotesk({
   display: "swap",
 });
 
-const title = "Freyja Living | Workcation Homes for Women in Siolim, Goa";
+const title = "Freyja Living | Workcation Homes for Women in Goa";
 const description =
-  "Thoughtfully serviced homes for women who want to live, work and explore on their own terms. Reserve a bed, a room or a whole home. Opening in Siolim, Goa, from " +
+  "Thoughtfully serviced homes for women who want to live, work and explore on their own terms. Reserve a bed, a room or a whole home. Opening in Colvale, Goa, from " +
   `${marigold.opening.date}.`;
 
 export const metadata: Metadata = {

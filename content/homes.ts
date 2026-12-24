@@ -41,6 +41,8 @@ export type StayOption = {
 export type Home = {
   slug: string;
   name: string;
+  /** The village it is in. Never the street address, which only guests get. */
+  location: string;
   status: "opening-soon" | "open";
   opening: Opening;
   summary: string;
@@ -57,6 +59,8 @@ export type Home = {
   gallery?:
     | [PhotoName, PhotoName, PhotoName]
     | [PhotoName, PhotoName, PhotoName, PhotoName];
+  /** What the place around it is like. */
+  neighbourhood: string;
   neighbourhoodPhoto: PhotoName;
 };
 
@@ -66,6 +70,7 @@ export const minimumNights = 7;
 export const marigold: Home = {
   slug: "marigold",
   name: "Marigold",
+  location: "Colvale",
   status: "opening-soon",
   opening: {
     date: "15 January 2027",
@@ -75,7 +80,7 @@ export const marigold: Home = {
   summary:
     "Two shared bedrooms, a living room and a serviced kitchen, for up to four women.",
   intro:
-    "A two-bedroom apartment for up to four women, with room to work, room to unwind and a team looking after the details.",
+    "A two-bedroom apartment for up to four women in Colvale, Siolim’s lush, quiet neighbour. There’s room to work, room to unwind and a team looking after the details.",
   spaces: [
     {
       name: "The master bedroom",
@@ -176,6 +181,8 @@ export const marigold: Home = {
     "marigoldKitchen",
     "marigoldDining",
   ],
+  neighbourhood:
+    "Colvale is in North Goa, near the Chapora river, with big trees and small roads. Siolim and its cafés are next door. People live ordinary lives here, which is what we like about it.",
   neighbourhoodPhoto: "siolimRiver",
 };
 
@@ -195,6 +202,7 @@ export const firstFloorOpening: Opening = {
 export const ensoVilla: Home = {
   slug: "enso-villa",
   name: "Enso Villa",
+  location: "Siolim",
   status: "opening-soon",
   opening: groundFloorOpening,
   summary: `A villa on two independent floors, each with its own living room and kitchen. The ground floor opens first, with two shared bedrooms for up to four women. The first floor follows ${firstFloorOpening.when}, with three more.`,
@@ -331,6 +339,8 @@ export const ensoVilla: Home = {
   hasStayMap: false,
   photo: "ensoVeranda",
   gallery: ["ensoDoor", "ensoLivingRoom", "ensoBalconyRoom"],
+  neighbourhood:
+    "Siolim is a village in North Goa, near the Chapora river, with old houses, big trees and small roads. People live ordinary lives here, which is what we like about it.",
   neighbourhoodPhoto: "mandremCoast",
 };
 

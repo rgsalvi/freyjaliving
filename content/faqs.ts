@@ -61,7 +61,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is the difference between your two homes?",
         answer: [
-          `Both are in Siolim, and both have shared bedrooms and the same services. Marigold is an apartment with two bedrooms for up to four women, and opens ${marigold.opening.when}. Enso Villa has two independent floors, each with its own living room and kitchen. The ground floor opens ${ensoVilla.opening.when} with two bedrooms, and the first floor ${firstFloorOpening.when} with three more, which makes room for ten women in all.`,
+          `Both have shared bedrooms and the same services. Marigold is an apartment in ${marigold.location}, with two bedrooms for up to four women, and opens ${marigold.opening.when}. Enso Villa is in ${ensoVilla.location} and has two independent floors, each with its own living room and kitchen. The ground floor opens ${ensoVilla.opening.when} with two bedrooms, and the first floor ${firstFloorOpening.when} with three more, which makes room for ten women in all.`,
         ],
       },
       {

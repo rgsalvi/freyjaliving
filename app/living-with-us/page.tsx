@@ -18,7 +18,7 @@ export default function LivingPage() {
       <section className="page-intro wrap">
         <h1>Room for your work. Room for yourself.</h1>
         <p className="lead">
-          This is what everyday life looks like in our Siolim homes.
+          This is what everyday life looks like in our homes.
         </p>
         <nav className="page-nav" aria-label="On this page">
           <a href="#work">Work</a>

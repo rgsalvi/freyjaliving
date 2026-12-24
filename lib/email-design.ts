@@ -284,7 +284,7 @@ function guestFooter(reference?: string) {
             false,
           )
         : "") +
-      `<div style="${quiet}padding-top:12px;">Freyja Living, Siolim, Goa<br>${[
+      `<div style="${quiet}padding-top:12px;">Freyja Living, Goa<br>${[
         phoneText &&
           `<a href="tel:+${whatsappNumber}" style="color:${colour.blush};text-decoration:none;">${phoneText}</a>`,
         email &&
