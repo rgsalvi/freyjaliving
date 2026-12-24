@@ -40,10 +40,10 @@ export default function LivingPage() {
           <h2>Good work deserves a good place to happen.</h2>
           <p>
             Both our homes have dedicated work areas, with charging docks for
-            your devices and good lamps for the evenings. At Marigold, there are
-            two desks in the master bedroom, and guests in the standard bedroom
-            have dedicated access to a work desk for two in the living area. At
-            Enso Villa, there’s a desk for every guest.
+            your devices and good lamps for the evenings. At Marigold, there’s a
+            long work table for two in the master bedroom, and guests in the
+            standard bedroom have dedicated access to two work desks in the
+            living area. At Enso Villa, there’s a desk for every guest.
           </p>
           <p>
             The Wi-Fi is fast, and there’s a second connection standing by. If
@@ -94,8 +94,8 @@ export default function LivingPage() {
           <div>
             <h3>What’s yours</h3>
             <p>
-              Your own bed, and a desk to work at. We’ll have a bathrobe ready
-              for you too.
+              Your own bed, and a place to work. We’ll have a bathrobe ready for
+              you too.
             </p>
           </div>
           <div>
