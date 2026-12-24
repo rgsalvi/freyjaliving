@@ -80,7 +80,7 @@ export const marigold: Home = {
     {
       name: "The master bedroom",
       detail:
-        "The big one, with two twin beds, its own bathroom, a balcony and a desk for each of you.",
+        "The big one, with two twin beds, its own bathroom, a balcony and a long work table for the two of you.",
     },
     {
       name: "The standard bedroom",
@@ -100,7 +100,7 @@ export const marigold: Home = {
     {
       name: "Dedicated work areas",
       detail:
-        "Two desks in the master bedroom, and a work desk for two in the living area, kept for the standard bedroom. They have charging docks and good lamps, and the Wi-Fi and sockets keep working in a power cut.",
+        "A long work table for two in the master bedroom, and two work desks in the living area, kept for the standard bedroom. They have charging docks and good lamps, and the Wi-Fi and sockets keep working in a power cut.",
     },
     {
       name: "A living room and serviced kitchen",
@@ -114,7 +114,7 @@ export const marigold: Home = {
       name: "A bed",
       summary: "Your own twin bed, in a room you share with one other woman.",
       detail:
-        "Good if you are travelling alone and comfortable sharing a bedroom. In the master bedroom, you have a desk in your room. In the standard bedroom, you have dedicated access to a work desk in the living area, and a bathroom just across from your door, for the two of you. Everyone shares the kitchen and living room.",
+        "Good if you are travelling alone and comfortable sharing a bedroom. In the master bedroom, you have a long work table in your room, for the two of you. In the standard bedroom, you have dedicated access to a work desk in the living area, and a bathroom just across from your door, for the two of you. Everyone shares the kitchen and living room.",
       maxGuests: 1,
       tooMany:
         "A bed is for one woman. Choose a room or the whole apartment instead.",
@@ -128,7 +128,7 @@ export const marigold: Home = {
         {
           label: "Twin bed, master bedroom",
           where: "in the master bedroom",
-          note: "Room to spread out, shared with one other woman: a desk of your own, and an attached bathroom and a large balcony for the two of you.",
+          note: "Room to spread out, shared with one other woman: a long work table, an attached bathroom and a large balcony, all for the two of you.",
           perNight: 2100,
         },
       ],
@@ -138,7 +138,7 @@ export const marigold: Home = {
       name: "A room",
       summary: "A whole bedroom, for you alone or with a friend.",
       detail:
-        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the kitchen and living room with the other bedroom. The master bedroom has its own bathroom, a balcony and two desks. The standard bedroom has a bathroom kept for it, just across from the door, and dedicated access to a work desk in the living area.",
+        "Both twin beds are reserved for you, so nobody else sleeps in your room. You share the kitchen and living room with the other bedroom. The master bedroom has its own bathroom, a balcony and a long work table for two. The standard bedroom has a bathroom kept for it, just across from the door, and dedicated access to a work desk in the living area.",
       maxGuests: 2,
       tooMany:
         "A room sleeps two. Choose the whole apartment for three or four.",
@@ -152,7 +152,7 @@ export const marigold: Home = {
         {
           label: "Master bedroom",
           where: "for the master bedroom",
-          note: "Room to spread out, for you alone or with a friend: two desks, an attached bathroom and a large balcony.",
+          note: "Room to spread out, for you alone or with a friend: a long work table for two, an attached bathroom and a large balcony.",
           perNight: 4200,
         },
       ],
