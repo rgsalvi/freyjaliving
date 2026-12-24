@@ -95,7 +95,7 @@ export const marigold: Home = {
     {
       name: "Two bathrooms",
       detail:
-        "One is attached to the master bedroom. The other is just across from the standard bedroom’s door, and kept for the women staying there. Three levels of water pressure. No gaslighting. You deal with enough of that.",
+        "One is attached to the master bedroom. The other is just across from the standard bedroom’s door, and kept for the women staying there. Each has a hand shower, and a rain shower with three levels of pressure. No gaslighting. You deal with enough of that.",
     },
     {
       name: "Ample parking",
@@ -220,7 +220,7 @@ export const ensoVilla: Home = {
     {
       name: "The ground-floor bathroom",
       detail:
-        "One large bathroom, shared by the four women on this floor. It has two WCs and two rain showers, each separately enclosed with a lock.",
+        "High-pressure hot showers, from an era brought back to life. One large bathroom, shared by the four women on this floor. It has two WCs and two rain showers, each separately enclosed with a lock.",
     },
     {
       name: "A vanity each on the ground floor",
