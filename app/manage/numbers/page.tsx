@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CopyText } from "@/components/copy-text";
+import { LedgerSwitch } from "@/components/ledger-switch";
 import { ManageForm } from "@/components/manage-form";
 import { homes } from "@/content/homes";
-import { requireManager } from "@/lib/manager";
+import type { Ledger } from "@/lib/db";
+import { manageUrl } from "@/lib/manage-url";
+import { chooseLedger, requireManager } from "@/lib/manager";
 import {
   chooseQuarter,
   leftOver,
@@ -18,7 +21,6 @@ import {
   type QuarterNotes,
 } from "@/lib/numbers";
 import { bookingsBefore, readNotes } from "@/lib/quarters";
-import { isTestMode } from "@/lib/razorpay";
 import { money, todayInIndia } from "@/lib/stays";
 import { saveQuarter } from "../actions";
 
@@ -45,13 +47,16 @@ async function Dashboard({
   await requireManager();
 
   const today = todayInIndia();
+  const { quarter: asked, show } = await searchParams;
+  const ledger = chooseLedger(show);
+  const path = "/manage/numbers";
   const { quarter, earlier, later } = chooseQuarter(
-    (await searchParams).quarter,
+    asked,
     today,
   );
   const [bookings, notes] = await Promise.all([
-    bookingsBefore(quarter.end),
-    readNotes(quarter.id),
+    bookingsBefore(quarter.end, ledger),
+    readNotes(quarter.id, ledger),
   ]);
   const numbers = quarterNumbers(quarter, bookings, notes);
   const before = earlier && quarterNumbers(earlier, bookings);
@@ -62,23 +67,27 @@ async function Dashboard({
     <>
       <div className="manage-head">
         <h1>Your numbers</h1>
-        <Link href="/manage">Your bookings</Link>
+        <Link href={manageUrl(ledger)}>Your bookings</Link>
       </div>
-      {isTestMode() && (
+      <LedgerSwitch ledger={ledger} path={path} quarter={quarter.id} />
+      {ledger === "test" && (
         <p className="test-note">
-          These are practice numbers, made from test bookings. Real ones start
-          from zero once Razorpay is connected, and nothing you write here
-          carries over.
+          These are practice numbers, made from test bookings. Real ones are
+          kept apart, and nothing you write here counts in them.
         </p>
       )}
       <div className="manage-head">
         <h2>{quarter.label}</h2>
         <nav className="actions" aria-label="Quarter">
           {earlier && (
-            <Link href={`/manage/numbers?quarter=${earlier.id}`}>Earlier</Link>
+            <Link href={manageUrl(ledger, { path, quarter: earlier.id })}>
+              Earlier
+            </Link>
           )}
           {later && (
-            <Link href={`/manage/numbers?quarter=${later.id}`}>Later</Link>
+            <Link href={manageUrl(ledger, { path, quarter: later.id })}>
+              Later
+            </Link>
           )}
         </nav>
       </div>
@@ -112,7 +121,12 @@ async function Dashboard({
 
       <section>
         <h2>What the bookings can’t tell us</h2>
-        <NotesForm key={quarter.id} quarter={quarter} notes={notes} />
+        <NotesForm
+          key={`${ledger} ${quarter.id}`}
+          ledger={ledger}
+          quarter={quarter}
+          notes={notes}
+        />
       </section>
 
       <section>
@@ -133,7 +147,8 @@ async function Dashboard({
         )}
         <CopyText
           text={
-            isTestMode() ? `PRACTICE ONLY, NOT REAL NUMBERS\n\n${letter}` : letter
+            ledger === "test"
+              ? `PRACTICE ONLY, NOT REAL NUMBERS\n\n${letter}` : letter
           }
         />
       </section>
@@ -267,14 +282,17 @@ function PayingItsWay({ numbers: { homes } }: { numbers: Numbers }) {
 }
 
 function NotesForm({
+  ledger,
   quarter,
   notes,
 }: {
+  ledger: Ledger;
   quarter: Quarter;
   notes: QuarterNotes;
 }) {
   return (
     <ManageForm action={saveQuarter} label="Save">
+      <input type="hidden" name="ledger" value={ledger} />
       <input type="hidden" name="quarter" value={quarter.id} />
       <p className="field-hint">
         Costs are for the whole quarter, all three months together, in rupees.

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ManageForm } from "@/components/manage-form";
+import { LedgerSwitch } from "@/components/ledger-switch";
 import { MissedPayments } from "@/components/missed-payments";
 import { beds, spaces } from "@/content/booking";
 import { homes } from "@/content/homes";
@@ -12,9 +13,11 @@ import {
   placeName,
 } from "@/lib/booking-emails";
 import { listBookings, type Booking } from "@/lib/bookings";
+import { ledgerOf, type Ledger } from "@/lib/db";
 import { addDays, nightsBetween, parseDate } from "@/lib/enquiry";
 import { giftsFor, type GiftPick } from "@/lib/gifts";
-import { requireManager } from "@/lib/manager";
+import { manageUrl } from "@/lib/manage-url";
+import { chooseLedger, requireManager } from "@/lib/manager";
 import { isRazorpayReady, isTestMode } from "@/lib/razorpay";
 import { formatDate, money, refundPercent, todayInIndia } from "@/lib/stays";
 import {
@@ -50,16 +53,18 @@ async function Bookings({
   await requireManager();
 
   const today = todayInIndia();
-  const { from } = await searchParams;
+  const { from, show } = await searchParams;
+  const ledger = chooseLedger(show);
   const start =
     typeof from === "string" && parseDate(from) !== null ? from : today;
   const { current, cancelled } = await listBookings(
+    ledger,
     start < today ? start : today,
   );
   const upcoming = current.filter(
     ({ status, departure }) => status !== "hold" && departure > today,
   );
-  const gifts = await giftsFor(upcoming);
+  const gifts = await giftsFor(upcoming, ledger);
 
   return (
     <>
@@ -67,20 +72,34 @@ async function Bookings({
       <div className="manage-head">
         <h1>Your bookings</h1>
         <div className="actions">
-          <Link href="/manage/numbers">Your numbers</Link>
+          <Link href={manageUrl(ledger, { path: "/manage/numbers" })}>Your numbers</Link>
           <form action={leave}>
             <button className="link-button">Sign out</button>
           </form>
         </div>
       </div>
-      {isTestMode() && (
+      <LedgerSwitch ledger={ledger} />
+      {ledger === "test" ? (
         <p className="test-note">
           {isRazorpayReady()
             ? "Razorpay is in test mode. These are practice bookings, kept apart from real ones."
-            : "Razorpay isn’t connected yet. These are test bookings, and won’t carry over to real ones. A day after it’s made, a test booking stops blocking its dates."}
+            : "These are test bookings, kept apart from real ones. A day after it’s made, a test booking stops blocking its dates."}
         </p>
+      ) : (
+        isTestMode() && (
+          <p>
+            Guests can’t book online yet, so these are the stays you’ve agreed
+            with them yourself. They’ll keep their dates when online booking
+            opens.
+          </p>
+        )
       )}
-      <Calendar bookings={current} start={start} today={today} />
+      <Calendar
+        bookings={current}
+        ledger={ledger}
+        start={start}
+        today={today}
+      />
 
       <section>
         <h2>Coming up</h2>
@@ -106,7 +125,7 @@ async function Bookings({
           Use this for a stay you’ve agreed by phone or WhatsApp, or to close a
           space for repairs. Nothing is charged.
         </p>
-        <AddForm />
+        <AddForm key={ledger} ledger={ledger} />
       </section>
 
       {cancelled.length > 0 && (
@@ -125,10 +144,12 @@ async function Bookings({
 
 function Calendar({
   bookings,
+  ledger,
   start,
   today,
 }: {
   bookings: Booking[];
+  ledger: Ledger;
   start: string;
   today: string;
 }) {
@@ -147,11 +168,11 @@ function Calendar({
           {formatDate(start)} to {formatDate(addDays(end, -1))}
         </h2>
         <nav className="actions" aria-label="Calendar">
-          <Link href={`/manage?from=${addDays(start, -daysShown)}`}>
+          <Link href={manageUrl(ledger, { from: addDays(start, -daysShown) })}>
             Earlier
           </Link>
-          <Link href="/manage">Today</Link>
-          <Link href={`/manage?from=${end}`}>Later</Link>
+          <Link href={manageUrl(ledger)}>Today</Link>
+          <Link href={manageUrl(ledger, { from: end })}>Later</Link>
         </nav>
       </div>
       <div
@@ -324,12 +345,12 @@ function BookingItem({
               }
               quiet
             >
-              <input type="hidden" name="id" value={id} />
+              <Which booking={booking} />
             </ManageForm>
           </>
         )}
         <ManageForm action={changeDates} label="Change dates">
-          <input type="hidden" name="id" value={id} />
+          <Which booking={booking} />
           <Dates id={`move-${id}`} arrival={arrival} departure={departure} />
           {total > 0 && (
             <p className="field-hint">
@@ -339,7 +360,7 @@ function BookingItem({
         </ManageForm>
         {!isBlock && !booking.payment_id && (
           <ManageForm action={changeDetails} label="Save these details">
-            <input type="hidden" name="id" value={id} />
+            <Which booking={booking} />
             <Agreed id={`agreed-${id}`} booking={booking} />
           </ManageForm>
         )}
@@ -347,7 +368,7 @@ function BookingItem({
           action={cancel}
           label={isBlock ? "Open this space again" : "Cancel this booking"}
         >
-          <input type="hidden" name="id" value={id} />
+          <Which booking={booking} />
           {total > 0 && (
             <div className="field">
               <label htmlFor={`refund-${id}`}>Refund</label>
@@ -375,6 +396,15 @@ function BookingItem({
   );
 }
 
+function Which({ booking }: { booking: Booking }) {
+  return (
+    <>
+      <input type="hidden" name="id" value={booking.id} />
+      <input type="hidden" name="ledger" value={ledgerOf(booking)} />
+    </>
+  );
+}
+
 function CancelledItem({ booking }: { booking: Booking }) {
   const { refund_amount, refund_status, refund_problem } = booking;
   return (
@@ -396,16 +426,17 @@ function CancelledItem({ booking }: { booking: Booking }) {
       </div>
       {refund_amount > 0 && refund_status !== "sent" && (
         <ManageForm action={retryRefund} label="Send the refund">
-          <input type="hidden" name="id" value={booking.id} />
+          <Which booking={booking} />
         </ManageForm>
       )}
     </li>
   );
 }
 
-function AddForm() {
+function AddForm({ ledger }: { ledger: Ledger }) {
   return (
     <ManageForm action={addBooking} label="Add to the calendar">
+      <input type="hidden" name="ledger" value={ledger} />
       <div className="counts">
         <label className="chip">
           <input type="radio" name="kind" value="confirmed" defaultChecked />A

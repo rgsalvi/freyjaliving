@@ -1,6 +1,6 @@
 import { gifts } from "@/content/sharing";
 import type { Booking } from "./bookings";
-import { database, tables } from "./db";
+import { database, tables, visitorLedger, type Ledger } from "./db";
 import { todayInIndia } from "./stays";
 
 export type GiftPick = { name: string; instagram: string; gift: string };
@@ -52,7 +52,7 @@ export async function pickGift(
   { name, instagram, gift }: GiftPick,
 ): Promise<Booking | "unknown" | "full" | "too-many" | "same"> {
   const sql = await database();
-  const names = tables();
+  const names = tables(visitorLedger());
   return sql.begin(async (transaction) => {
     // Locking the booking keeps two women from taking the last gift at once.
     const [booking] = await transaction<Booking[]>`
@@ -82,10 +82,10 @@ export async function pickGift(
 }
 
 /** The gifts picked on these bookings, by booking. */
-export async function giftsFor(bookings: Booking[]) {
-  const sql = await database();
+export async function giftsFor(bookings: Booking[], ledger: Ledger) {
+  const sql = await database(ledger);
   const picks = await sql<(GiftPick & { booking_id: number })[]>`
-    select booking_id, name, instagram, gift from ${sql(tables().gifts)}
+    select booking_id, name, instagram, gift from ${sql(tables(ledger).gifts)}
     where booking_id = any(${bookings.map(({ id }) => id)}::int[])
     order by name`;
   return Map.groupBy(picks, ({ booking_id }) => booking_id);

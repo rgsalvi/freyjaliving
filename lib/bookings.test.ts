@@ -17,6 +17,7 @@ if (url) {
 const { database, tables } = await import("./db");
 const {
   addByHand,
+  availability,
   cancelBooking,
   checkPayment,
   findBooking,
@@ -86,7 +87,7 @@ const paymentFor = (booking: { order_id: string | null; total: number }) => ({
 async function expire(id: number) {
   const sql = await database();
   await sql`
-    update ${sql(tables().bookings)}
+    update ${sql(tables("test").bookings)}
     set expires_at = now() - interval '1 minute' where id = ${id}`;
 }
 
@@ -98,7 +99,9 @@ describe.skipIf(!url)("bookings in the database", () => {
     orderPayments = [];
     isRefundBroken = false;
     const sql = await database();
-    await sql`truncate ${sql(tables().bookings)}, ${sql(tables().bedNights)}, ${sql(tables().gifts)}`;
+    await database("real");
+    await sql`truncate ${sql(tables("real").bookings)}, ${sql(tables("real").bedNights)}, ${sql(tables("real").gifts)}`;
+    await sql`truncate ${sql(tables("test").bookings)}, ${sql(tables("test").bedNights)}, ${sql(tables("test").gifts)}`;
   });
 
   afterAll(async () => (await database()).end());
@@ -135,10 +138,10 @@ describe.skipIf(!url)("bookings in the database", () => {
     await settle(paymentFor(old));
     const sql = await database();
     await sql`
-      update ${sql(tables().bookings)}
+      update ${sql(tables("test").bookings)}
       set space = 'marigold-bed', total = 1470000 where id = ${old.id}`;
     const later = addDays(arrival, 30);
-    expect(await moveBooking(old.id, later, addDays(later, 7))).toMatchObject({
+    expect(await moveBooking("test", old.id, later, addDays(later, 7))).toMatchObject({
       total: 1_470_000,
       beds: old.beds,
     });
@@ -151,7 +154,7 @@ describe.skipIf(!url)("bookings in the database", () => {
     await expect(held("marigold-standard-bed")).rejects.toThrow("taken");
     const sql = await database();
     await sql`
-      update ${sql(tables().bookings)}
+      update ${sql(tables("test").bookings)}
       set paid_at = now() - interval '25 hours' where id = ${whole.id}`;
     await expect(held("marigold-whole")).resolves.toMatchObject({
       status: "hold",
@@ -163,7 +166,7 @@ describe.skipIf(!url)("bookings in the database", () => {
     const addTests = async (total: number, visitor: string) => {
       const sql = await database();
       await sql`
-        insert into ${sql(tables().bookings)}
+        insert into ${sql(tables("test").bookings)}
           (reference, token, status, place, beds, arrival, departure, visitor, payment_id, paid_at)
         select ${visitor} || n, ${visitor} || n, 'cancelled', 'x', '{}',
           ${arrival}, ${departure}, ${visitor}, ${visitor} || n, now()
@@ -180,7 +183,7 @@ describe.skipIf(!url)("bookings in the database", () => {
     const booking = await held("marigold-standard-bed");
     const sql = await database();
     await expect(
-      sql`insert into ${sql(tables().bedNights)}
+      sql`insert into ${sql(tables("test").bedNights)}
         values (${booking.beds[0]}, ${arrival}, ${booking.id})`,
     ).rejects.toThrow("duplicate key");
   });
@@ -296,12 +299,12 @@ describe.skipIf(!url)("bookings in the database", () => {
     const booking = await held("marigold-whole");
     await settle(paymentFor(booking));
     const half = Math.round(booking.total / 2);
-    expect(await cancelBooking(booking.id, half)).toMatchObject({
+    expect(await cancelBooking("test", booking.id, half)).toMatchObject({
       status: "cancelled",
       refund_amount: half,
       refund_status: "sent",
     });
-    expect(await cancelBooking(booking.id, half)).toBeNull();
+    expect(await cancelBooking("test", booking.id, half)).toBeNull();
     expect(refunds).toHaveLength(1);
     await held("marigold-whole");
   });
@@ -310,7 +313,7 @@ describe.skipIf(!url)("bookings in the database", () => {
     const booking = await held("marigold-standard-bed");
     await settle(paymentFor(booking));
     isRefundBroken = true;
-    const cancelled = (await cancelBooking(booking.id, booking.total))!;
+    const cancelled = (await cancelBooking("test", booking.id, booking.total))!;
     expect(cancelled).toMatchObject({
       refund_status: "failed",
       refund_problem: "Your balance is too low.",
@@ -321,18 +324,72 @@ describe.skipIf(!url)("bookings in the database", () => {
 
   it("keeps bookings made by hand and online apart", async () => {
     const [place] = space("marigold-master-room").places;
-    const added = await addByHand(place, "marigold-master-room", arrival, departure, {
+    const added = await addByHand("test", place, "marigold-master-room", arrival, departure, {
       status: "blocked",
       name: undefined,
     });
     expect(added?.status).toBe("blocked");
     await expect(held("marigold-whole")).rejects.toThrow("taken");
     expect(
-      await addByHand(place, "marigold-master-room", arrival, departure, {
+      await addByHand("test", place, "marigold-master-room", arrival, departure, {
         status: "confirmed",
       }),
     ).toBeNull();
-    expect((await listBookings(todayInIndia())).current).toHaveLength(1);
+    expect((await listBookings("test", todayInIndia())).current).toHaveLength(1);
+  });
+
+  it("keeps real stays and tests from ever touching each other", async () => {
+    const whole = space("marigold-whole");
+    const real = (await addByHand("real", whole.places[0], whole.id, arrival, departure, {
+      status: "confirmed",
+      name: "Asha",
+      agreed: 5_000_000,
+    }))!;
+    expect(real).toMatchObject({ is_test: false, status: "confirmed" });
+
+    // Visitors still get the test, with the same dates open to them.
+    const [free] = await availability([whole], arrival, departure);
+    expect(free.free).toBe(true);
+    const tried = await held(whole.id);
+    await settle(paymentFor(tried));
+    expect(tried.is_test).toBe(true);
+
+    // The test doesn't take the space, and a second real stay can't.
+    expect(
+      await addByHand("real", whole.places[0], whole.id, arrival, departure, {
+        status: "confirmed",
+      }),
+    ).toBeNull();
+    const names = async (ledger: "real" | "test") =>
+      (await listBookings(ledger, todayInIndia())).current.map(({ id }) => id);
+    expect(await names("real")).toEqual([real.id]);
+    expect(await names("test")).toEqual([tried.id]);
+    expect(await findBooking(real.token)).toBeUndefined();
+    expect(await findBooking(real.token, "real")).toMatchObject({ id: real.id });
+
+    // Cancelling one leaves the other alone.
+    await cancelBooking("test", tried.id, 0);
+    expect((await findBooking(real.token, "real")).status).toBe("confirmed");
+    const later = addDays(arrival, 30);
+    expect(
+      await moveBooking("real", real.id, later, addDays(later, 7)),
+    ).toMatchObject({ arrival: later, is_test: false, agreed: 5_000_000 });
+  });
+
+  it("never pretends to refund a real payment with test keys", async () => {
+    const whole = space("marigold-whole");
+    const real = (await addByHand("real", whole.places[0], whole.id, arrival, departure, {
+      status: "confirmed",
+    }))!;
+    const sql = await database();
+    await sql`
+      update ${sql(tables("real").bookings)}
+      set payment_id = 'pay_real', total = 100 where id = ${real.id}`;
+    expect(await cancelBooking("real", real.id, 100)).toMatchObject({
+      status: "cancelled",
+      refund_status: "failed",
+    });
+    expect(refunds).toHaveLength(0);
   });
 
   it("moves a booking, even onto some of its own nights", async () => {
@@ -340,7 +397,7 @@ describe.skipIf(!url)("bookings in the database", () => {
     await settle(paymentFor(booking));
     const later = addDays(arrival, 3);
     expect(
-      await moveBooking(booking.id, later, addDays(later, 7)),
+      await moveBooking("test", booking.id, later, addDays(later, 7)),
     ).toMatchObject({ arrival: later });
     const other = await hold(
       space("marigold-whole"),
@@ -351,7 +408,7 @@ describe.skipIf(!url)("bookings in the database", () => {
     );
     expect(typeof other).toBe("object");
     expect(
-      await moveBooking(booking.id, addDays(arrival, 18), addDays(arrival, 25)),
+      await moveBooking("test", booking.id, addDays(arrival, 18), addDays(arrival, 25)),
     ).toBeNull();
   });
 });

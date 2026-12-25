@@ -205,10 +205,10 @@ describe.skipIf(!url)("notes in the database", () => {
 
   it("saves them, and saves over them", async () => {
     const notes = { ...noNotes, costs: { marigold: 5 }, loved: "Tarts" };
-    await saveNotes("2099-1", notes);
-    expect(await readNotes("2099-1")).toEqual(notes);
-    await saveNotes("2099-1", { ...notes, shared_cost: 7, loved: "" });
-    expect(await readNotes("2099-1")).toEqual({ ...notes, shared_cost: 7, loved: "" });
-    expect(await readNotes("2099-2")).toEqual(noNotes);
+    await saveNotes("2099-1", notes, "test");
+    expect(await readNotes("2099-1", "test")).toEqual(notes);
+    await saveNotes("2099-1", { ...notes, shared_cost: 7, loved: "" }, "test");
+    expect(await readNotes("2099-1", "test")).toEqual({ ...notes, shared_cost: 7, loved: "" });
+    expect(await readNotes("2099-2", "test")).toEqual(noNotes);
   });
 });

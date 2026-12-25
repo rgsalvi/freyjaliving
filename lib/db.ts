@@ -29,11 +29,19 @@ const shared = globalThis as { freyjaDb?: { sql: Sql; ready: Set<string> } };
 export const isDatabaseReady = () => Boolean(process.env.DATABASE_URL);
 
 /**
- * Bookings made with Razorpay's test keys are kept in their own tables, so they
- * never take a real space.
+ * Real and test bookings are kept in their own tables, so a test never takes a
+ * real space, and a real stay never gets in a tester's way.
  */
-export function tables() {
-  const schema = isTestMode() ? "booking_test" : "booking_live";
+export type Ledger = "real" | "test";
+
+/** Where visitors' own bookings go. Without live Razorpay keys, they're tests. */
+export const visitorLedger = (): Ledger => (isTestMode() ? "test" : "real");
+
+export const ledgerOf = ({ is_test }: { is_test: boolean }): Ledger =>
+  is_test ? "test" : "real";
+
+export function tables(ledger: Ledger) {
+  const schema = ledger === "test" ? "booking_test" : "booking_live";
   return {
     schema,
     bookings: `${schema}.bookings`,
@@ -45,21 +53,22 @@ export function tables() {
 }
 
 /** Connects, and creates the tables the first time. */
-export async function database() {
+export async function database(ledger = visitorLedger()) {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("Set DATABASE_URL in Vercel.");
   shared.freyjaDb ??= { sql: connect(url), ready: new Set() };
   const { sql, ready } = shared.freyjaDb;
-  const { schema } = tables();
+  const { schema } = tables(ledger);
   if (!ready.has(schema)) {
-    await sql.begin(createTables);
+    await sql.begin((transaction) => createTables(transaction, ledger));
     ready.add(schema);
   }
   return sql;
 }
 
-async function createTables(sql: Transaction) {
-  const { schema, bookings, bedNights, signIns, gifts, quarters } = tables();
+async function createTables(sql: Transaction, ledger: Ledger) {
+  const { schema, bookings, bedNights, signIns, gifts, quarters } =
+    tables(ledger);
   await sql`select pg_advisory_xact_lock(7410)`;
   await sql`create schema if not exists ${sql(schema)}`;
   await sql`
@@ -103,6 +112,10 @@ async function createTables(sql: Transaction) {
   // For stays agreed elsewhere: the price in paise, before GST.
   await sql`
     alter table ${sql(bookings)} add column if not exists agreed integer`;
+  // So that a booking says which kind it is, wherever it's used.
+  await sql`
+    alter table ${sql(bookings)}
+    add column if not exists is_test boolean not null default ${sql.unsafe(String(ledger === "test"))}`;
   // The key means no bed can ever be given to two bookings on the same night.
   await sql`
     create table if not exists ${sql(bedNights)} (
