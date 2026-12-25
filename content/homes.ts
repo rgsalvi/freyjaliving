@@ -67,6 +67,13 @@ export type Home = {
 /** The shortest stay offered, in nights. */
 export const minimumNights = 7;
 
+/** Every home and floor has these. */
+const thingsToBorrow = {
+  name: "Things to borrow",
+  detail:
+    "Hairdryer, straightener, steamer. Just ask, and save the suitcase space for shoes.",
+};
+
 export const marigold: Home = {
   slug: "marigold",
   name: "Marigold",
@@ -112,6 +119,7 @@ export const marigold: Home = {
       detail:
         "For reading, talking or doing very little. Unless you’ve taken the whole apartment, you share these with the other guests.",
     },
+    thingsToBorrow,
   ],
   stayOptions: [
     {
@@ -251,6 +259,7 @@ export const ensoVilla: Home = {
       detail:
         "Room for bikes and a car, which you can’t count on everywhere in Goa.",
     },
+    thingsToBorrow,
     {
       name: "The same service",
       detail:
