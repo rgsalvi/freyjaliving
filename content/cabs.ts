@@ -1,4 +1,4 @@
-/** What our trusted taxi drivers charge, in rupees. */
+/** What our trusted taxi drivers charge this season, in rupees. */
 export const cabs = {
   cars: [
     { name: "Small car", example: "like a Baleno" },
@@ -8,8 +8,7 @@ export const cabs = {
   trips: [
     { name: "Mopa airport", detail: "One way", fares: [800, 1200] },
     { name: "Dabolim airport", detail: "One way", fares: [1500, 1800] },
-    { name: "Half day", detail: "4 hours or 40 km", fares: [800, 1200] },
-    { name: "Full day", detail: "8 hours or 80 km", fares: [1500, 2000] },
+    { name: "Full day", detail: "8 hours or 80 km", fares: [2200, 2500] },
   ],
   extraHour: 200,
   extraKm: 25,
