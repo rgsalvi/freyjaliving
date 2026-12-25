@@ -274,8 +274,8 @@ export default function HomePage() {
           )}
           <p>
             Dinner ran late? A Friend of Freyja will drive you home. They’re
-            taxi drivers we’ve trusted for years, and you’ll know the fare
-            before you set off.
+            taxi drivers we’ve trusted for years. You’ll know the fare before
+            you get in, and you pay the driver directly.
           </p>
           <Link href="/living-with-us#explore" className="text-link">
             Getting around

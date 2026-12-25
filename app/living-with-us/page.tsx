@@ -157,8 +157,8 @@ export default function LivingPage() {
             )}
             <p>
               Dinner ran late? A Friend of Freyja will drive you home. They’re
-              police-verified taxi drivers we’ve trusted for years, and you’ll
-              know the fare before you set off.
+              police-verified taxi drivers we’ve trusted for years. You’ll know
+              the fare before you get in, and you pay the driver directly.
             </p>
             <p>
               There are low-speed e-bikes for the quiet roads nearby, with a
@@ -167,7 +167,8 @@ export default function LivingPage() {
             </p>
             <p>
               Always wear a helmet, and never ride after drinking. A car and
-              driver cost extra, so ask us for a price.
+              driver cost extra. Ask us for the price first, and pay the driver
+              directly.
             </p>
             <p>
               Coming on your own wheels? Both homes have ample parking for bikes
