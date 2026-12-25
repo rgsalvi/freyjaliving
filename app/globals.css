@@ -2502,3 +2502,44 @@ li:nth-child(4n + 3) > .portrait {
     gap: 4rem;
   }
 }
+
+/* Cab fares */
+
+.cab-fares table {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  border-collapse: collapse;
+}
+
+.cab-fares :is(th, td) {
+  padding: 1.25rem 0.75rem 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--wine);
+  text-align: left;
+  vertical-align: top;
+}
+
+.cab-fares :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.cab-fares thead th {
+  padding-top: 0;
+  font-weight: 600;
+}
+
+.cab-fares tbody th {
+  font: 400 clamp(1.1875rem, 1rem + 0.9vw, 1.625rem) / 1.2 var(--display);
+}
+
+.cab-fares td {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.cab-fares small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--body);
+}
