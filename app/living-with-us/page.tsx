@@ -156,10 +156,14 @@ export default function LivingPage() {
               </p>
             )}
             <p>
+              Dinner ran late? A Friend of Freyja will drive you home. They’re
+              police-verified taxi drivers we’ve trusted for years, and you’ll
+              know the fare before you set off.
+            </p>
+            <p>
               There are low-speed e-bikes for the quiet roads nearby, with a
-              helmet for every ride. They’re free to use while you stay. For an
-              evening out, or a day further away, we can arrange a car and a
-              driver.
+              helmet for every ride. They’re free to use while you stay. For a
+              day further away, we can arrange a car and a driver.
             </p>
             <p>
               Always wear a helmet, and never ride after drinking. A car and

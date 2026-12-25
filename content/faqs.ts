@@ -144,7 +144,8 @@ export const faqGroups: FaqGroup[] = [
                 `From ${pilots.starts}, our women bike pilots will take you around between 7am and 7pm. The rides will be free, and only for Freyja guests. We are starting with two bikes, so tell us when you would like to go and we will do our best to fit you in. Always wear a helmet.`,
               ]
             : []),
-          "We keep low-speed e-bikes and helmets for local roads, and they are free for you to use. For an evening out, or a day further away, we can help you hire a car and driver. That costs extra, so ask us for a price.",
+          "Dinner ran late? A Friend of Freyja will drive you home. They are police-verified taxi drivers we have trusted for years, and you will know the fare before you set off.",
+          "We keep low-speed e-bikes and helmets for local roads, and they are free for you to use. For a day further away, we can help you hire a car and driver. That costs extra, so ask us for a price.",
           "On an e-bike, always wear a helmet, follow traffic rules, never ride after drinking, and lock the bike when you park it.",
         ],
       },
@@ -219,7 +220,7 @@ export const faqGroups: FaqGroup[] = [
         question: "Can I have friends over?",
         answer: [
           pilots.show
-            ? `${visitors.sharing} Our rides run from 7am to 7pm.`
+            ? `${visitors.sharing} Our bike rides run from 7am to 7pm. After that, a Friend of Freyja can drive you home.`
             : visitors.sharing,
           visitors.wholeHome,
           "Enjoy a drink and good company. We just ask for no parties or events, including when you have booked the whole home.",

@@ -272,6 +272,11 @@ export default function HomePage() {
               .
             </p>
           )}
+          <p>
+            Dinner ran late? A Friend of Freyja will drive you home. They’re
+            taxi drivers we’ve trusted for years, and you’ll know the fare
+            before you set off.
+          </p>
           <Link href="/living-with-us#explore" className="text-link">
             Getting around
           </Link>
