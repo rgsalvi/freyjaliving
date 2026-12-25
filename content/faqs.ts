@@ -146,7 +146,7 @@ export const faqGroups: FaqGroup[] = [
             : []),
           "Dinner ran late? One of our trusted taxi drivers will drive you home. Call us when you need one. Advance notice would be great to make your ride smoother.",
           "Our taxi drivers are men who have been driving our own team around Goa for years, and the police have verified them. You will know the fare before you get in, and you pay the driver directly when you are dropped off, by UPI or in cash.",
-          "We keep low-speed e-bikes and helmets for local roads, and they are free for you to use. For a day further away, we can help you hire a car and driver. That costs extra. Ask us for the price first, and pay the driver directly when you are dropped off.",
+          "We keep low-speed e-bikes and helmets for local roads, and they are free for you to use. For a day further away, we can help you hire a car and driver. That costs extra too. All the fares are on our Living with us page.",
           "On an e-bike, always wear a helmet, follow traffic rules, never ride after drinking, and lock the bike when you park it.",
         ],
       },

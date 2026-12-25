@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CabFares } from "@/components/cab-fares";
 import { Closing } from "@/components/closing";
 import { MilestoneGift } from "@/components/milestone-gift";
 import { Photo } from "@/components/photo";
@@ -26,6 +27,7 @@ export default function LivingPage() {
           <a href="#your-corner">Getting ready</a>
           <a href="#support">Support</a>
           <a href="#explore">Getting around</a>
+          <a href="#cab-fares">Cab fares</a>
         </nav>
       </section>
 
@@ -167,8 +169,8 @@ export default function LivingPage() {
             </p>
             <p>
               Always wear a helmet, and never ride after drinking. A car and
-              driver cost extra. Ask us for the price first, and pay the driver
-              directly.
+              driver cost extra, and <a href="#cab-fares">here are the fares</a>
+              .
             </p>
             <p>
               Coming on your own wheels? Both homes have ample parking for bikes
@@ -185,6 +187,8 @@ export default function LivingPage() {
           />
         </div>
       </section>
+
+      <CabFares />
 
       <MilestoneGift />
       <Closing />
