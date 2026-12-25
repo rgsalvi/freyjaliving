@@ -253,7 +253,7 @@ export async function emailConfirmation(booking: Booking) {
           },
           {
             title: "What to leave at home",
-            text: "Your bathrobe. We’ll have one ready for you, along with fresh linen.",
+            text: "Your bathrobe. We’ll have one ready for you, along with fresh linen. And your hairdryer. We have one, plus a straightener, and a steamer for the dress that didn’t survive the suitcase. Just ask.",
           },
           { title: "If your plans change", text: refundPromise(booking) },
         ],
