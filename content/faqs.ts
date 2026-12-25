@@ -125,7 +125,7 @@ export const faqGroups: FaqGroup[] = [
         question: "What if I fall ill during my stay?",
         answer: [
           "Under the weather? There’s a nurse and a doctor on call, and the soup’s on us.",
-          "In an emergency, call 112 first. It’s India’s number for an ambulance, the police or the fire service. Then tell us.",
+          "In an emergency, call 108 for an ambulance first. Then tell us.",
         ],
       },
       {
