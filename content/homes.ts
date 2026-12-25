@@ -74,6 +74,12 @@ const thingsToBorrow = {
     "Hairdryer, straightener, steamer. Just ask, and save the suitcase space for shoes.",
 };
 
+const itSupport = {
+  name: "IT support",
+  detail:
+    "Moody laptop? Stubborn phone? Tell us before you tell your boss. We’ll get you back online. On a call, or over coffee nearby, because home stays women-only. Monday to Saturday, 10am to 6pm.",
+};
+
 export const marigold: Home = {
   slug: "marigold",
   name: "Marigold",
@@ -119,6 +125,7 @@ export const marigold: Home = {
       detail:
         "For reading, talking or doing very little. Unless you’ve taken the whole apartment, you share these with the other guests.",
     },
+    itSupport,
     thingsToBorrow,
   ],
   stayOptions: [
@@ -259,6 +266,7 @@ export const ensoVilla: Home = {
       detail:
         "Room for bikes and a car, which you can’t count on everywhere in Goa.",
     },
+    itSupport,
     thingsToBorrow,
     {
       name: "The same service",
