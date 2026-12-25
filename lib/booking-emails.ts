@@ -1,7 +1,7 @@
 import { findSpace } from "@/content/booking";
 import { checkIn, checkOut } from "@/content/policies";
 import { gifts, hasGifts, instagramName, sharingPath } from "@/content/sharing";
-import { site } from "@/content/site";
+import { site, whatsappLinkWith } from "@/content/site";
 import { markEmailed, type Booking } from "./bookings";
 import { sendEmail } from "./email";
 import { render, type Design, type Part } from "./email-design";
@@ -205,6 +205,46 @@ const share = ({ reference }: Booking): Part[] =>
       ]
     : [];
 
+/** What we'd like to know before she arrives. Her answers open our WhatsApp chat. */
+function questions(booking: Booking): Part[] {
+  const name = firstName(booking);
+  const whatsapp = whatsappLinkWith(
+    [
+      `Hi Freyja, ${name ? `it’s ${name}, ` : "this is about "}${isTestMode() ? "test " : ""}booking ${booking.reference}.`,
+      "I don’t eat: ",
+      "Pillow, soft or hard: ",
+      "This would make my trip better: ",
+    ].join("\n\n"),
+  );
+  const isGroup = Number(booking.women) > 1;
+  return [
+    { type: "heading", text: "Help us get your home ready" },
+    {
+      type: "text",
+      text: [
+        "Is there anything you don’t eat, or can’t?",
+        "Soft or hard pillows?",
+        "And is there anything we could do to make this trip better for you? Big or small. We’ll do our best.",
+        ...(isGroup ? ["Coming with others? Tell us for each of you."] : []),
+      ].join("\n\n"),
+    },
+    ...(whatsapp
+      ? [
+          {
+            type: "button",
+            link: { label: "Tell us on WhatsApp", href: whatsapp },
+          } as const,
+        ]
+      : []),
+    {
+      type: "text",
+      text: whatsapp
+        ? "Not on WhatsApp? Just reply to this email."
+        : "Just reply to this email.",
+    },
+  ];
+}
+
 export async function emailConfirmation(booking: Booking) {
   const home = findSpace(booking.space)?.home.name ?? "Freyja";
   await toGuest(booking, `Your stay is booked, ${booking.reference}`, {
@@ -239,6 +279,7 @@ export async function emailConfirmation(booking: Booking) {
         type: "button",
         link: { label: "See your booking and receipt", href: bookingUrl(booking) },
       },
+      ...questions(booking),
       { type: "heading", text: "Before you arrive" },
       {
         type: "list",
