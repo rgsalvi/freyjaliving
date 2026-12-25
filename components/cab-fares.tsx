@@ -7,8 +7,8 @@ export function CabFares() {
       <div className="split-list-head">
         <h2>What the cab costs. ’Cause, Goa.</h2>
         <p>
-          Pay the driver directly when you’re dropped off, by UPI or in cash.
-          Freyja never takes a commission.
+          These are this season’s fares. Pay the driver directly when you’re
+          dropped off, by UPI or in cash. Freyja never takes a commission.
         </p>
       </div>
       <div>
@@ -47,7 +47,7 @@ export function CabFares() {
           </tbody>
         </table>
         <p>
-          Night is 8pm to 6am. If you go over a half or full day, it’s{" "}
+          Night is 8pm to 6am. If you go over a full day, it’s{" "}
           {rupees(cabs.extraHour)} for each extra hour and{" "}
           {rupees(cabs.extraKm)} for each extra kilometre, and 25% more at
           night.
