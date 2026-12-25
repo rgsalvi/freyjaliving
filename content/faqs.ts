@@ -124,9 +124,9 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What if I fall ill during my stay?",
         answer: [
-          "Under the weather? We’re on call with a doctor, nurse and hot soup. On us. Always.",
-          "The doctor, the nurse and the soup are on us. If you need more than that, such as a hospital, we’ll help you get there, and that part is yours to pay.",
           "In an emergency, call 108 for an ambulance first. Then tell us.",
+          "Under the weather? We’re on call with a doctor, nurse and hot soup. On us. Always.",
+          "The doctor, the nurse and the soup are on us. We’ll even get you to a hospital if needed.",
         ],
       },
       {
