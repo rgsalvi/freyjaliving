@@ -156,14 +156,19 @@ export default function LivingPage() {
               </p>
             )}
             <p>
+              Dinner ran late? One of our trusted taxi drivers will drive you
+              home. Call us when you need one. Advance notice would be great to
+              make your ride smoother.
+            </p>
+            <p>
               There are low-speed e-bikes for the quiet roads nearby, with a
-              helmet for every ride. They’re free to use while you stay. For an
-              evening out, or a day further away, we can arrange a car and a
-              driver.
+              helmet for every ride. They’re free to use while you stay. For a
+              day further away, we can arrange a car and a driver.
             </p>
             <p>
               Always wear a helmet, and never ride after drinking. A car and
-              driver cost extra, so ask us for a price.
+              driver cost extra. Ask us for the price first, and pay the driver
+              directly.
             </p>
             <p>
               Coming on your own wheels? Both homes have ample parking for bikes

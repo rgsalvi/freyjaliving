@@ -272,6 +272,11 @@ export default function HomePage() {
               .
             </p>
           )}
+          <p>
+            Dinner ran late? One of our trusted taxi drivers will drive you
+            home. Call us when you need one. Advance notice would be great to
+            make your ride smoother.
+          </p>
           <Link href="/living-with-us#explore" className="text-link">
             Getting around
           </Link>
