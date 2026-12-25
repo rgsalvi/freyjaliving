@@ -53,6 +53,10 @@ export function CabFares() {
           night.
         </p>
         <p>
+          It’s high season, so a short ride home costs more than usual. We’ll
+          tell you the fare before you get in.
+        </p>
+        <p>
           Tolls are extra, and so is parking, though most restaurants don’t
           charge for it.
         </p>
