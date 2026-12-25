@@ -113,8 +113,8 @@ export default function HomePage() {
             <div>
               <dt>IT support with every stay</dt>
               <dd>
-                Moody laptop? Stubborn phone? Tell us before you tell your boss.
-                Monday to Saturday, 10am to 6pm.
+                Moody laptop? Stubborn phone? Tell us before you throw it in the
+                sea. Monday to Saturday, 10am to 6pm.
               </dd>
             </div>
             <div>
