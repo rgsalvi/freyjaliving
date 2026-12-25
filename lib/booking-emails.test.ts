@@ -113,7 +113,10 @@ describe("booking emails", () => {
     await announceMove(stay);
     await announceCancellation(stay);
     for (const { subject, html, text } of sent) {
-      expect(subject + html + text).not.toMatch(/\btest\b|receipt|₹/i);
+      expect(decodeURIComponent(subject + text)).not.toMatch(
+        /\btest\b|receipt|₹/i,
+      );
+      expect(html).not.toMatch(/\btest\b|test%20|receipt|₹/i);
     }
     // The post can't be shared yet, so it isn't offered.
     expect(sent[0].text).not.toContain("/coming-to-freyja");
@@ -161,9 +164,7 @@ describe("booking emails", () => {
     expect(sent[0].text).toContain("Soft or hard pillows?");
     expect(sent[0].text).toContain("Tell us for each of you.");
     expect(messageIn(sent[0])).toMatch(/^Hi Freyja, it’s Asha, test booking FL-TEST12\./);
-    vi.stubEnv("RAZORPAY_KEY_ID", "rzp_live_x");
-    vi.stubEnv("RAZORPAY_KEY_SECRET", "secret");
-    await emailConfirmation({ ...booking, women: 1, name: null });
+    await emailConfirmation({ ...booking, is_test: false, women: 1, name: null });
     expect(sent[1].text).not.toContain("Tell us for each of you.");
     expect(messageIn(sent[1])).toMatch(/^Hi Freyja, this is about booking FL-TEST12\./);
   });

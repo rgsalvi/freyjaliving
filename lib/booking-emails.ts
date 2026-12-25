@@ -215,7 +215,7 @@ function questions(booking: Booking): Part[] {
   const name = firstName(booking);
   const whatsapp = whatsappLinkWith(
     [
-      `Hi Freyja, ${name ? `it’s ${name}, ` : "this is about "}${isTestMode() ? "test " : ""}booking ${booking.reference}.`,
+      `Hi Freyja, ${name ? `it’s ${name}, ` : "this is about "}${booking.is_test ? "test " : ""}booking ${booking.reference}.`,
       "I don’t eat: ",
       "Pillow, soft or hard: ",
       "This would make my trip better: ",
