@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChairsPreview } from "@/components/chairs";
 import { Closing } from "@/components/closing";
 import { MilestoneGift } from "@/components/milestone-gift";
 import { Photo } from "@/components/photo";
@@ -187,6 +188,8 @@ export default function HomePage() {
           />
         </div>
       </section>
+
+      <ChairsPreview />
 
       <section className="company wrap">
         <Photo

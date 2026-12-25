@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Chairs } from "@/components/chairs";
 import { Closing } from "@/components/closing";
 import { Photo } from "@/components/photo";
 import { Pilots } from "@/components/pilots";
@@ -41,6 +42,8 @@ export default function FreyjaWayPage() {
         />
       </section>
 
+      <Chairs />
+
       <section className="chapter chapter-photo-left wrap">
         <Photo
           name="callAtWork"
@@ -66,9 +69,9 @@ export default function FreyjaWayPage() {
           <div>
             <h2>The joy of being looked after.</h2>
             <p>
-              Fresh linen. A good lamp to work by. Morning tea and breakfast,
-              made for you. Rooms that are tidied every day, and washing that
-              comes back clean every week.
+              Fresh linen. Morning tea and breakfast, made for you. Rooms that
+              are tidied every day, and washing that comes back clean every
+              week.
             </p>
             <p>
               None of it is grand. It’s the kind of care that gives you back an
