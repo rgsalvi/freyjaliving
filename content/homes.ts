@@ -80,6 +80,11 @@ const itSupport = {
     "Moody laptop? Stubborn phone? Tell us. We got you. On a call, or over coffee nearby, because home stays women-only. Monday to Saturday, 10am to 6pm.",
 };
 
+const underTheWeather = {
+  name: "Under the weather?",
+  detail: "There’s a nurse and a doctor on call, and the soup’s on us.",
+};
+
 export const marigold: Home = {
   slug: "marigold",
   name: "Marigold",
@@ -126,6 +131,7 @@ export const marigold: Home = {
         "For reading, talking or doing very little. Unless you’ve taken the whole apartment, you share these with the other guests.",
     },
     itSupport,
+    underTheWeather,
     thingsToBorrow,
   ],
   stayOptions: [
@@ -267,6 +273,7 @@ export const ensoVilla: Home = {
         "Room for bikes and a car, which you can’t count on everywhere in Goa.",
     },
     itSupport,
+    underTheWeather,
     thingsToBorrow,
     {
       name: "The same service",

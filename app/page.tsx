@@ -118,6 +118,12 @@ export default function HomePage() {
               </dd>
             </div>
             <div>
+              <dt>Under the weather?</dt>
+              <dd>
+                There’s a nurse and a doctor on call, and the soup’s on us.
+              </dd>
+            </div>
+            <div>
               <dt>A team that takes care of the details</dt>
               <dd>
                 An all-women team in the home, a concierge through the day and

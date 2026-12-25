@@ -122,6 +122,13 @@ export const faqGroups: FaqGroup[] = [
         ],
       },
       {
+        question: "What if I fall ill during my stay?",
+        answer: [
+          "Under the weather? There’s a nurse and a doctor on call, and the soup’s on us.",
+          "In an emergency, call 112 first. It’s India’s number for an ambulance, the police or the fire service. Then tell us.",
+        ],
+      },
+      {
         question: "Is there parking?",
         answer: [
           "Yes. Marigold and Enso Villa both have ample parking for bikes and a car.",
