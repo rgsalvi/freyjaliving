@@ -259,6 +259,10 @@ export async function emailConfirmation(booking: Booking) {
         ],
       },
       ...share(booking),
+      {
+        type: "text",
+        text: "Bring the work, the worries and the good shoes. We got you.",
+      },
     ],
   });
   await markEmailed(booking.id, "emailed_at");
