@@ -40,6 +40,7 @@ export function tables() {
     bedNights: `${schema}.bed_nights`,
     signIns: `${schema}.sign_ins`,
     gifts: `${schema}.gifts`,
+    quarters: `${schema}.quarters`,
   };
 }
 
@@ -58,7 +59,7 @@ export async function database() {
 }
 
 async function createTables(sql: Transaction) {
-  const { schema, bookings, bedNights, signIns, gifts } = tables();
+  const { schema, bookings, bedNights, signIns, gifts, quarters } = tables();
   await sql`select pg_advisory_xact_lock(7410)`;
   await sql`create schema if not exists ${sql(schema)}`;
   await sql`
@@ -99,6 +100,9 @@ async function createTables(sql: Transaction) {
   await sql`
     alter table ${sql(bookings)}
     add column if not exists team_emailed_at timestamptz`;
+  // For stays agreed elsewhere: the price in paise, before GST.
+  await sql`
+    alter table ${sql(bookings)} add column if not exists agreed integer`;
   // The key means no bed can ever be given to two bookings on the same night.
   await sql`
     create table if not exists ${sql(bedNights)} (
@@ -123,5 +127,16 @@ async function createTables(sql: Transaction) {
       gift text not null,
       picks integer not null default 1,
       primary key (booking_id, instagram)
+    )`;
+  // What the bookings can't tell us about a quarter. Costs are in rupees.
+  await sql`
+    create table if not exists ${sql(quarters)} (
+      id text primary key,
+      costs jsonb not null default '{}',
+      shared_cost integer,
+      sent_by_friends integer,
+      loved text not null default '',
+      missed text not null default '',
+      next text not null default ''
     )`;
 }

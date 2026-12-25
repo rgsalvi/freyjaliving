@@ -45,6 +45,8 @@ export type Booking = {
   gst_percent: number;
   gst: number;
   total: number;
+  /** The price in paise, before GST, of a stay agreed elsewhere. */
+  agreed: number | null;
   order_id: string | null;
   payment_id: string | null;
   paid_at: Date | null;
@@ -470,7 +472,10 @@ export async function addByHand(
   space: string | null,
   arrival: string,
   departure: string,
-  details: Partial<Guest> & { status: "confirmed" | "blocked" },
+  details: Partial<Guest> & {
+    status: "confirmed" | "blocked";
+    agreed?: number;
+  },
 ) {
   return change(async (sql) => {
     const taken = await takenFrom(sql, todayInIndia());
@@ -484,6 +489,21 @@ export async function addByHand(
       departure,
     });
   });
+}
+
+/** Corrects what was agreed for a booking added by hand. */
+export async function changeAgreed(
+  id: number,
+  women: number | null,
+  agreed: number | null,
+) {
+  const sql = await database();
+  const [booking] = await sql<Booking[]>`
+    update ${sql(tables().bookings)} set women = ${women}, agreed = ${agreed}
+    where id = ${id} and status = 'confirmed' and payment_id is null
+      and (${women}::int is null or ${women}::int <= cardinality(beds))
+    returning *`;
+  return booking;
 }
 
 /** Moves a booking to other dates, in the same place if possible. */

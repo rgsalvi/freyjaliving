@@ -2158,6 +2158,117 @@ li:nth-child(4n + 3) > .portrait {
   }
 }
 
+.numbers-homes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 2.5rem 4rem;
+}
+
+.numbers-homes > div {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  max-width: 36rem;
+}
+
+.number {
+  color: var(--wine);
+  font-family: var(--display);
+  font-size: 2.75rem;
+  line-height: 1.15;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1.5rem 2.5rem;
+}
+
+.tiles > div {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.tiles .number {
+  font-size: 2rem;
+}
+
+.meters {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.meters > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: center;
+}
+
+.meters dd {
+  display: grid;
+  grid-template-columns: 1fr 5rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter {
+  overflow: hidden;
+  height: 0.75rem;
+  border-radius: 0.25rem;
+  background: var(--line);
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 0 0.25rem 0.25rem 0;
+  background: var(--brick);
+}
+
+.sums > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.sums dd {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.sums > .sums-total {
+  border-top: 2px solid var(--wine);
+  color: var(--wine);
+  font-weight: 500;
+}
+
+.numbers-missing {
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.copy-text {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 42rem;
+}
+
+.copy-text > p:first-child {
+  width: 100%;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
 .calendar {
   overflow-x: auto;
   border: 1px solid var(--line);
