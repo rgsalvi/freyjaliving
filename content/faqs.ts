@@ -110,7 +110,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is included?",
         answer: [
-          "Breakfast made by our chef every morning, daily housekeeping, weekly washing, 300-thread-count linen, a serviced kitchen, IT support and the use of our e-bikes. Washing means laundry. It does not include dry cleaning.",
+          "Breakfast made by our chef every morning, daily housekeeping, weekly washing, 300-thread-count linen, a serviced kitchen, IT support, a doctor and nurse on call, and the use of our e-bikes. Washing means laundry. It does not include dry cleaning.",
           "IT support is there for a moody laptop or a stubborn phone, Monday to Saturday, 10am to 6pm. We help on a call or nearby, because home stays women-only.",
         ],
       },
@@ -124,7 +124,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What if I fall ill during my stay?",
         answer: [
-          "Under the weather? There’s a nurse and a doctor on call, and the soup’s on us.",
+          "Under the weather? We’re on call with a doctor, nurse and hot soup. On us. Always.",
           "In an emergency, call 108 for an ambulance first. Then tell us.",
         ],
       },

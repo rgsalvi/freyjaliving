@@ -120,7 +120,7 @@ export default function HomePage() {
             <div>
               <dt>Under the weather?</dt>
               <dd>
-                There’s a nurse and a doctor on call, and the soup’s on us.
+                We’re on call with a doctor, nurse and hot soup. On us. Always.
               </dd>
             </div>
             <div>

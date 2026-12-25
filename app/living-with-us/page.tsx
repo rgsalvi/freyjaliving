@@ -131,8 +131,8 @@ export default function LivingPage() {
             <li>Police-verified drivers, when you’d like a car</li>
           </ul>
           <p>
-            Under the weather? There’s a nurse and a doctor on call, and the
-            soup’s on us.
+            Under the weather? We’re on call with a doctor, nurse and hot soup.
+            On us. Always.
           </p>
           <p>
             We’ll give you the contact details privately when you check in, and

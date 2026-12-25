@@ -82,7 +82,7 @@ const itSupport = {
 
 const underTheWeather = {
   name: "Under the weather?",
-  detail: "There’s a nurse and a doctor on call, and the soup’s on us.",
+  detail: "We’re on call with a doctor, nurse and hot soup. On us. Always.",
 };
 
 export const marigold: Home = {
