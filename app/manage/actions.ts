@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { refresh } from "next/cache";
 import { spaces } from "@/content/booking";
+import { homes } from "@/content/homes";
 import {
   announce,
   announceCancellation,
@@ -14,6 +15,7 @@ import {
 import {
   addByHand,
   cancelBooking,
+  changeAgreed,
   checkPayment,
   getBooking,
   moveBooking,
@@ -27,8 +29,12 @@ import {
   signInWith,
   signOut,
 } from "@/lib/manager";
+import { saveNotes } from "@/lib/quarters";
 import { isRazorpayReady } from "@/lib/razorpay";
 import { money, refundPercent, todayInIndia } from "@/lib/stays";
+
+/** Two crore, which also fits in the database when it is in paise. */
+const mostRupees = 20_000_000;
 
 export type Result = { ok: boolean; message: string } | null;
 
@@ -78,6 +84,23 @@ function readDates(form: FormData) {
     : null;
 }
 
+/** A whole number, or null if it's empty or isn't one. */
+function readNumber(form: FormData, name: string, most: number) {
+  const value = text(form, name);
+  const number = Number(value);
+  return value && Number.isInteger(number) && number >= 0 && number <= most
+    ? number
+    : null;
+}
+
+/** In paise, from an amount in rupees. */
+function readAgreed(form: FormData) {
+  const rupees = readNumber(form, "agreed", mostRupees);
+  return rupees === null ? null : rupees * 100;
+}
+
+const readWomen = (form: FormData) => readNumber(form, "women", 10) || null;
+
 const datesProblem: Result = {
   ok: false,
   message: "Choose both dates, with the departure after the arrival.",
@@ -103,6 +126,10 @@ export async function addBooking(_: Result, form: FormData): Promise<Result> {
   if (email && !isEmail(email)) {
     return { ok: false, message: "Check the email address." };
   }
+  const women = readWomen(form);
+  if (!isBlock && women && women > place.beds.length) {
+    return { ok: false, message: `${place.name} doesn’t sleep that many.` };
+  }
   const booking = await addByHand(
     place,
     space.id,
@@ -114,6 +141,8 @@ export async function addBooking(_: Result, form: FormData): Promise<Result> {
       email: isBlock ? undefined : email || undefined,
       phone: text(form, "phone") || undefined,
       message: text(form, "message") || undefined,
+      women: isBlock ? undefined : (women ?? undefined),
+      agreed: isBlock ? undefined : (readAgreed(form) ?? undefined),
     },
   );
   if (!booking) return placeProblem;
@@ -145,6 +174,43 @@ export async function changeDates(_: Result, form: FormData): Promise<Result> {
   if (moved.status === "confirmed") await announceMove(moved);
   refresh();
   return { ok: true, message: "The dates are changed." };
+}
+
+export async function changeDetails(_: Result, form: FormData): Promise<Result> {
+  await requireManager();
+  const changed = await changeAgreed(
+    Number(form.get("id")),
+    readWomen(form),
+    readAgreed(form),
+  );
+  if (!changed) {
+    return { ok: false, message: "Not saved. Check how many women are coming." };
+  }
+  refresh();
+  return { ok: true, message: "Saved." };
+}
+
+export async function saveQuarter(_: Result, form: FormData): Promise<Result> {
+  await requireManager();
+  const id = text(form, "quarter");
+  if (!/^\d{4}-[1-4]$/.test(id)) {
+    return { ok: false, message: "Choose a quarter." };
+  }
+  await saveNotes(id, {
+    costs: Object.fromEntries(
+      homes.flatMap(({ slug }) => {
+        const cost = readNumber(form, `cost-${slug}`, mostRupees);
+        return cost === null ? [] : [[slug, cost]];
+      }),
+    ),
+    shared_cost: readNumber(form, "shared_cost", mostRupees),
+    sent_by_friends: readNumber(form, "sent_by_friends", 1000),
+    loved: text(form, "loved"),
+    missed: text(form, "missed"),
+    next: text(form, "next"),
+  });
+  refresh();
+  return { ok: true, message: "Saved. Your update has changed to match." };
 }
 
 export async function cancel(_: Result, form: FormData): Promise<Result> {

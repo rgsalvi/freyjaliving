@@ -82,6 +82,15 @@ Bookings made with test keys are stored apart from real ones and never take a re
 - On `/manage` you can cancel with a refund, change dates, add a booking made by phone, and close a space. Changing dates doesn't charge or refund a difference in price.
 - Stays can start up to 180 days ahead, because Razorpay can't refund a payment that is more than six months old.
 
+### Your numbers
+
+`/manage/numbers` shows each quarter: how full each home was, who came back and whether each home paid its own way. It ends with an update for Friends of Freyja, ready to copy, without guests' names or amounts of money.
+
+- The bookings can't know costs, women sent by a friend, what guests loved or what went wrong. Those are typed in on the page and kept in the database, not in this public repository.
+- For a stay agreed by phone, write the number of women and the price when you add it on `/manage`, or later under "Change or cancel".
+- Test bookings make practice numbers, which are marked as such and never mix with real ones.
+- The sums are in `lib/numbers.ts`.
+
 ## Changing the content
 
 | What                                                                                                                                           | Where                                              |

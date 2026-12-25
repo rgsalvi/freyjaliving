@@ -21,6 +21,7 @@ import {
   addBooking,
   cancel,
   changeDates,
+  changeDetails,
   leave,
   resendConfirmation,
   retryRefund,
@@ -65,9 +66,12 @@ async function Bookings({
       <MissedPayments />
       <div className="manage-head">
         <h1>Your bookings</h1>
-        <form action={leave}>
-          <button className="link-button">Sign out</button>
-        </form>
+        <div className="actions">
+          <Link href="/manage/numbers">Your numbers</Link>
+          <form action={leave}>
+            <button className="link-button">Sign out</button>
+          </form>
+        </div>
       </div>
       {isTestMode() && (
         <p className="test-note">
@@ -266,6 +270,8 @@ function BookingItem({
             {booking.reference}
             {booking.women && `, ${booking.women === 1 ? "1 woman" : `${booking.women} women`}`}
             , {total ? `${money(total)} paid` : "added by hand"}
+            {booking.agreed !== null &&
+              `, ${booking.agreed ? `${money(booking.agreed)} agreed before GST` : "free of charge"}`}
           </p>
         )}
         {(email || phone) && (
@@ -331,6 +337,12 @@ function BookingItem({
             </p>
           )}
         </ManageForm>
+        {!isBlock && !booking.payment_id && (
+          <ManageForm action={changeDetails} label="Save these details">
+            <input type="hidden" name="id" value={id} />
+            <Agreed id={`agreed-${id}`} booking={booking} />
+          </ManageForm>
+        )}
         <ManageForm
           action={cancel}
           label={isBlock ? "Open this space again" : "Cancel this booking"}
@@ -432,6 +444,7 @@ function AddForm() {
         label="Email (optional). We’ll send a confirmation here."
         type="email"
       />
+      <Agreed id="add" />
       <Text name="message" label="Note (optional)" />
     </ManageForm>
   );
@@ -466,18 +479,53 @@ function Dates({
   );
 }
 
+/** For stays agreed elsewhere, so that they count in your numbers. */
+function Agreed({ id, booking }: { id: string; booking?: Booking }) {
+  return (
+    <>
+      <div className="field-pair">
+        <Text
+          id={`${id}-women`}
+          name="women"
+          label="How many women"
+          type="number"
+          min={1}
+          value={booking?.women ?? undefined}
+        />
+        <Text
+          id={`${id}-agreed`}
+          name="agreed"
+          label="Whole stay, before GST (₹)"
+          type="number"
+          min={0}
+          value={
+            booking && booking.agreed !== null
+              ? booking.agreed / 100
+              : undefined
+          }
+        />
+      </div>
+      <p className="field-hint">
+        These count in your numbers. For a stay that’s on the house, write 0.
+      </p>
+    </>
+  );
+}
+
 function Text({
   name,
   label,
   id = `add-${name}`,
   type = "text",
   value,
+  min,
 }: {
   name: string;
   label: string;
   id?: string;
   type?: string;
-  value?: string;
+  value?: string | number;
+  min?: number;
 }) {
   return (
     <div className="field">
@@ -486,6 +534,7 @@ function Text({
         id={id}
         name={name}
         type={type}
+        min={min}
         defaultValue={value}
         required={type === "date"}
       />
