@@ -135,6 +135,20 @@ describe("booking emails", () => {
     }
   });
 
+  it("asks what she needs, with a WhatsApp message ready to fill in", async () => {
+    const messageIn = ({ text }: Sent) =>
+      new URL(text.match(/Tell us on WhatsApp: (\S+)/)![1]).searchParams.get("text");
+    await emailConfirmation(booking);
+    expect(sent[0].text).toContain("Soft or hard pillows?");
+    expect(sent[0].text).toContain("Tell us for each of you.");
+    expect(messageIn(sent[0])).toMatch(/^Hi Freyja, it’s Asha, test booking FL-TEST12\./);
+    vi.stubEnv("RAZORPAY_KEY_ID", "rzp_live_x");
+    vi.stubEnv("RAZORPAY_KEY_SECRET", "secret");
+    await emailConfirmation({ ...booking, women: 1, name: null });
+    expect(sent[1].text).not.toContain("Tell us for each of you.");
+    expect(messageIn(sent[1])).toMatch(/^Hi Freyja, this is about booking FL-TEST12\./);
+  });
+
   it("leaves out a name that an email app could turn into a link", async () => {
     await emailConfirmation({ ...booking, name: "win.example.com now" });
     expect(sent[0].text).toContain("We’ll have the kettle on.");
