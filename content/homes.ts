@@ -77,7 +77,7 @@ const thingsToBorrow = {
 const itSupport = {
   name: "IT support",
   detail:
-    "Moody laptop? Stubborn phone? Tell us before you throw it in the sea. We’ll get you back online. On a call, or over coffee nearby, because home stays women-only. Monday to Saturday, 10am to 6pm.",
+    "Moody laptop? Stubborn phone? Tell us. We got you. On a call, or over coffee nearby, because home stays women-only. Monday to Saturday, 10am to 6pm.",
 };
 
 export const marigold: Home = {
