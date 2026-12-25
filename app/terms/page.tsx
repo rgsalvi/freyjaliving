@@ -56,8 +56,8 @@ export default function TermsPage() {
       </p>
       <p>
         If you’re unwell during your stay, we pay for our on-call nurse and
-        doctor. You or your insurer pay for hospital care and any other
-        treatment.
+        doctor, and for the ride to hospital if you need one. You or your
+        insurer pay for hospital care and any other treatment.
       </p>
       <p>
         <Link href="/contact">Ask us a question</Link>
