@@ -156,10 +156,9 @@ export default function LivingPage() {
               </p>
             )}
             <p>
-              Dinner ran late? A Friend of Freyja will drive you home. He’s one
-              of four police-verified taxi drivers who’ve been getting our own
-              women around Goa for years. You’ll know the fare before you get
-              in, and you pay him directly.
+              Dinner ran late? One of our trusted taxi drivers will drive you
+              home. Call us when you need one. Advance notice would be great to
+              make your ride smoother.
             </p>
             <p>
               There are low-speed e-bikes for the quiet roads nearby, with a
