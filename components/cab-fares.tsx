@@ -52,6 +52,10 @@ export function CabFares() {
           {rupees(cabs.extraKm)} for each extra kilometre, and 25% more at
           night.
         </p>
+        <p>
+          Tolls are extra, and so is parking, though most restaurants don’t
+          charge for it.
+        </p>
       </div>
     </section>
   );
