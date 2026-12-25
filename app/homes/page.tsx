@@ -23,8 +23,8 @@ export default function HomesPage() {
         <h1>Two homes in North Goa.</h1>
         <p className="lead">
           Marigold, an apartment in Colvale, opens first. Enso Villa, in Siolim,
-          follows. The same breakfast and the same team behind both, with ample
-          parking for bikes and a car.
+          follows. The same breakfast, the same team and the same IT support for
+          moody laptops in both, with ample parking for bikes and a car.
         </p>
       </section>
       <section className="wrap home-cards">

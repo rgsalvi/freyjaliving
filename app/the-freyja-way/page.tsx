@@ -58,8 +58,9 @@ export default function FreyjaWayPage() {
             power that keeps you working when the street goes dark.
           </p>
           <p>
-            If something gets in the way of your day, there’s someone to ask.
-            You keep your mind on what you came to do.
+            If your laptop gets moody or your phone gets stubborn, there’s
+            someone to ask, Monday to Saturday, 10am to 6pm. You keep your mind
+            on what you came to do.
           </p>
         </div>
       </section>

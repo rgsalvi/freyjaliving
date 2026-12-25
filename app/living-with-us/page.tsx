@@ -54,7 +54,9 @@ export default function LivingPage() {
           </p>
           <p>
             A concierge is there through the day, so a missing cable or a parcel
-            at the gate doesn’t become your afternoon.
+            at the gate doesn’t become your afternoon. And if it’s your laptop
+            having the bad day, our IT support is on a call or nearby, Monday to
+            Saturday, 10am to 6pm.
           </p>
         </div>
       </section>
