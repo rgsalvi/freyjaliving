@@ -6,11 +6,17 @@ import {
   type Place,
   type Space,
 } from "@/content/booking";
-import { database, tables, type Transaction } from "./db";
+import {
+  database,
+  ledgerOf,
+  tables,
+  visitorLedger,
+  type Ledger,
+  type Transaction,
+} from "./db";
 import {
   capture,
   createOrder,
-  isTestMode,
   paymentsForOrder,
   refund,
   type Payment,
@@ -27,6 +33,8 @@ import {
 
 export type Booking = {
   id: number;
+  /** Whether it came from trying the booking page out. */
+  is_test: boolean;
   reference: string;
   token: string;
   status: "hold" | "confirmed" | "blocked" | "expired" | "cancelled";
@@ -85,9 +93,12 @@ function newReference() {
 }
 
 /** Changes to the calendar happen one at a time, so two can't cross. */
-async function change<T>(work: (sql: Transaction) => Promise<T>) {
-  const sql = await database();
-  const { bookings, bedNights } = tables();
+async function change<T>(
+  ledger: Ledger,
+  work: (sql: Transaction) => Promise<T>,
+) {
+  const sql = await database(ledger);
+  const { bookings, bedNights } = tables(ledger);
   return (await sql.begin(async (transaction) => {
     await transaction`select pg_advisory_xact_lock(7411)`;
     await transaction`
@@ -100,45 +111,47 @@ async function change<T>(work: (sql: Transaction) => Promise<T>) {
       where booking_id in (select id from ended)`;
     await transaction`
       delete from ${transaction(bedNights)} where booking_id in (
-        select id from ${transaction(bookings)} where ${isFaded(transaction)}
+        select id from ${transaction(bookings)} where ${isFaded(transaction, ledger)}
       )`;
     return work(transaction);
   })) as T;
 }
 
 /** After a day, a test booking stops keeping others from trying its dates. */
-const isFaded = (sql: Transaction) => sql`
-  (${isTestMode()} and payment_id is not null
+const isFaded = (sql: Transaction, ledger: Ledger) => sql`
+  (${ledger === "test"} and payment_id is not null
     and paid_at < now() - interval '1 day')`;
 
 async function takenFrom(
   sql: Transaction,
+  ledger: Ledger,
   today: string,
   { exceptId = 0, exceptHold = "" } = {},
 ) {
   return sql<Taken[]>`
-    select beds, arrival, departure from ${sql(tables().bookings)}
+    select beds, arrival, departure from ${sql(tables(ledger).bookings)}
     where departure > ${today} and id <> ${exceptId}
       and not (status = 'hold' and token = ${exceptHold})
-      and not coalesce(${isFaded(sql)}, false)
+      and not coalesce(${isFaded(sql, ledger)}, false)
       and (status in ('confirmed', 'blocked')
         or (status = 'hold' and expires_at >= now()))`;
 }
 
 async function fillNights(sql: Transaction, booking: Booking) {
   await sql`
-    insert into ${sql(tables().bedNights)} (bed, night, booking_id)
+    insert into ${sql(tables(ledgerOf(booking)).bedNights)} (bed, night, booking_id)
     select bed, ${booking.arrival}::date + day, ${booking.id}
     from unnest(${booking.beds}::text[]) as bed,
       generate_series(0, ${booking.departure}::date - ${booking.arrival}::date - 1) as day`;
 }
 
-async function clearNights(sql: Transaction, id: number) {
-  await sql`delete from ${sql(tables().bedNights)} where booking_id = ${id}`;
+async function clearNights(sql: Transaction, ledger: Ledger, id: number) {
+  await sql`delete from ${sql(tables(ledger).bedNights)} where booking_id = ${id}`;
 }
 
 async function insert(
   sql: Transaction,
+  ledger: Ledger,
   values: Partial<Booking> & { visitor?: string },
 ) {
   const row = {
@@ -150,7 +163,7 @@ async function insert(
     Object.entries(row).filter(([, value]) => value !== undefined),
   );
   const [booking] = await sql<Booking[]>`
-    insert into ${sql(tables().bookings)} ${sql(known as Record<string, postgres.JSONValue>)}
+    insert into ${sql(tables(ledger).bookings)} ${sql(known as Record<string, postgres.JSONValue>)}
     returning *`;
   await fillNights(sql, booking);
   return booking;
@@ -158,11 +171,12 @@ async function insert(
 
 async function update(
   sql: Transaction,
+  ledger: Ledger,
   id: number,
   values: { [Key in keyof Booking]?: Booking[Key] },
 ) {
   const [booking] = await sql<Booking[]>`
-    update ${sql(tables().bookings)}
+    update ${sql(tables(ledger).bookings)}
     set ${sql(values as Record<string, postgres.JSONValue>)}
     where id = ${id} returning *`;
   return booking;
@@ -184,9 +198,12 @@ export async function availability(
 ): Promise<SpaceAvailability[]> {
   const today = todayInIndia();
   const sql = await database();
-  const taken = await takenFrom(sql as unknown as Transaction, today, {
-    exceptHold: ownHold,
-  });
+  const taken = await takenFrom(
+    sql as unknown as Transaction,
+    visitorLedger(),
+    today,
+    { exceptHold: ownHold },
+  );
   return options.map((space) => {
     const price = quote(space, arrival, departure);
     const free =
@@ -214,19 +231,20 @@ export async function hold(
   previousToken?: string,
 ): Promise<Booking | "taken" | "too-many" | "enough-tests"> {
   const price = quote(space, arrival, departure);
-  const { bookings } = tables();
-  const held = await change(async (sql) => {
+  const ledger = visitorLedger();
+  const { bookings } = tables(ledger);
+  const held = await change(ledger, async (sql) => {
     if (previousToken) {
       const [previous] = await sql<Booking[]>`
         update ${sql(bookings)} set status = 'expired'
         where token = ${previousToken} and status = 'hold' returning *`;
-      if (previous) await clearNights(sql, previous.id);
+      if (previous) await clearNights(sql, ledger, previous.id);
     }
     const [{ count }] = await sql<{ count: number }[]>`
       select count(*)::int as count from ${sql(bookings)}
       where status = 'hold' and visitor = ${visitor}`;
     if (count >= holdsPerVisitor) return "too-many" as const;
-    if (isTestMode()) {
+    if (ledger === "test") {
       const [tests] = await sql<{ all: number; hers: number }[]>`
         select count(*)::int as "all",
           (count(*) filter (where visitor = ${visitor}))::int as hers
@@ -237,10 +255,10 @@ export async function hold(
       }
     }
 
-    const taken = await takenFrom(sql, todayInIndia());
+    const taken = await takenFrom(sql, ledger, todayInIndia());
     const place = choosePlace(space, taken, arrival, departure);
     if (!place) return "taken" as const;
-    return insert(sql, {
+    return insert(sql, ledger, {
       ...guest,
       subtotal: price.subtotal,
       gst: price.gst,
@@ -261,20 +279,22 @@ export async function hold(
 
   try {
     const order = await createOrder(held.total, held.reference);
-    return await change((sql) => update(sql, held.id, { order_id: order.id }));
+    return await change(ledger, (sql) =>
+      update(sql, ledger, held.id, { order_id: order.id }),
+    );
   } catch (error) {
-    await change(async (sql) => {
-      await update(sql, held.id, { status: "expired" });
-      await clearNights(sql, held.id);
+    await change(ledger, async (sql) => {
+      await update(sql, ledger, held.id, { status: "expired" });
+      await clearNights(sql, ledger, held.id);
     });
     throw error;
   }
 }
 
-export async function findBooking(token: string) {
-  const sql = await database();
+export async function findBooking(token: string, ledger = visitorLedger()) {
+  const sql = await database(ledger);
   const [booking] = await sql<Booking[]>`
-    select * from ${sql(tables().bookings)} where token = ${token}`;
+    select * from ${sql(tables(ledger).bookings)} where token = ${token}`;
   return booking;
 }
 
@@ -294,8 +314,9 @@ export async function settle(payment: Payment): Promise<Settled> {
   if (paid.status !== "captured" || !paid.order_id) {
     return { outcome: "unpaid" };
   }
-  const { bookings } = tables();
-  const result = await change(async (sql) => {
+  const ledger = visitorLedger();
+  const { bookings } = tables(ledger);
+  const result = await change(ledger, async (sql) => {
     const [booking] = await sql<Booking[]>`
       select * from ${sql(bookings)} where order_id = ${paid.order_id}`;
     if (!booking) return null;
@@ -311,7 +332,7 @@ export async function settle(payment: Payment): Promise<Settled> {
     if (booking.status === "hold") {
       return {
         outcome: "confirmed" as const,
-        booking: await update(sql, booking.id, {
+        booking: await update(sql, ledger, booking.id, {
           ...receipt,
           status: "confirmed",
           expires_at: null,
@@ -319,7 +340,7 @@ export async function settle(payment: Payment): Promise<Settled> {
       };
     }
 
-    const taken = await takenFrom(sql, todayInIndia());
+    const taken = await takenFrom(sql, ledger, todayInIndia());
     const { arrival, departure } = booking;
     const place: Place | undefined = isFree(
       booking.beds,
@@ -330,7 +351,7 @@ export async function settle(payment: Payment): Promise<Settled> {
       ? { name: booking.place, beds: booking.beds }
       : choosePlace(findSpace(booking.space)!, taken, arrival, departure);
     if (place && booking.status === "expired") {
-      const confirmed = await update(sql, booking.id, {
+      const confirmed = await update(sql, ledger, booking.id, {
         ...receipt,
         status: "confirmed",
         place: place.name,
@@ -342,7 +363,7 @@ export async function settle(payment: Payment): Promise<Settled> {
     }
     return {
       outcome: "refunded" as const,
-      booking: await update(sql, booking.id, {
+      booking: await update(sql, ledger, booking.id, {
         ...receipt,
         status: "cancelled",
         refund_amount: booking.total,
@@ -378,7 +399,7 @@ export async function checkPayment(booking: Booking): Promise<Settled> {
 export async function unsettledBookings() {
   const sql = await database();
   return sql<Booking[]>`
-    select * from ${sql(tables().bookings)}
+    select * from ${sql(tables(visitorLedger()).bookings)}
     where order_id is not null and payment_id is null
       and status in ('hold', 'expired')
       and created_at > now() - interval '3 days'
@@ -392,8 +413,12 @@ export async function sendRefund(booking: Booking) {
     booking.refund_amount > 0 &&
     booking.refund_status !== "sent";
   if (!isDue) return booking;
+  const ledger = ledgerOf(booking);
   let outcome: Pick<Booking, "refund_id" | "refund_status" | "refund_problem">;
   try {
+    if (ledger !== visitorLedger()) {
+      throw new Error("These Razorpay keys aren’t the ones it was paid with.");
+    }
     const { id } = await refund(
       booking.payment_id!,
       booking.refund_amount,
@@ -408,21 +433,23 @@ export async function sendRefund(booking: Booking) {
       refund_problem: error instanceof Error ? error.message : "Unknown problem",
     };
   }
-  return change(async (sql) => {
+  return change(ledger, async (sql) => {
     const [latest] = await sql<Booking[]>`
-      select * from ${sql(tables().bookings)} where id = ${booking.id}`;
+      select * from ${sql(tables(ledger).bookings)} where id = ${booking.id}`;
     // Two attempts can overlap. One success is enough.
     return latest.refund_status === "sent"
       ? latest
-      : update(sql, booking.id, outcome);
+      : update(sql, ledger, booking.id, outcome);
   });
 }
 
 /** Records that Razorpay could not complete a refund it had accepted. */
 export async function refundFailed(refundId: string) {
+  const ledger = visitorLedger();
   await change(
+    ledger,
     (sql) => sql`
-      update ${sql(tables().bookings)}
+      update ${sql(tables(ledger).bookings)}
       set refund_status = 'failed',
         refund_problem = 'Razorpay could not complete it. Please check it in your Razorpay dashboard.'
       where refund_id = ${refundId}`,
@@ -430,27 +457,29 @@ export async function refundFailed(refundId: string) {
 }
 
 export async function markEmailed(
-  id: number,
+  booking: Booking,
   column: "emailed_at" | "team_emailed_at",
 ) {
-  const sql = await database();
+  const ledger = ledgerOf(booking);
+  const sql = await database(ledger);
   await sql`
-    update ${sql(tables().bookings)} set ${sql(column)} = now() where id = ${id}`;
+    update ${sql(tables(ledger).bookings)} set ${sql(column)} = now()
+    where id = ${booking.id}`;
 }
 
-/* For the bookings page. */
+/* For the bookings page. Real and test bookings can have the same id. */
 
-export async function getBooking(id: number) {
-  const sql = await database();
+export async function getBooking(ledger: Ledger, id: number) {
+  const sql = await database(ledger);
   const [booking] = await sql<Booking[]>`
-    select * from ${sql(tables().bookings)} where id = ${id}`;
+    select * from ${sql(tables(ledger).bookings)} where id = ${id}`;
   return booking;
 }
 
 /** Everything on the calendar from this day on, and what was cancelled lately. */
-export async function listBookings(from: string) {
-  const sql = await database();
-  const { bookings } = tables();
+export async function listBookings(ledger: Ledger, from: string) {
+  const sql = await database(ledger);
+  const { bookings } = tables(ledger);
   const [current, cancelled] = await Promise.all([
     sql<Booking[]>`
       select * from ${sql(bookings)}
@@ -468,6 +497,7 @@ export async function listBookings(from: string) {
 
 /** Adds a booking taken elsewhere, or closes a space. Returns null if it isn't free. */
 export async function addByHand(
+  ledger: Ledger,
   place: Place,
   space: string | null,
   arrival: string,
@@ -477,10 +507,10 @@ export async function addByHand(
     agreed?: number;
   },
 ) {
-  return change(async (sql) => {
-    const taken = await takenFrom(sql, todayInIndia());
+  return change(ledger, async (sql) => {
+    const taken = await takenFrom(sql, ledger, todayInIndia());
     if (!isFree(place.beds, taken, arrival, departure)) return null;
-    return insert(sql, {
+    return insert(sql, ledger, {
       ...details,
       space,
       place: place.name,
@@ -493,13 +523,14 @@ export async function addByHand(
 
 /** Corrects what was agreed for a booking added by hand. */
 export async function changeAgreed(
+  ledger: Ledger,
   id: number,
   women: number | null,
   agreed: number | null,
 ) {
-  const sql = await database();
+  const sql = await database(ledger);
   const [booking] = await sql<Booking[]>`
-    update ${sql(tables().bookings)} set women = ${women}, agreed = ${agreed}
+    update ${sql(tables(ledger).bookings)} set women = ${women}, agreed = ${agreed}
     where id = ${id} and status = 'confirmed' and payment_id is null
       and (${women}::int is null or ${women}::int <= cardinality(beds))
     returning *`;
@@ -508,16 +539,17 @@ export async function changeAgreed(
 
 /** Moves a booking to other dates, in the same place if possible. */
 export async function moveBooking(
+  ledger: Ledger,
   id: number,
   arrival: string,
   departure: string,
 ) {
-  return change(async (sql) => {
+  return change(ledger, async (sql) => {
     const [booking] = await sql<Booking[]>`
-      select * from ${sql(tables().bookings)}
+      select * from ${sql(tables(ledger).bookings)}
       where id = ${id} and status in ('confirmed', 'blocked')`;
     if (!booking) return null;
-    const taken = await takenFrom(sql, todayInIndia(), {
+    const taken = await takenFrom(sql, ledger, todayInIndia(), {
       exceptId: id,
     });
     const space = findSpace(booking.space);
@@ -525,8 +557,8 @@ export async function moveBooking(
       ? { name: booking.place, beds: booking.beds }
       : space && choosePlace(space, taken, arrival, departure);
     if (!place) return null;
-    await clearNights(sql, id);
-    const moved = await update(sql, id, {
+    await clearNights(sql, ledger, id);
+    const moved = await update(sql, ledger, id, {
       arrival,
       departure,
       place: place.name,
@@ -538,18 +570,22 @@ export async function moveBooking(
 }
 
 /** Cancels a booking, frees its nights and refunds this many paise. */
-export async function cancelBooking(id: number, refundAmount: number) {
-  const cancelled = await change(async (sql) => {
+export async function cancelBooking(
+  ledger: Ledger,
+  id: number,
+  refundAmount: number,
+) {
+  const cancelled = await change(ledger, async (sql) => {
     const [booking] = await sql<Booking[]>`
-      select * from ${sql(tables().bookings)}
+      select * from ${sql(tables(ledger).bookings)}
       where id = ${id} and status in ('confirmed', 'blocked')`;
     if (!booking) return null;
     const amount = booking.payment_id
       ? Math.min(Math.max(refundAmount, 0), booking.total)
       : 0;
-    await clearNights(sql, id);
+    await clearNights(sql, ledger, id);
     const [row] = await sql<Booking[]>`
-      update ${sql(tables().bookings)}
+      update ${sql(tables(ledger).bookings)}
       set status = 'cancelled', cancelled_at = now(), refund_amount = ${amount},
         refund_status = ${amount > 0 ? "pending" : null}
       where id = ${id} returning *`;

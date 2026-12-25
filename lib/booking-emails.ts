@@ -3,9 +3,11 @@ import { checkIn, checkOut } from "@/content/policies";
 import { gifts, hasGifts, instagramName, sharingPath } from "@/content/sharing";
 import { site, whatsappLinkWith } from "@/content/site";
 import { markEmailed, type Booking } from "./bookings";
+import { ledgerOf } from "./db";
 import { sendEmail } from "./email";
 import { render, type Design, type Part } from "./email-design";
 import { nightsBetween } from "./enquiry";
+import { manageUrl } from "./manage-url";
 import { isTestMode } from "./razorpay";
 import type { GiftPick } from "./gifts";
 import { deploymentUrl } from "./site-url";
@@ -14,11 +16,11 @@ import { formatDate, money, refundDates, todayInIndia } from "./stays";
 export const managerEmail = () =>
   process.env.ENQUIRY_TO_EMAIL || site.contact.email!;
 
-const testStrip = () =>
-  isTestMode() ? "This is a test. Nothing was charged and no stay is reserved." : undefined;
+const testStrip = ({ is_test }: Booking) =>
+  is_test ? "This is a test. Nothing was charged and no stay is reserved." : undefined;
 
-const subjectFor = (subject: string) =>
-  isTestMode() ? `Test: ${subject}` : subject;
+const subjectFor = ({ is_test }: Booking, subject: string) =>
+  is_test ? `Test: ${subject}` : subject;
 
 export const bookingUrl = (booking: Booking) =>
   `${deploymentUrl}/booking?id=${booking.token}`;
@@ -85,11 +87,11 @@ async function toGuest(
   await sendEmail({
     to: booking.email,
     replyTo: site.contact.email ?? undefined,
-    subject: subjectFor(subject),
+    subject: subjectFor(booking, subject),
     ...render({
       ...design,
       audience: "guest",
-      strip: testStrip(),
+      strip: testStrip(booking),
       reference: booking.reference,
     }),
   });
@@ -115,10 +117,10 @@ function toManager(
   return sendEmail({
     to: managerEmail(),
     replyTo: email ?? undefined,
-    subject: subjectFor(subject),
+    subject: subjectFor(booking, subject),
     ...render({
       audience: "team",
-      strip: testStrip(),
+      strip: testStrip(booking),
       preview,
       title,
       parts: [
@@ -154,7 +156,7 @@ function toManager(
         },
         {
           type: "button",
-          link: { label: "See all bookings", href: `${deploymentUrl}/manage` },
+          link: { label: "See all bookings", href: `${deploymentUrl}${manageUrl(ledgerOf(booking))}` },
         },
       ],
     }),
@@ -183,24 +185,27 @@ function refundPromise(booking: Booking) {
   return "Reply to this email and tell us. Your stay is less than two weeks away, so we can’t offer a refund if you cancel.";
 }
 
-/** The gift is only promised to guests who really are coming. */
-const share = ({ reference }: Booking): Part[] =>
-  instagramName
+/**
+ * The gift is only promised to guests who really are coming. A stay agreed
+ * while booking is still a test leaves it out, because the page is a preview.
+ */
+const share = ({ reference, is_test }: Booking): Part[] =>
+  instagramName && is_test === isTestMode()
     ? [
         {
           type: "share",
           title: "Tell your people you’re coming",
-          text: isTestMode()
+          text: is_test
             ? `A preview: once booking opens, guests who share this post and tag ${instagramName} can${hasGifts ? " pick a welcome gift" : " use it on Instagram"}.${hasGifts ? " Test bookings don’t earn one." : ""}`
             : `We’ve made you a post for Instagram. Share it and tag ${instagramName}${hasGifts ? ", then pick a welcome gift from us. Each woman in your group who shares it picks her own" : ""}.`,
           gifts,
           link: {
-            label: isTestMode()
+            label: is_test
               ? `See the post${hasGifts ? " and gifts" : ""}`
               : `Get your post${hasGifts ? " and gift" : ""}`,
             href: `${deploymentUrl}${sharingPath}?booking=${reference}`,
           },
-          isPreview: isTestMode(),
+          isPreview: is_test,
         },
       ]
     : [];
@@ -252,7 +257,7 @@ export async function emailConfirmation(booking: Booking) {
     title: `${greet("We’ll have the kettle on", booking)}.`,
     hasPhoto: true,
     parts: [
-      ...(isTestMode()
+      ...(booking.is_test
         ? [
             {
               type: "alert",
@@ -269,7 +274,7 @@ export async function emailConfirmation(booking: Booking) {
         booking.total
           ? [
               [
-                isTestMode() ? "Price" : "Paid",
+                booking.is_test ? "Price" : "Paid",
                 `${money(booking.total)}, including GST`,
               ],
             ]
@@ -277,7 +282,12 @@ export async function emailConfirmation(booking: Booking) {
       ),
       {
         type: "button",
-        link: { label: "See your booking and receipt", href: bookingUrl(booking) },
+        link: {
+          label: booking.total
+            ? "See your booking and receipt"
+            : "See your booking",
+          href: bookingUrl(booking),
+        },
       },
       ...questions(booking),
       { type: "heading", text: "Before you arrive" },
@@ -306,7 +316,7 @@ export async function emailConfirmation(booking: Booking) {
       },
     ],
   });
-  await markEmailed(booking.id, "emailed_at");
+  await markEmailed(booking, "emailed_at");
 }
 
 /** Only bookings paid for online are announced to the team. */
@@ -321,10 +331,10 @@ export async function emailTeam(booking: Booking) {
     `New booking from ${formatDate(booking.arrival)}, ${booking.reference}`,
     {
       preview: `${booking.name}, ${placeName(booking)}, ${nightsText(booking)}, ${money(booking.total)}.`,
-      title: isTestMode()
+      title: booking.is_test
         ? `${firstName(booking) || "Someone"} tried booking a stay.`
         : `${firstName(booking) || "A guest"} is coming to stay.`,
-      before: isTestMode()
+      before: booking.is_test
         ? [
             {
               type: "text",
@@ -334,13 +344,13 @@ export async function emailTeam(booking: Booking) {
         : [],
       rows: [
         [
-          isTestMode() ? "Price" : "Paid",
+          booking.is_test ? "Price" : "Paid",
           `${money(booking.total)}, including ${money(booking.gst)} GST`,
         ],
       ],
     },
   );
-  await markEmailed(booking.id, "team_emailed_at");
+  await markEmailed(booking, "team_emailed_at");
 }
 
 /** Tells the team which welcome gift a guest picked. */
@@ -350,7 +360,7 @@ export const announceGift = (booking: Booking, pick: GiftPick) =>
       preview: `${pick.name} (@${pick.instagram}) picked a welcome gift.`,
       title: "A guest picked her welcome gift.",
       before: [
-        ...(isTestMode()
+        ...(booking.is_test
           ? [
               {
                 type: "text",
@@ -385,10 +395,10 @@ export const announceBooking = (booking: Booking) =>
     emailTeam(booking),
   ]);
 
-const refundText = ({ refund_amount, refund_status }: Booking) =>
+const refundText = ({ refund_amount, refund_status, is_test }: Booking) =>
   refund_amount === 0
     ? "There is no refund for this booking."
-    : isTestMode()
+    : is_test
       ? `In a real booking, we’d refund ${money(refund_amount)}. This was a test, so there’s nothing to pay back.`
     : refund_status === "sent"
       ? `We’ve sent your refund of ${money(refund_amount)}. It usually reaches you within 5 to 7 working days.`

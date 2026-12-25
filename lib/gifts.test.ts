@@ -56,7 +56,7 @@ describe.skipIf(!url)("picking gifts", () => {
   const arrival = addDays(todayInIndia(), 60);
   const space = findSpace("marigold-standard-room")!;
   const book = async () =>
-    (await addByHand(space.places[0], space.id, arrival, addDays(arrival, 7), {
+    (await addByHand("test", space.places[0], space.id, arrival, addDays(arrival, 7), {
       status: "confirmed",
       name: "Asha",
     }))!;
@@ -69,7 +69,7 @@ describe.skipIf(!url)("picking gifts", () => {
   beforeEach(async () => {
     const sql = await database();
     await sql`
-      truncate ${sql(tables().bookings)}, ${sql(tables().bedNights)}, ${sql(tables().gifts)}`;
+      truncate ${sql(tables("test").bookings)}, ${sql(tables("test").bedNights)}, ${sql(tables("test").gifts)}`;
   });
   afterAll(async () => (await database()).end());
 
@@ -81,7 +81,7 @@ describe.skipIf(!url)("picking gifts", () => {
       ),
     );
     expect(results.filter((result) => result === "full")).toHaveLength(3);
-    expect((await giftsFor([booking])).get(booking.id)).toHaveLength(2);
+    expect((await giftsFor([booking], "test")).get(booking.id)).toHaveLength(2);
   });
 
   it("lets her change her mind, a few times", async () => {
@@ -101,7 +101,7 @@ describe.skipIf(!url)("picking gifts", () => {
       "picked",
       "too-many",
     ]);
-    expect((await giftsFor([booking])).get(booking.id)).toMatchObject([
+    expect((await giftsFor([booking], "test")).get(booking.id)).toMatchObject([
       { instagram: "asha", gift: first },
     ]);
   });
@@ -109,7 +109,7 @@ describe.skipIf(!url)("picking gifts", () => {
   it("needs an upcoming stay that hasn't been cancelled", async () => {
     expect(await pickGift("FL-NOTONE", pick("asha"))).toBe("unknown");
     const booking = await book();
-    await cancelBooking(booking.id, 0);
+    await cancelBooking("test", booking.id, 0);
     expect(await pickGift(booking.reference, pick("asha"))).toBe("unknown");
   });
 });

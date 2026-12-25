@@ -2158,6 +2158,25 @@ li:nth-child(4n + 3) > .portrait {
   }
 }
 
+.ledger-switch {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger-switch a {
+  margin-bottom: -1px;
+  padding-block: 0.75rem;
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+}
+
+.ledger-switch [aria-current] {
+  border-color: var(--wine);
+  color: var(--wine);
+  font-weight: 600;
+}
+
 .numbers-homes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));

@@ -18,6 +18,7 @@ vi.mock("./bookings", () => ({ markEmailed: vi.fn() }));
 const arrival = addDays(todayInIndia(), 60);
 const booking = {
   id: 1,
+  is_test: true,
   reference: "FL-TEST12",
   token: "token",
   status: "confirmed",
@@ -92,12 +93,30 @@ describe("booking emails", () => {
   it("says nothing about tests once payments are live", async () => {
     vi.stubEnv("RAZORPAY_KEY_ID", "rzp_live_x");
     vi.stubEnv("RAZORPAY_KEY_SECRET", "secret");
-    await emailConfirmation(booking);
-    await emailTeam(booking);
+    await emailConfirmation({ ...booking, is_test: false });
+    await emailTeam({ ...booking, is_test: false });
     for (const { subject, html, text } of sent) {
       expect(subject + html + text).not.toMatch(/\btest\b/i);
       expect(text).toContain("Paid: ₹12,345");
     }
+  });
+
+  it("treats a stay agreed by phone as real while booking is a test", async () => {
+    const stay = {
+      ...booking,
+      is_test: false,
+      total: 0,
+      payment_id: null,
+      refund_amount: 0,
+    };
+    await emailConfirmation(stay);
+    await announceMove(stay);
+    await announceCancellation(stay);
+    for (const { subject, html, text } of sent) {
+      expect(subject + html + text).not.toMatch(/\btest\b|receipt|₹/i);
+    }
+    // The post can't be shared yet, so it isn't offered.
+    expect(sent[0].text).not.toContain("/coming-to-freyja");
   });
 
   it("offers the gift only for a real stay, and never says when or where", async () => {
@@ -106,7 +125,7 @@ describe("booking emails", () => {
     expect(sent[0].text).toContain("Test bookings don’t earn one.");
     vi.stubEnv("RAZORPAY_KEY_ID", "rzp_live_x");
     vi.stubEnv("RAZORPAY_KEY_SECRET", "secret");
-    await emailConfirmation(booking);
+    await emailConfirmation({ ...booking, is_test: false });
     expect(sent[1].text).toContain("then pick a welcome gift from us");
     for (const { name } of gifts) expect(sent[1].html).toContain(name);
     expect(sent[1].html).toContain('/coming-to-freyja?booking=FL-TEST12"');

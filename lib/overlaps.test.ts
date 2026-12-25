@@ -86,7 +86,7 @@ async function isOffered(id: string, from = arrival, to = departure) {
 
 async function clear() {
   const sql = await database();
-  await sql`truncate ${sql(tables().bookings)}, ${sql(tables().bedNights)}, ${sql(tables().gifts)}`;
+  await sql`truncate ${sql(tables("real").bookings)}, ${sql(tables("real").bedNights)}, ${sql(tables("real").gifts)}`;
 }
 
 /** Looks at the bookings themselves, without trusting the code that made them. */
@@ -94,7 +94,7 @@ async function clashes() {
   const sql = await database();
   return sql`
     select one.reference, two.reference as other
-    from ${sql(tables().bookings)} one join ${sql(tables().bookings)} two
+    from ${sql(tables("real").bookings)} one join ${sql(tables("real").bookings)} two
       on one.id < two.id and one.beds && two.beds
       and one.arrival < two.departure and two.arrival < one.departure
     where one.status in ('hold', 'confirmed', 'blocked')
@@ -113,7 +113,7 @@ describe.skipIf(!url)("overlapping bookings", () => {
   afterAll(async () => (await database()).end());
 
   it("covers every space on sale, as real bookings", () => {
-    expect(tables().schema).toBe("booking_live");
+    expect(tables("real").schema).toBe("booking_live");
     expect(Object.keys(layout).sort()).toEqual(
       spaces.map(({ id }) => id).sort(),
     );
@@ -178,7 +178,7 @@ describe.skipIf(!url)("overlapping bookings", () => {
 
   it("respects a closed bed, room or floor, and won't close what's booked", async () => {
     const close = (id: string, place = 0) =>
-      addByHand(findSpace(id)!.places[place], id, arrival, departure, {
+      addByHand("real", findSpace(id)!.places[place], id, arrival, departure, {
         status: "blocked",
       });
     await close("enso-ground-bed", 3);
@@ -197,12 +197,12 @@ describe.skipIf(!url)("overlapping bookings", () => {
     const later = addDays(arrival, 30);
     const villa = await pay(await book("enso-whole"));
     const bed = await pay(await book("enso-first-bed", later, addDays(later, 7)));
-    expect(await moveBooking(villa.id, addDays(later, 6), addDays(later, 13))).toBeNull();
-    expect(await moveBooking(bed.id, arrival, departure)).toBeNull();
-    expect(await moveBooking(villa.id, addDays(later, 7), addDays(later, 14))).not.toBeNull();
-    expect(await moveBooking(bed.id, arrival, departure)).not.toBeNull();
+    expect(await moveBooking("real", villa.id, addDays(later, 6), addDays(later, 13))).toBeNull();
+    expect(await moveBooking("real", bed.id, arrival, departure)).toBeNull();
+    expect(await moveBooking("real", villa.id, addDays(later, 7), addDays(later, 14))).not.toBeNull();
+    expect(await moveBooking("real", bed.id, arrival, departure)).not.toBeNull();
     expect(await book("enso-whole")).toBe("taken");
-    await cancelBooking(bed.id, 0);
+    await cancelBooking("real", bed.id, 0);
     expect(typeof (await book("enso-whole"))).toBe("object");
     expect(await clashes()).toHaveLength(0);
   });
@@ -211,7 +211,7 @@ describe.skipIf(!url)("overlapping bookings", () => {
     const booking = await pay(await book("marigold-whole"));
     const sql = await database();
     await sql`
-      update ${sql(tables().bookings)}
+      update ${sql(tables("real").bookings)}
       set paid_at = now() - interval '60 days' where id = ${booking.id}`;
     expect(await book("marigold-master-bed")).toBe("taken");
   });
@@ -228,7 +228,7 @@ describe.skipIf(!url)("overlapping bookings", () => {
         }),
       );
       expect(await clashes()).toHaveLength(0);
-      const { current } = await listBookings(arrival);
+      const { current } = await listBookings("real", arrival);
       expect(current.length).toBeGreaterThan(1);
     }
   });

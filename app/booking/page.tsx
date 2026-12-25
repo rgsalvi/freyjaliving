@@ -7,7 +7,7 @@ import { TestNotice } from "@/components/test-notice";
 import { PaymentCheck } from "@/components/payment-check";
 import { business, findSpace } from "@/content/booking";
 import { checkIn, checkOut } from "@/content/policies";
-import { site, whatsappLinkWith } from "@/content/site";
+import { enquiryPath, site, whatsappLinkWith } from "@/content/site";
 import { placeName } from "@/lib/booking-emails";
 import { findBooking, type Booking } from "@/lib/bookings";
 import { checkoutFor } from "@/lib/checkout";
@@ -37,7 +37,9 @@ async function BookingDetails({
   const { id: token } = await searchParams;
   const booking =
     typeof token === "string" && isDatabaseReady()
-      ? await findBooking(token)
+      ? ((await findBooking(token)) ??
+        // A stay agreed with us while booking is still a test.
+        (isTestMode() ? await findBooking(token, "real") : undefined))
       : undefined;
   if (!booking?.email || booking.status === "blocked") notFound();
 
@@ -74,7 +76,7 @@ function Confirmed({ booking }: { booking: Booking }) {
   const whatsapp = whatsappLinkWith(
     `Hello, this is about my booking ${booking.reference}.`,
   );
-  const isTest = isTestMode();
+  const isTest = booking.is_test;
   const hasLeft = booking.departure <= today;
   return (
     <>
@@ -155,7 +157,7 @@ function Confirmed({ booking }: { booking: Booking }) {
 function Receipt({ booking }: { booking: Booking }) {
   return (
     <div>
-      <h2>{isTestMode() ? "Sample receipt" : "Payment receipt"}</h2>
+      <h2>{booking.is_test ? "Sample receipt" : "Payment receipt"}</h2>
       <dl className="summary-list">
         <Row name="Stay">
           {money(booking.subtotal)}
@@ -170,7 +172,7 @@ function Receipt({ booking }: { booking: Booking }) {
           <span className="summary-note">{booking.gst_percent}%</span>
         </Row>
         <div className="summary-total">
-          <dt>{isTestMode() ? "Total" : "Total paid"}</dt>
+          <dt>{booking.is_test ? "Total" : "Total paid"}</dt>
           <dd>{money(booking.total)}</dd>
         </div>
         {booking.paid_at && (
@@ -192,14 +194,14 @@ function Cancelled({ booking }: { booking: Booking }) {
   return (
     <>
       <h1>This booking is cancelled.</h1>
-      <TestNotice />
+      {booking.is_test && <TestNotice />}
       <p className="lead">
         {booking.reference}, {placeName(booking)}, from{" "}
         {formatDate(booking.arrival)} to {formatDate(booking.departure)}.
       </p>
       {booking.refund_amount > 0 && (
         <p>
-          {isTestMode()
+          {booking.is_test
             ? `In a real booking, we’d refund ${money(booking.refund_amount)}.`
             : booking.refund_status === "sent"
               ? `We’ve sent your refund of ${money(booking.refund_amount)}. It usually reaches you within 5 to 7 working days.`
@@ -207,8 +209,12 @@ function Cancelled({ booking }: { booking: Booking }) {
         </p>
       )}
       <p>
-        <Link href="/book">See what’s free for other dates</Link>, or{" "}
-        <Link href="/contact">write to us</Link>.
+        {isTestMode() && !booking.is_test ? (
+          <Link href={enquiryPath}>Ask us about other dates</Link>
+        ) : (
+          <Link href="/book">See what’s free for other dates</Link>
+        )}
+        , or <Link href="/contact">write to us</Link>.
       </p>
     </>
   );

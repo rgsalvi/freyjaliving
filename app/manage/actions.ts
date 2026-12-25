@@ -22,6 +22,7 @@ import {
   sendRefund,
   unsettledBookings,
 } from "@/lib/bookings";
+import { ledgerOf, type Ledger } from "@/lib/db";
 import { isEmail, nightsBetween } from "@/lib/enquiry";
 import {
   emailSignInLink,
@@ -73,6 +74,16 @@ export async function useLink(_: Result, form: FormData): Promise<Result> {
 export async function leave() {
   await signOut();
   redirect("/manage/sign-in");
+}
+
+/**
+ * Every form says which bookings it is about. There's no default, because the
+ * same id can be a real booking and a test.
+ */
+function readLedger(form: FormData): Ledger {
+  const ledger = form.get("ledger");
+  if (ledger !== "real" && ledger !== "test") throw new Error("Unknown ledger.");
+  return ledger;
 }
 
 function readDates(form: FormData) {
@@ -131,6 +142,7 @@ export async function addBooking(_: Result, form: FormData): Promise<Result> {
     return { ok: false, message: `${place.name} doesn’t sleep that many.` };
   }
   const booking = await addByHand(
+    readLedger(form),
     place,
     space.id,
     dates.arrival,
@@ -166,6 +178,7 @@ export async function changeDates(_: Result, form: FormData): Promise<Result> {
   const dates = readDates(form);
   if (!dates) return datesProblem;
   const moved = await moveBooking(
+    readLedger(form),
     Number(form.get("id")),
     dates.arrival,
     dates.departure,
@@ -179,6 +192,7 @@ export async function changeDates(_: Result, form: FormData): Promise<Result> {
 export async function changeDetails(_: Result, form: FormData): Promise<Result> {
   await requireManager();
   const changed = await changeAgreed(
+    readLedger(form),
     Number(form.get("id")),
     readWomen(form),
     readAgreed(form),
@@ -196,7 +210,7 @@ export async function saveQuarter(_: Result, form: FormData): Promise<Result> {
   if (!/^\d{4}-[1-4]$/.test(id)) {
     return { ok: false, message: "Choose a quarter." };
   }
-  await saveNotes(id, {
+  const notes = {
     costs: Object.fromEntries(
       homes.flatMap(({ slug }) => {
         const cost = readNumber(form, `cost-${slug}`, mostRupees);
@@ -208,14 +222,15 @@ export async function saveQuarter(_: Result, form: FormData): Promise<Result> {
     loved: text(form, "loved"),
     missed: text(form, "missed"),
     next: text(form, "next"),
-  });
+  };
+  await saveNotes(id, notes, readLedger(form));
   refresh();
   return { ok: true, message: "Saved. Your update has changed to match." };
 }
 
 export async function cancel(_: Result, form: FormData): Promise<Result> {
   await requireManager();
-  const booking = await getBooking(Number(form.get("id")));
+  const booking = await getBooking(readLedger(form), Number(form.get("id")));
   if (!booking) return { ok: false, message: "This booking no longer exists." };
   const choice = form.get("refund");
   const percent =
@@ -225,6 +240,7 @@ export async function cancel(_: Result, form: FormData): Promise<Result> {
         ? 0
         : refundPercent(booking.arrival, todayInIndia());
   const cancelled = await cancelBooking(
+    ledgerOf(booking),
     booking.id,
     Math.round((booking.total * percent) / 100),
   );
@@ -236,7 +252,7 @@ export async function cancel(_: Result, form: FormData): Promise<Result> {
 
 export async function retryRefund(_: Result, form: FormData): Promise<Result> {
   await requireManager();
-  const booking = await getBooking(Number(form.get("id")));
+  const booking = await getBooking(readLedger(form), Number(form.get("id")));
   if (!booking) return { ok: false, message: "This booking no longer exists." };
   const { refund_status, refund_problem, refund_amount } =
     await sendRefund(booking);
@@ -251,7 +267,7 @@ export async function resendConfirmation(
   form: FormData,
 ): Promise<Result> {
   await requireManager();
-  const booking = await getBooking(Number(form.get("id")));
+  const booking = await getBooking(readLedger(form), Number(form.get("id")));
   if (!booking?.email || booking.status !== "confirmed") {
     return { ok: false, message: "There is nobody to email." };
   }

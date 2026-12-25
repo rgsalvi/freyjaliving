@@ -43,7 +43,7 @@ Anyone with the link to `/book` can try booking on the live site. The rest of th
 
 - Without Razorpay keys, a practice step stands in for the payment. With test keys, Razorpay's test cards work.
 - The enquiry form moves to `/enquire`, and the test pages link to it.
-- Test bookings are stored apart from real ones. After a day they stop blocking their dates for others, but stay listed on `/manage`.
+- Test bookings are stored apart from real ones, and `/manage` shows them under **Test**. After a day they stop blocking their dates for others, but stay listed on `/manage`.
 - There can be 15 test bookings a day for each visitor and 40 altogether, so nobody can use the emails for spam or use up Resend's daily limit.
 
 Booking emails are written in `lib/booking-emails.ts` and drawn by `lib/email-design.ts`. Their pictures are in `email-images/` and travel inside each email.
@@ -79,6 +79,7 @@ Bookings made with test keys are stored apart from real ones and never take a re
 - Every booking takes particular beds. A room, floor or home is the beds inside it, so everything stays consistent, and the database refuses to give one bed to two bookings on the same night.
 - A space is held for 20 minutes while a guest pays. If a payment arrives later than that, the guest gets the space if it's still free, and an automatic full refund if it isn't.
 - `/manage` has no password. It emails a sign-in link to Freyja's own inbox, so keep two-step verification on for that inbox.
+- `/manage` opens on real bookings. Before online booking opens, these are the stays you've agreed by phone or WhatsApp and added there. They don't block dates for testers, and they keep their dates when real booking starts.
 - On `/manage` you can cancel with a refund, change dates, add a booking made by phone, and close a space. Changing dates doesn't charge or refund a difference in price.
 - Stays can start up to 180 days ahead, because Razorpay can't refund a payment that is more than six months old.
 
@@ -88,7 +89,7 @@ Bookings made with test keys are stored apart from real ones and never take a re
 
 - The bookings can't know costs, women sent by a friend, what guests loved or what went wrong. Those are typed in on the page and kept in the database, not in this public repository.
 - For a stay agreed by phone, write the number of women and the price when you add it on `/manage`, or later under "Change or cancel".
-- Test bookings make practice numbers, which are marked as such and never mix with real ones.
+- Real stays count from the first one you add. Test bookings make practice numbers under **Test**, and never mix with real ones.
 - The sums are in `lib/numbers.ts`.
 
 ## Changing the content
