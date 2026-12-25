@@ -111,6 +111,13 @@ export default function HomePage() {
               </dd>
             </div>
             <div>
+              <dt>IT support with every stay</dt>
+              <dd>
+                Moody laptop? Stubborn phone? Tell us before you tell your boss.
+                Monday to Saturday, 10am to 6pm.
+              </dd>
+            </div>
+            <div>
               <dt>A team that takes care of the details</dt>
               <dd>
                 An all-women team in the home, a concierge through the day and

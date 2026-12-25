@@ -110,7 +110,8 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is included?",
         answer: [
-          "Breakfast made by our chef every morning, daily housekeeping, weekly washing, 300-thread-count linen, a serviced kitchen and the use of our e-bikes. Washing means laundry. It does not include dry cleaning.",
+          "Breakfast made by our chef every morning, daily housekeeping, weekly washing, 300-thread-count linen, a serviced kitchen, IT support and the use of our e-bikes. Washing means laundry. It does not include dry cleaning.",
+          "IT support is there for a moody laptop or a stubborn phone, Monday to Saturday, 10am to 6pm. We help on a call or nearby, because home stays women-only.",
         ],
       },
       {
