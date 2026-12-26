@@ -14,7 +14,7 @@ export function enquiryNotice(enquiry: Enquiry) {
         ? [
             {
               type: "quote",
-              title: enquiry.kind === "stay" ? "Her message" : "Her question",
+              title: enquiry.kind === "stay" ? "Message" : "Question",
               text: enquiry.message,
             } as const,
           ]

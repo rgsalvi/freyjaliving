@@ -129,7 +129,7 @@ function toManager(
         stay(booking, rows),
         { type: "heading", text: name ?? "Guest" },
         ...(message
-          ? [{ type: "quote", title: "Her message", text: message } as const]
+          ? [{ type: "quote", title: "Message", text: message } as const]
           : []),
         ...waysToReach(booking),
         {
@@ -316,7 +316,7 @@ export async function emailTeam(booking: Booking) {
         ? [
             {
               type: "text",
-              text: "These are the dates and details from a test booking. If she isn’t one of your testers, she may be interested in staying.",
+              text: "These are the dates and details from a test booking. If this isn’t one of your testers, they may be interested in staying.",
             },
           ]
         : [],
