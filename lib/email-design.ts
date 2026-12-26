@@ -35,11 +35,19 @@ const images = {
   palmRoad: { file: "palm-road.jpg", type: "image/jpeg" },
   post: { file: "post.jpg", type: "image/jpeg" },
   previewPost: { file: "post-preview.jpg", type: "image/jpeg" },
+  // Each symbol sits in the middle of a wide, clear picture, so its name still
+  // fits in the same space when an email app blocks pictures.
+  whatsapp: { file: "whatsapp.png", type: "image/png" },
+  call: { file: "call.png", type: "image/png" },
+  email: { file: "email.png", type: "image/png" },
+  instagram: { file: "instagram.png", type: "image/png" },
 } satisfies Record<string, Omit<InlineImage, "id">>;
 
 type When = { weekday: string; date: string; time: string };
 
 type Link = { label: string; href: string };
+
+type ContactLink = Link & { symbol: keyof typeof images };
 
 export type Part =
   | { type: "text"; text: string }
@@ -96,6 +104,13 @@ const multiline = (text: string) =>
 
 const table = (content: string, style = "", attributes = "") =>
   `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" ${attributes} style="border-collapse:separate;${style}">${content}</table>`;
+
+/**
+ * Gmail recolours backgrounds in dark mode but leaves gradients alone, which
+ * keeps the colour behind the logo and the symbols the one they were made for.
+ */
+const steady = (background: string) =>
+  `background-color:${background};background-image:linear-gradient(${background},${background});`;
 
 const row = (content: string, style = "", attributes = "") =>
   `<tr><td ${attributes} style="${style}">${content}</td></tr>`;
@@ -229,8 +244,8 @@ const whenText = ({ weekday, date, time }: When) =>
 const whatsappNumber = site.contact.whatsapp;
 
 /** Ways to reach Freyja, ready to mention the booking. */
-function contactLinks(reference?: string): Link[] {
-  const { email } = site.contact;
+function contactLinks(reference?: string): ContactLink[] {
+  const { email, instagram } = site.contact;
   const message = `Hello, this is about my booking ${reference}.`;
   const about = (name: string, text: string) =>
     reference ? `?${name}=${encodeURIComponent(text)}` : "";
@@ -238,30 +253,39 @@ function contactLinks(reference?: string): Link[] {
     ...(whatsappNumber
       ? [
           {
+            symbol: "whatsapp" as const,
             label: "WhatsApp",
             href: `https://wa.me/${whatsappNumber}${about("text", message)}`,
           },
-          { label: "Call", href: `tel:+${whatsappNumber}` },
+          {
+            symbol: "call" as const,
+            label: "Call",
+            href: `tel:+${whatsappNumber}`,
+          },
         ]
       : []),
     ...(email
       ? [
           {
+            symbol: "email" as const,
             label: "Email",
             href: `mailto:${email}${about("subject", `Booking ${reference}`)}`,
           },
         ]
       : []),
+    ...(instagram
+      ? [{ symbol: "instagram" as const, label: "Instagram", href: instagram }]
+      : []),
   ];
 }
 
-/** Buttons for the dark footer, sharing the width equally. */
-const footerButtons = (links: Link[], isFilled: boolean) =>
+/** Symbols for the dark footer, sharing the width equally. */
+const footerButtons = (links: ContactLink[]) =>
   table(
     `<tr>${links
       .map(
-        ({ label, href }, index) =>
-          `${index ? '<td width="10" style="font-size:0;">&nbsp;</td>' : ""}<td align="center" width="${Math.floor(100 / links.length) - 2}%" ${isFilled ? `bgcolor="${colour.blush}"` : ""} style="${isFilled ? `background-color:${colour.blush};` : ""}border:1px solid ${colour.blush};border-radius:24px;"><a href="${escapeHtml(href)}" style="display:block;padding:13px 6px;font-family:${body};font-size:15px;line-height:1.3;font-weight:600;color:${isFilled ? colour.wine : colour.blush};text-decoration:none;">${escapeHtml(label)}</a></td>`,
+        ({ symbol, label, href }, index) =>
+          `${index ? '<td width="10" style="font-size:0;">&nbsp;</td>' : ""}<td align="center" width="${Math.floor(100 / links.length) - 2}%" bgcolor="${colour.blush}" style="${steady(colour.blush)}border-radius:${sweep};"><a href="${escapeHtml(href)}" title="${label}" style="display:block;padding:7px 0;font-family:${body};font-size:12px;line-height:14px;font-weight:600;color:${colour.wine};text-decoration:none;"><img src="cid:${symbol}" width="66" height="36" alt="${label}" style="display:block;border:0;width:66px;max-width:100%;height:36px;margin:0 auto;object-fit:contain;"></a></td>`,
       )
       .join("")}</tr>`,
     "margin:0 0 12px;",
@@ -273,18 +297,14 @@ function guestFooter(reference?: string) {
   return row(
     `<div style="font-family:${display};font-size:25px;line-height:1.25;font-weight:500;color:${colour.ivory};padding-bottom:6px;">We’re here if you need anything.</div>` +
       `<div style="${quiet}padding-bottom:20px;">Message, call or write, whichever suits you.</div>` +
-      footerButtons(contactLinks(reference), true) +
-      (instagram
-        ? footerButtons(
-            [{ label: `Follow ${instagramName} on Instagram`, href: instagram }],
-            false,
-          )
-        : "") +
+      footerButtons(contactLinks(reference)) +
       `<div style="${quiet}padding-top:12px;">Freyja Living, Goa<br>${[
         phoneText &&
           `<a href="tel:+${whatsappNumber}" style="color:${colour.blush};text-decoration:none;">${phoneText}</a>`,
         email &&
           `<a href="mailto:${email}" style="color:${colour.blush};text-decoration:none;">${email}</a>`,
+        instagram &&
+          `<a href="${instagram}" style="color:${colour.blush};text-decoration:none;">${instagramName} on Instagram</a>`,
       ]
         .filter(Boolean)
         .join("<br>")}</div>`,
@@ -358,9 +378,6 @@ function toHtml({
   const logo = isGuest
     ? { id: "lockup", width: 164, height: 165 }
     : { id: "wordmark", width: 122, height: 50 };
-  // Gmail recolours backgrounds in dark mode but leaves gradients alone, which
-  // keeps the ivory behind the logo the same as the ivory in the file.
-  const ivory = `background-color:${colour.ivory};background-image:linear-gradient(${colour.ivory},${colour.ivory});`;
   const main = [
     strip &&
       row(
@@ -370,7 +387,7 @@ function toHtml({
       ),
     row(
       `<img src="cid:${logo.id}" width="${logo.width}" height="${logo.height}" alt="Freyja Living" style="display:inline-block;border:0;width:${logo.width}px;height:${logo.height}px;font-family:${display};font-size:24px;color:${colour.brick};">`,
-      `${ivory}padding:${isGuest ? "30px 20px 26px" : "18px 20px"};`,
+      `${steady(colour.ivory)}padding:${isGuest ? "30px 20px 26px" : "18px 20px"};`,
       `align="center" bgcolor="${colour.ivory}"`,
     ),
     hasPhoto &&

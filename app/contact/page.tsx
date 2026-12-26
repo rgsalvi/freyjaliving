@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ContactSymbol } from "@/components/contact-symbol";
 import { QuestionForm } from "@/components/question-form";
-import { instagramName } from "@/content/sharing";
 import { enquiryPath, phoneText, site, whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -14,11 +14,31 @@ export const metadata: Metadata = {
 const { email, instagram } = site.contact;
 const buttons = [
   ...(whatsappLink
-    ? [{ href: whatsappLink, label: `WhatsApp ${phoneText}` }]
+    ? [
+        {
+          symbol: "whatsapp" as const,
+          href: whatsappLink,
+          label: "Message us on WhatsApp",
+        },
+      ]
     : []),
-  ...(email ? [{ href: `mailto:${email}`, label: email }] : []),
+  ...(email
+    ? [
+        {
+          symbol: "email" as const,
+          href: `mailto:${email}`,
+          label: "Send us an email",
+        },
+      ]
+    : []),
   ...(instagram
-    ? [{ href: instagram, label: `Instagram ${instagramName}` }]
+    ? [
+        {
+          symbol: "instagram" as const,
+          href: instagram,
+          label: "Follow us on Instagram",
+        },
+      ]
     : []),
 ];
 
@@ -32,15 +52,24 @@ export default function ContactPage() {
           doesn’t commit you to a stay.
         </p>
         {buttons.length > 0 && (
-          <ul className="contact-buttons">
-            {buttons.map(({ href, label }) => (
-              <li key={href}>
-                <a href={href} className="button">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="contact-ways">
+            <ul>
+              {buttons.map(({ symbol, href, label }) => (
+                <li key={symbol}>
+                  <a
+                    href={href}
+                    className="button"
+                    aria-label={label}
+                    title={label}
+                  >
+                    <ContactSymbol name={symbol} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {/* Written out for anyone who'd like to copy them. */}
+            <p>{[phoneText, email].filter(Boolean).join(" · ")}</p>
+          </div>
         )}
         <p>
           Already know when you’d like to come?{" "}
