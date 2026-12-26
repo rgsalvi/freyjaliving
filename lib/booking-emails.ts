@@ -1,12 +1,13 @@
 import { findSpace } from "@/content/booking";
 import { checkIn, checkOut } from "@/content/policies";
 import { gifts, hasGifts, instagramName, sharingPath } from "@/content/sharing";
-import { site, whatsappLinkWith } from "@/content/site";
+import { whatsappLinkWith } from "@/content/site";
 import { markEmailed, type Booking } from "./bookings";
 import { ledgerOf } from "./db";
 import { sendEmail } from "./email";
 import { render, type Design, type Part } from "./email-design";
 import { nightsBetween } from "./enquiry";
+import { inbox } from "./inbox";
 import { manageUrl } from "./manage-url";
 import { isTestMode } from "./razorpay";
 import type { GiftPick } from "./gifts";
@@ -14,7 +15,7 @@ import { deploymentUrl } from "./site-url";
 import { formatDate, money, refundDates, todayInIndia } from "./stays";
 
 export const managerEmail = () =>
-  process.env.ENQUIRY_TO_EMAIL || site.contact.email!;
+  process.env.ENQUIRY_TO_EMAIL || inbox;
 
 const testStrip = ({ is_test }: Booking) =>
   is_test ? "This is a test. Nothing was charged and no stay is reserved." : undefined;
@@ -86,7 +87,7 @@ async function toGuest(
   if (!booking.email) return;
   await sendEmail({
     to: booking.email,
-    replyTo: site.contact.email ?? undefined,
+    replyTo: inbox,
     subject: subjectFor(booking, subject),
     ...render({
       ...design,
