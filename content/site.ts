@@ -69,3 +69,8 @@ export function whatsappLinkWith(message: string) {
 export const whatsappLink = whatsappLinkWith(
   "Hello, I'd like to ask about staying at Freyja Living.",
 );
+
+/** The number as people read it. Indian numbers get their usual spacing. */
+export const phoneText =
+  site.contact.whatsapp &&
+  `+${site.contact.whatsapp.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")}`;

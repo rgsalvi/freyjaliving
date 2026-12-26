@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ContactSymbol } from "@/components/contact-symbol";
 import { QuestionForm } from "@/components/question-form";
-import { enquiryPath, site, whatsappLink } from "@/content/site";
+import { enquiryPath, phoneText, site, whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Talk to Us",
@@ -10,8 +11,38 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+const { email, instagram } = site.contact;
+const buttons = [
+  ...(whatsappLink
+    ? [
+        {
+          symbol: "whatsapp" as const,
+          href: whatsappLink,
+          label: "Message us on WhatsApp",
+        },
+      ]
+    : []),
+  ...(email
+    ? [
+        {
+          symbol: "email" as const,
+          href: `mailto:${email}`,
+          label: "Send us an email",
+        },
+      ]
+    : []),
+  ...(instagram
+    ? [
+        {
+          symbol: "instagram" as const,
+          href: instagram,
+          label: "Follow us on Instagram",
+        },
+      ]
+    : []),
+];
+
 export default function ContactPage() {
-  const { email, instagram } = site.contact;
   return (
     <section className="wrap contact page-end">
       <div>
@@ -20,24 +51,25 @@ export default function ContactPage() {
           Ask us anything. You don’t need to have dates in mind, and asking
           doesn’t commit you to a stay.
         </p>
-        {(email || whatsappLink || instagram) && (
-          <ul className="plain-list">
-            {email && (
-              <li>
-                <a href={`mailto:${email}`}>{email}</a>
-              </li>
-            )}
-            {whatsappLink && (
-              <li>
-                <a href={whatsappLink}>Message us on WhatsApp</a>
-              </li>
-            )}
-            {instagram && (
-              <li>
-                <a href={instagram}>Follow us on Instagram</a>
-              </li>
-            )}
-          </ul>
+        {buttons.length > 0 && (
+          <div className="contact-ways">
+            <ul>
+              {buttons.map(({ symbol, href, label }) => (
+                <li key={symbol}>
+                  <a
+                    href={href}
+                    className="button"
+                    aria-label={label}
+                    title={label}
+                  >
+                    <ContactSymbol name={symbol} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {/* Written out for anyone who'd like to copy them. */}
+            <p>{[phoneText, email].filter(Boolean).join(" · ")}</p>
+          </div>
         )}
         <p>
           Already know when you’d like to come?{" "}
