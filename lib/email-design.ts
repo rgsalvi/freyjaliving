@@ -5,7 +5,6 @@
  * Email apps ignore most modern CSS, so the layout uses tables and inline
  * styles. Gmail drops web fonts and falls back to Georgia and Arial.
  */
-import { instagramName } from "@/content/sharing";
 import { phoneText, site } from "@/content/site";
 import type { InlineImage } from "./email";
 
@@ -292,22 +291,12 @@ const footerButtons = (links: ContactLink[]) =>
   );
 
 function guestFooter(reference?: string) {
-  const { instagram, email } = site.contact;
   const quiet = `font-family:${body};font-size:14px;line-height:1.6;color:${colour.blush};`;
   return row(
     `<div style="font-family:${display};font-size:25px;line-height:1.25;font-weight:500;color:${colour.ivory};padding-bottom:6px;">We’re here if you need anything.</div>` +
       `<div style="${quiet}padding-bottom:20px;">Message, call or write, whichever suits you.</div>` +
       footerButtons(contactLinks(reference)) +
-      `<div style="${quiet}padding-top:12px;">Freyja Living, Goa<br>${[
-        phoneText &&
-          `<a href="tel:+${whatsappNumber}" style="color:${colour.blush};text-decoration:none;">${phoneText}</a>`,
-        email &&
-          `<a href="mailto:${email}" style="color:${colour.blush};text-decoration:none;">${email}</a>`,
-        instagram &&
-          `<a href="${instagram}" style="color:${colour.blush};text-decoration:none;">${instagramName} on Instagram</a>`,
-      ]
-        .filter(Boolean)
-        .join("<br>")}</div>`,
+      `<div style="${quiet}padding-top:12px;">Freyja Living, Goa</div>`,
     `padding:32px 40px 32px;background-color:${colour.wine};text-align:center;`,
     `class="main" align="center" bgcolor="${colour.wine}"`,
   );

@@ -1800,11 +1800,6 @@ li:nth-child(4n + 3) > .portrait {
 }
 
 .contact-ways {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.contact-ways ul {
   display: flex;
   gap: 0.75rem;
   padding: 0;
@@ -1819,11 +1814,6 @@ li:nth-child(4n + 3) > .portrait {
 .contact-ways svg {
   width: 1.625rem;
   height: 1.625rem;
-}
-
-.contact-ways p {
-  color: var(--ink-soft);
-  font-size: 1rem;
 }
 
 .contact form {
