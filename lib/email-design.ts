@@ -7,6 +7,7 @@
  */
 import { phoneText, site } from "@/content/site";
 import type { InlineImage } from "./email";
+import { callLink, whatsappChat } from "./phone";
 
 const colour = {
   ivory: "#f4efe9",
@@ -438,6 +439,37 @@ ${table(
 </body>
 </html>`;
 }
+
+/** A guest's details, with buttons to call, message or write to her. */
+export const waysToReach = ({
+  email,
+  phone,
+}: {
+  email?: string | null;
+  phone?: string | null;
+}): Part[] => [
+  {
+    type: "rows",
+    rows: [
+      ...(phone ? [["Phone", phone] satisfies [string, string]] : []),
+      ...(email ? [["Email", email] satisfies [string, string]] : []),
+    ],
+  },
+  {
+    type: "actions",
+    links: [
+      ...(phone
+        ? [
+            { label: "Call", href: callLink(phone) },
+            { label: "WhatsApp", href: whatsappChat(phone) },
+          ]
+        : []),
+      ...(email
+        ? [{ label: "Email", href: `mailto:${encodeURIComponent(email)}` }]
+        : []),
+    ],
+  },
+];
 
 export function render(design: Design) {
   const html = toHtml(design);

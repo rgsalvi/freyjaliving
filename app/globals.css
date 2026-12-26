@@ -1654,6 +1654,45 @@ li:nth-child(4n + 3) > .portrait {
   font: 400 1.0625rem/1.4 var(--body);
 }
 
+.phone {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.5rem;
+}
+
+.phone-code {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 1rem 0.875rem;
+  border: 1px solid var(--field-line);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+
+.phone-code::after {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  content: "";
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.phone-code:has(:focus-visible) {
+  outline: 3px solid var(--wine);
+  outline-offset: 3px;
+}
+
+.field .phone-code select {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+
 .field textarea {
   resize: vertical;
 }

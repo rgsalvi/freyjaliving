@@ -7,11 +7,13 @@ import {
   type Home,
   type StayOption,
 } from "@/content/homes";
+import { phoneProblem, readPhone } from "./phone";
 import { hasLink, looksLikeSpam } from "./spam";
 
 export type EnquiryField =
   | "name"
-  | "contact"
+  | "email"
+  | "phone"
   | "home"
   | "arrival"
   | "departure"
@@ -23,7 +25,8 @@ export type EnquiryField =
 export type Enquiry = {
   kind: "stay" | "question";
   name: string;
-  contact: string;
+  email?: string;
+  phone?: string;
   arrival?: string;
   departure?: string;
   women?: number;
@@ -42,12 +45,6 @@ const DAY = 24 * 60 * 60 * 1000;
 
 export function isEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
-
-function isPhone(value: string) {
-  return (
-    /^[+\d\s().-]+$/.test(value) && /^\d{8,15}$/.test(value.replace(/\D/g, ""))
-  );
 }
 
 /** Returns the date in milliseconds, or null if it is not a real date. */
@@ -107,25 +104,27 @@ export function readEnquiry(form: FormData, today: string): Result {
   const errors: EnquiryErrors = {};
   const kind = form.get("kind") === "stay" ? "stay" : "question";
   const name = text("name", 120).replace(/\s+/g, " ");
-  const contact = text("contact", 200);
+  const email = text("email", 200) || undefined;
+  const typedPhone = text("phone", 40);
+  const phone = readPhone(typedPhone, form.get("phoneCountry")) ?? undefined;
   const message = text("message", 3000);
 
   if (!name) errors.name = "Tell us your name.";
   else if (hasLink(name)) {
     errors.name = "Write just your name here, without a web address.";
   }
-  if (!contact) {
-    errors.contact = "Add an email address or phone number so we can reply.";
-  } else if (!isEmail(contact) && !isPhone(contact)) {
-    errors.contact =
-      "Check this. It needs to be a full email address, or a phone number with its country code.";
+  if (!email && !typedPhone) {
+    errors.email = "Add an email address or phone number so we can reply.";
+  } else if (email && !isEmail(email)) {
+    errors.email = "Check this. It needs to be a full email address.";
   }
+  if (typedPhone && !phone) errors.phone = phoneProblem;
 
   if (kind === "question") {
     if (!message) errors.message = "Write your question here.";
     return Object.keys(errors).length
       ? { ok: false, errors }
-      : { ok: true, enquiry: { kind, name, contact, message } };
+      : { ok: true, enquiry: { kind, name, email, phone, message } };
   }
 
   const arrival = text("arrival", 10);
@@ -174,7 +173,8 @@ export function readEnquiry(form: FormData, today: string): Result {
     enquiry: {
       kind,
       name,
-      contact,
+      email,
+      phone,
       women,
       home,
       stay,
@@ -189,7 +189,7 @@ export function readEnquiry(form: FormData, today: string): Result {
 export function writtenText(form: FormData, today: string) {
   const result = readEnquiry(form, today);
   if (result.ok) return enquiryEmail(result.enquiry).text;
-  return ["name", "contact", "message"]
+  return ["name", "email", "phone", "message"]
     .map((field) => String(form.get(field) ?? "").trim())
     .filter(Boolean)
     .join("\n");
@@ -199,17 +199,23 @@ export function writtenText(form: FormData, today: string) {
 export const earliestToday = () =>
   new Date(Date.now() - DAY / 2).toISOString().slice(0, 10);
 
+/** What she asked for, if she told us about a stay. */
+export const stayDetails = (enquiry: Enquiry): [string, string][] =>
+  enquiry.home && enquiry.stay
+    ? [
+        ["Home", enquiry.home.name],
+        ["Space", enquiry.stay.name],
+        ["Women", String(enquiry.women)],
+        ["Arrival", enquiry.arrival ?? "Not decided"],
+        ["Departure", enquiry.departure ?? "Not decided"],
+      ]
+    : [];
+
 export function enquiryEmail(enquiry: Enquiry) {
-  const lines = [`Name: ${enquiry.name}`, `Contact: ${enquiry.contact}`];
-  if (enquiry.home && enquiry.stay) {
-    lines.push(
-      `Home: ${enquiry.home.name}`,
-      `Space: ${enquiry.stay.name}`,
-      `Women: ${enquiry.women}`,
-      `Arrival: ${enquiry.arrival ?? "Not decided"}`,
-      `Departure: ${enquiry.departure ?? "Not decided"}`,
-    );
-  }
+  const lines = [`Name: ${enquiry.name}`];
+  if (enquiry.email) lines.push(`Email: ${enquiry.email}`);
+  if (enquiry.phone) lines.push(`Phone: ${enquiry.phone}`);
+  lines.push(...stayDetails(enquiry).map((detail) => detail.join(": ")));
   if (enquiry.message) lines.push("", enquiry.message);
   lines.push("", "This is an enquiry. No space has been reserved.");
   const subject =

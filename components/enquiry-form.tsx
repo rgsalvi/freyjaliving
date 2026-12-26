@@ -194,21 +194,3 @@ export function FieldError({
     </p>
   ) : null;
 }
-
-export function PersonFields({ errors }: { errors: EnquiryErrors }) {
-  return (
-    <>
-      <Field name="name" label="Your name" error={errors.name}>
-        {(props) => <input {...props} autoComplete="name" maxLength={120} />}
-      </Field>
-      <Field
-        name="contact"
-        label="Email or phone"
-        hint="Include the country code if you give a phone number."
-        error={errors.contact}
-      >
-        {(props) => <input {...props} autoComplete="email" maxLength={200} />}
-      </Field>
-    </>
-  );
-}

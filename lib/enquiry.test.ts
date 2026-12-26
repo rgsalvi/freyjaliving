@@ -19,7 +19,7 @@ function form(values: Record<string, string>) {
 const stay = {
   kind: "stay",
   name: "Asha",
-  contact: "asha@example.com",
+  email: "asha@example.com",
   women: "1",
   home: "marigold",
   stay: "bed",
@@ -41,7 +41,7 @@ describe("stay enquiries", () => {
 
   it("accepts a phone number and an arrival date with no departure", () => {
     expect(
-      errorsFor({ contact: "+91 98765 43210", arrival: "2027-02-01" }),
+      errorsFor({ email: "", phone: "98765 43210", arrival: "2027-02-01" }),
     ).toEqual([]);
   });
 
@@ -52,8 +52,9 @@ describe("stay enquiries", () => {
   });
 
   it.each([
-    [{ contact: "asha@" }, "contact"],
-    [{ contact: "12345" }, "contact"],
+    [{ email: "asha@" }, "email"],
+    [{ phone: "12345" }, "phone"],
+    [{ email: "" }, "email"],
     [{ name: "  " }, "name"],
     [{ arrival: "2027-01-05" }, "arrival"],
     [{ arrival: "2027-02-30" }, "arrival"],
@@ -106,7 +107,7 @@ it.each([
 
 describe("questions", () => {
   it("needs a question but no stay details", () => {
-    const base = { kind: "question", name: "Asha", contact: "a@example.com" };
+    const base = { kind: "question", name: "Asha", email: "a@example.com" };
     expect(readEnquiry(form(base), today).ok).toBe(false);
     expect(readEnquiry(form({ ...base, message: "Hello" }), today).ok).toBe(
       true,
@@ -161,7 +162,7 @@ describe("spam", () => {
     form({
       kind: "question",
       name: "Asha",
-      contact: "asha@example.com",
+      email: "asha@example.com",
       message: "Hello",
       ...changes,
     });
@@ -210,7 +211,7 @@ describe("spam", () => {
   });
 
   it("keeps what she wrote, even if the form isn’t complete", () => {
-    expect(writtenText(question({ contact: "" }), today)).toBe("Asha\nHello");
-    expect(writtenText(question({}), today)).toContain("Contact: asha@example.com");
+    expect(writtenText(question({ email: "" }), today)).toBe("Asha\nHello");
+    expect(writtenText(question({}), today)).toContain("Email: asha@example.com");
   });
 });
