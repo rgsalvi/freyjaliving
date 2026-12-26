@@ -1,7 +1,7 @@
 import { findSpace } from "@/content/booking";
 import { checkIn, checkOut } from "@/content/policies";
 import { gifts, hasGifts, instagramName, sharingPath } from "@/content/sharing";
-import { whatsappLinkWith } from "@/content/site";
+import { site, whatsappLinkWith } from "@/content/site";
 import { markEmailed, type Booking } from "./bookings";
 import { ledgerOf } from "./db";
 import { sendEmail } from "./email";
@@ -87,7 +87,7 @@ async function toGuest(
   if (!booking.email) return;
   await sendEmail({
     to: booking.email,
-    replyTo: inbox,
+    replyTo: site.contact.email ?? inbox,
     subject: subjectFor(booking, subject),
     ...render({
       ...design,
