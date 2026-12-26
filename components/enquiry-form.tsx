@@ -10,7 +10,35 @@ import {
 } from "react";
 import { sendEnquiry, type EnquiryState } from "@/app/actions";
 import { site, whatsappLinkWith } from "@/content/site";
-import type { EnquiryErrors } from "@/lib/enquiry";
+import { earliestToday, writtenText, type EnquiryErrors } from "@/lib/enquiry";
+
+const patience = 25_000;
+
+/**
+ * Sends the form. An ad blocker can stop the spam check, and a connection can
+ * drop. Either way she keeps what she wrote and sees other ways to send it.
+ */
+async function send(previous: EnquiryState, form: FormData) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      sendEnquiry(previous, form),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("No answer in time.")), patience);
+      }),
+    ]);
+  } catch (error) {
+    console.error("Enquiry not sent:", error);
+    return {
+      status: "failed" as const,
+      message:
+        "We couldn’t confirm that your message was sent. Everything you wrote is still here, so please try again, or send it to us directly.",
+      enquiry: writtenText(form, earliestToday()),
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 /** Sends the form and shows the outcome. Used by both enquiry forms. */
 export function EnquiryForm({
@@ -25,7 +53,7 @@ export function EnquiryForm({
   children: (errors: EnquiryErrors) => ReactNode;
 }) {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(
-    sendEnquiry,
+    send,
     { status: "idle" },
   );
   const form = useRef<HTMLFormElement>(null);

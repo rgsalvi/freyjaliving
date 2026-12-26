@@ -6,7 +6,7 @@ import {
   rateText,
   stayOption,
 } from "@/content/homes";
-import { addDays, capacityProblem, enquiryEmail, readEnquiry } from "./enquiry";
+import { addDays, capacityProblem, enquiryEmail, readEnquiry, writtenText } from "./enquiry";
 
 const today = "2027-01-10";
 
@@ -154,4 +154,63 @@ it("writes out one rate, or two that depend on the space", () => {
 
 it("counts days across the end of a month", () => {
   expect(addDays("2027-02-26", 3)).toBe("2027-03-01");
+});
+
+describe("spam", () => {
+  const question = (changes: Record<string, string>) =>
+    form({
+      kind: "question",
+      name: "Asha",
+      contact: "asha@example.com",
+      message: "Hello",
+      ...changes,
+    });
+  const subjectOf = (message: string) => {
+    const result = readEnquiry(question({ message }), today);
+    return result.ok && enquiryEmail(result.enquiry).subject;
+  };
+
+  it("refuses a name with a web address in it", () => {
+    for (const name of [
+      "Hello http://example.com/abc123 Administrator",
+      "Win now www.example.com",
+    ]) {
+      const result = readEnquiry(question({ name }), today);
+      expect(result).toMatchObject({ ok: false, errors: { name: expect.any(String) } });
+    }
+  });
+
+  it("accepts names of every kind", () => {
+    for (const name of ["Dr. A. Rao", "Mary-Ann D’Souza", "आशा", "St.John", "J.K."]) {
+      expect(readEnquiry(question({ name }), today).ok).toBe(true);
+    }
+  });
+
+  it("marks sales pitches, and still delivers them", () => {
+    for (const message of [
+      "I wanted to see if you’re open to ways to grow your website traffic and boost online performance.",
+      "We offer customized SEO services that deliver measurable improvements.",
+      "We can put you on the first page of Google.",
+      'Cheap <a href="https://example.com">pills</a>',
+    ]) {
+      expect(subjectOf(message)).toBe("Possible spam: Question from Asha");
+    }
+  });
+
+  it("leaves real questions alone", () => {
+    for (const message of [
+      "Is the Wi-Fi fast enough for video calls? I work in SEO.",
+      "I love https://www.freyjaliving.com/homes/marigold. Is a bed free in February?",
+      "I run a small web design studio. My portfolio is www.example.com, if you’re curious!",
+      "Is there much traffic on the road to the beach? My website says 20 minutes.",
+      "I’m a digital marketer and my online performance reviews are in the evening.",
+    ]) {
+      expect(subjectOf(message)).toBe("Question from Asha");
+    }
+  });
+
+  it("keeps what she wrote, even if the form isn’t complete", () => {
+    expect(writtenText(question({ contact: "" }), today)).toBe("Asha\nHello");
+    expect(writtenText(question({}), today)).toContain("Contact: asha@example.com");
+  });
 });

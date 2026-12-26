@@ -31,7 +31,9 @@ export default function PrivacyPage() {
       <p>
         We use it to reply to you and to plan the stay you asked about. The form
         reaches us as an email, sent by a delivery service called Resend. This
-        website doesn’t keep its own copy of these forms. If you write to us on WhatsApp,
+        website doesn’t keep its own copy of these forms. To keep out spam, our
+        hosting provider, Vercel, checks that each one comes from a person’s
+        browser and not an automated program. If you write to us on WhatsApp,
         WhatsApp’s own privacy terms apply as well.
       </p>
       {site.status === "booking" && (

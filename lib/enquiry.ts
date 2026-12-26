@@ -7,6 +7,7 @@ import {
   type Home,
   type StayOption,
 } from "@/content/homes";
+import { hasLink, looksLikeSpam } from "./spam";
 
 export type EnquiryField =
   | "name"
@@ -110,6 +111,9 @@ export function readEnquiry(form: FormData, today: string): Result {
   const message = text("message", 3000);
 
   if (!name) errors.name = "Tell us your name.";
+  else if (hasLink(name)) {
+    errors.name = "Write just your name here, without a web address.";
+  }
   if (!contact) {
     errors.contact = "Add an email address or phone number so we can reply.";
   } else if (!isEmail(contact) && !isPhone(contact)) {
@@ -181,6 +185,20 @@ export function readEnquiry(form: FormData, today: string): Result {
   };
 }
 
+/** What she wrote, for sending another way if the form can't deliver it. */
+export function writtenText(form: FormData, today: string) {
+  const result = readEnquiry(form, today);
+  if (result.ok) return enquiryEmail(result.enquiry).text;
+  return ["name", "contact", "message"]
+    .map((field) => String(form.get(field) ?? "").trim())
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** The earliest "today" anywhere, so no visitor's own date is refused. */
+export const earliestToday = () =>
+  new Date(Date.now() - DAY / 2).toISOString().slice(0, 10);
+
 export function enquiryEmail(enquiry: Enquiry) {
   const lines = [`Name: ${enquiry.name}`, `Contact: ${enquiry.contact}`];
   if (enquiry.home && enquiry.stay) {
@@ -194,11 +212,15 @@ export function enquiryEmail(enquiry: Enquiry) {
   }
   if (enquiry.message) lines.push("", enquiry.message);
   lines.push("", "This is an enquiry. No space has been reserved.");
+  const subject =
+    enquiry.kind === "stay"
+      ? `Stay enquiry from ${enquiry.name}`
+      : `Question from ${enquiry.name}`;
   return {
-    subject:
-      enquiry.kind === "stay"
-        ? `Stay enquiry from ${enquiry.name}`
-        : `Question from ${enquiry.name}`,
+    // The inbox can filter on these words, so keep them the same.
+    subject: looksLikeSpam(enquiry.message)
+      ? `Possible spam: ${subject}`
+      : subject,
     text: lines.join("\n"),
   };
 }
