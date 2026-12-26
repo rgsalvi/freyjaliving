@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { QuestionForm } from "@/components/question-form";
-import { enquiryPath, site, whatsappLink } from "@/content/site";
+import { instagramName } from "@/content/sharing";
+import { enquiryPath, phoneText, site, whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Talk to Us",
@@ -10,8 +11,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+const { email, instagram } = site.contact;
+const buttons = [
+  ...(whatsappLink
+    ? [{ href: whatsappLink, label: `WhatsApp ${phoneText}` }]
+    : []),
+  ...(email ? [{ href: `mailto:${email}`, label: email }] : []),
+  ...(instagram
+    ? [{ href: instagram, label: `Instagram ${instagramName}` }]
+    : []),
+];
+
 export default function ContactPage() {
-  const { email, instagram } = site.contact;
   return (
     <section className="wrap contact page-end">
       <div>
@@ -20,23 +31,15 @@ export default function ContactPage() {
           Ask us anything. You don’t need to have dates in mind, and asking
           doesn’t commit you to a stay.
         </p>
-        {(email || whatsappLink || instagram) && (
-          <ul className="plain-list">
-            {email && (
-              <li>
-                <a href={`mailto:${email}`}>{email}</a>
+        {buttons.length > 0 && (
+          <ul className="contact-buttons">
+            {buttons.map(({ href, label }) => (
+              <li key={href}>
+                <a href={href} className="button">
+                  {label}
+                </a>
               </li>
-            )}
-            {whatsappLink && (
-              <li>
-                <a href={whatsappLink}>Message us on WhatsApp</a>
-              </li>
-            )}
-            {instagram && (
-              <li>
-                <a href={instagram}>Follow us on Instagram</a>
-              </li>
-            )}
+            ))}
           </ul>
         )}
         <p>

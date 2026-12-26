@@ -6,7 +6,7 @@
  * styles. Gmail drops web fonts and falls back to Georgia and Arial.
  */
 import { instagramName } from "@/content/sharing";
-import { site } from "@/content/site";
+import { phoneText, site } from "@/content/site";
 import type { InlineImage } from "./email";
 
 const colour = {
@@ -227,10 +227,6 @@ const whenText = ({ weekday, date, time }: When) =>
   `${weekday}, ${date}, ${time}`;
 
 const whatsappNumber = site.contact.whatsapp;
-/** Indian numbers get their usual spacing. */
-const phoneText =
-  whatsappNumber &&
-  `+${whatsappNumber.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")}`;
 
 /** Ways to reach Freyja, ready to mention the booking. */
 function contactLinks(reference?: string): Link[] {
