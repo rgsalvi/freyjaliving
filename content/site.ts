@@ -37,7 +37,7 @@ export const site = {
   showMilestoneGift: false,
   /** Each of these appears on the site as soon as it has a value. */
   contact: {
-    email: "freyjaliving@gmail.com" as string | null,
+    email: "info@freyjaliving.com" as string | null,
     /** Full number with country code, digits only. */
     whatsapp: "919673639468" as string | null,
     instagram: "https://www.instagram.com/freyjaliving/" as string | null,

@@ -1,6 +1,5 @@
 "use server";
 
-import { site } from "@/content/site";
 import { sendEmail } from "@/lib/email";
 import {
   enquiryEmail,
@@ -8,6 +7,7 @@ import {
   readEnquiry,
   type EnquiryErrors,
 } from "@/lib/enquiry";
+import { inbox } from "@/lib/inbox";
 
 export type EnquiryState =
   | { status: "idle" }
@@ -30,11 +30,9 @@ export async function sendEnquiry(
   if (!result.ok) return { status: "invalid", errors: result.errors };
 
   const email = enquiryEmail(result.enquiry);
-  const to = process.env.ENQUIRY_TO_EMAIL || site.contact.email;
-  if (!process.env.RESEND_API_KEY || !to) {
-    console.error(
-      "Enquiry not sent: set RESEND_API_KEY in Vercel.",
-    );
+  const to = process.env.ENQUIRY_TO_EMAIL || inbox;
+  if (!process.env.RESEND_API_KEY) {
+    console.error("Enquiry not sent: set RESEND_API_KEY in Vercel.");
     return {
       status: "failed",
       message:

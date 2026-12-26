@@ -11,6 +11,7 @@ import {
 } from "./booking-emails";
 import type { Booking } from "./bookings";
 import { addDays } from "./enquiry";
+import { inbox } from "./inbox";
 import { todayInIndia } from "./stays";
 
 vi.mock("./bookings", () => ({ markEmailed: vi.fn() }));
@@ -42,6 +43,7 @@ const booking = {
 
 type Sent = {
   to: string[];
+  reply_to?: string;
   subject: string;
   text: string;
   html: string;
@@ -155,6 +157,18 @@ describe("booking emails", () => {
       expect(html).toMatch(/href="mailto:[^"]*Booking%20FL-TEST12"/);
       expect(html).toContain('href="https://www.instagram.com/freyjaliving/"');
     }
+  });
+
+  it("shows guests the public address, and delivers to the inbox", async () => {
+    await emailConfirmation(booking);
+    await emailTeam(booking);
+    const [guest, team] = sent;
+    for (const version of [guest.html, guest.text]) {
+      expect(version).toContain("info@freyjaliving.com");
+      expect(version).not.toContain(inbox);
+    }
+    expect(guest.reply_to).toBe(inbox);
+    expect(team.to).toEqual([inbox]);
   });
 
   it("asks what she needs, with a WhatsApp message ready to fill in", async () => {
