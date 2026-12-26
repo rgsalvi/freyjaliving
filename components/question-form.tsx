@@ -1,6 +1,7 @@
 "use client";
 
-import { EnquiryForm, Field, PersonFields } from "./enquiry-form";
+import { EnquiryForm, Field } from "./enquiry-form";
+import { PersonFields } from "./person-fields";
 
 export function QuestionForm() {
   return (

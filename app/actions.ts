@@ -3,12 +3,11 @@
 import { sendEmail } from "@/lib/email";
 import {
   earliestToday,
-  enquiryEmail,
-  isEmail,
   readEnquiry,
   writtenText,
   type EnquiryErrors,
 } from "@/lib/enquiry";
+import { enquiryNotice } from "@/lib/enquiry-notice";
 import { isAutomated } from "@/lib/human";
 import { inbox } from "@/lib/inbox";
 
@@ -37,7 +36,7 @@ export async function sendEnquiry(
   const result = readEnquiry(form, today);
   if (!result.ok) return { status: "invalid", errors: result.errors };
 
-  const email = enquiryEmail(result.enquiry);
+  const email = enquiryNotice(result.enquiry);
   const to = process.env.ENQUIRY_TO_EMAIL || inbox;
   if (!process.env.RESEND_API_KEY) {
     console.error("Enquiry not sent: set RESEND_API_KEY in Vercel.");
@@ -53,9 +52,7 @@ export async function sendEnquiry(
     await sendEmail({
       to,
       ...email,
-      replyTo: isEmail(result.enquiry.contact)
-        ? result.enquiry.contact
-        : undefined,
+      replyTo: result.enquiry.email,
     });
     return { status: "sent" };
   } catch (error) {

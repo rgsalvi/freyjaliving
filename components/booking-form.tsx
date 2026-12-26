@@ -40,6 +40,7 @@ import {
 } from "@/lib/stays";
 import { CheckoutPanel } from "./checkout";
 import { Field, FieldError } from "./enquiry-form";
+import { PhoneField } from "./phone-field";
 
 const isTest = site.status === "testing";
 
@@ -441,21 +442,7 @@ export function BookingForm({ defaults = noChoices }: { defaults?: Defaults }) {
                 />
               )}
             </Field>
-            <Field
-              name="phone"
-              label="Phone"
-              hint="Include the country code, such as +91."
-              error={errors.phone}
-            >
-              {(props) => (
-                <input
-                  {...props}
-                  type="tel"
-                  autoComplete="tel"
-                  maxLength={30}
-                />
-              )}
-            </Field>
+            <PhoneField label="Phone or WhatsApp" error={errors.phone} />
             <Field
               name="message"
               label="Anything you’d like us to know (optional)"

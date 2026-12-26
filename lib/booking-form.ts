@@ -1,5 +1,6 @@
 import { spaces, type Space } from "@/content/booking";
 import { isEmail } from "./enquiry";
+import { phoneProblem, readPhone } from "./phone";
 import { dateErrors } from "./stays";
 
 export type BookingField =
@@ -46,7 +47,7 @@ export function readBooking(
   const women = Number(form.get("women"));
   const name = text("name", 120).replace(/\s+/g, " ");
   const email = text("email", 200);
-  const phone = text("phone", 30);
+  const phone = readPhone(text("phone", 40), form.get("phoneCountry"));
   const errors: BookingErrors = dateErrors(arrival, departure, today);
 
   if (!Number.isInteger(women) || women < 1) {
@@ -63,13 +64,7 @@ export function readBooking(
   if (!isEmail(email)) {
     errors.email = "Enter your full email address. We’ll send your booking there.";
   }
-  if (
-    !/^\+[\d\s().-]+$/.test(phone) ||
-    !/^\d{8,15}$/.test(phone.replace(/\D/g, ""))
-  ) {
-    errors.phone =
-      "Enter your phone number with its country code, such as +91 for India.";
-  }
+  if (!phone) errors.phone = phoneProblem;
   if (form.get("womenOnly") !== "yes") {
     errors.womenOnly = "Confirm that everyone in your group is a woman.";
   }
@@ -80,7 +75,7 @@ export function readBooking(
     errors.test = "Please tick this to go on.";
   }
 
-  if (Object.keys(errors).length || !space) return { ok: false, errors };
+  if (Object.keys(errors).length || !space || !phone) return { ok: false, errors };
   return {
     ok: true,
     request: {

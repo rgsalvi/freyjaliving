@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { ManageForm } from "@/components/manage-form";
 import { LedgerSwitch } from "@/components/ledger-switch";
 import { MissedPayments } from "@/components/missed-payments";
+import { PhoneField } from "@/components/phone-field";
 import { beds, spaces } from "@/content/booking";
 import { homes } from "@/content/homes";
 import {
@@ -18,6 +19,7 @@ import { addDays, nightsBetween, parseDate } from "@/lib/enquiry";
 import { giftsFor, type GiftPick } from "@/lib/gifts";
 import { manageUrl } from "@/lib/manage-url";
 import { chooseLedger, requireManager } from "@/lib/manager";
+import { callLink } from "@/lib/phone";
 import { isRazorpayReady, isTestMode } from "@/lib/razorpay";
 import { formatDate, money, refundPercent, todayInIndia } from "@/lib/stays";
 import {
@@ -72,7 +74,9 @@ async function Bookings({
       <div className="manage-head">
         <h1>Your bookings</h1>
         <div className="actions">
-          <Link href={manageUrl(ledger, { path: "/manage/numbers" })}>Your numbers</Link>
+          <Link href={manageUrl(ledger, { path: "/manage/numbers" })}>
+            Your numbers
+          </Link>
           <form action={leave}>
             <button className="link-button">Sign out</button>
           </form>
@@ -224,7 +228,12 @@ function Calendar({
   );
 }
 
-function bedCells(bed: string, bookings: Booking[], start: string, end: string) {
+function bedCells(
+  bed: string,
+  bookings: Booking[],
+  start: string,
+  end: string,
+) {
   const cells = [];
   for (let day = start; day < end; ) {
     const night = day;
@@ -289,7 +298,8 @@ function BookingItem({
         {!isBlock && (
           <p>
             {booking.reference}
-            {booking.women && `, ${booking.women === 1 ? "1 woman" : `${booking.women} women`}`}
+            {booking.women &&
+              `, ${booking.women === 1 ? "1 woman" : `${booking.women} women`}`}
             , {total ? `${money(total)} paid` : "added by hand"}
             {booking.agreed !== null &&
               `, ${booking.agreed ? `${money(booking.agreed)} agreed before GST` : "free of charge"}`}
@@ -299,7 +309,7 @@ function BookingItem({
           <p>
             {email && <a href={`mailto:${email}`}>{email}</a>}
             {email && phone && <br />}
-            {phone && <a href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a>}
+            {phone && <a href={callLink(phone)}>{phone}</a>}
           </p>
         )}
         {message && <p className="manage-message">{message}</p>}
@@ -468,7 +478,7 @@ function AddForm({ ledger }: { ledger: Ledger }) {
       <Dates id="add" />
       <div className="field-pair">
         <Text name="name" label="Guest’s name, or why it’s closed" />
-        <Text name="phone" label="Phone (optional)" type="tel" />
+        <PhoneField label="Phone (optional)" />
       </div>
       <Text
         name="email"

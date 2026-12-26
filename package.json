@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "botid": "^1.5.17",
+    "libphonenumber-js": "^1.13.19",
     "next": "16.5.3",
     "postgres": "^4.3.0",
     "react": "19.3.1",

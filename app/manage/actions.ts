@@ -24,6 +24,7 @@ import {
 } from "@/lib/bookings";
 import { ledgerOf, type Ledger } from "@/lib/db";
 import { isEmail, nightsBetween } from "@/lib/enquiry";
+import { phoneProblem, readPhone } from "@/lib/phone";
 import {
   emailSignInLink,
   requireManager,
@@ -137,6 +138,9 @@ export async function addBooking(_: Result, form: FormData): Promise<Result> {
   if (email && !isEmail(email)) {
     return { ok: false, message: "Check the email address." };
   }
+  const typedPhone = text(form, "phone");
+  const phone = readPhone(typedPhone, form.get("phoneCountry"));
+  if (typedPhone && !phone) return { ok: false, message: phoneProblem };
   const women = readWomen(form);
   if (!isBlock && women && women > place.beds.length) {
     return { ok: false, message: `${place.name} doesn’t sleep that many.` };
@@ -151,7 +155,7 @@ export async function addBooking(_: Result, form: FormData): Promise<Result> {
       status: isBlock ? "blocked" : "confirmed",
       name: name || undefined,
       email: isBlock ? undefined : email || undefined,
-      phone: text(form, "phone") || undefined,
+      phone: phone ?? undefined,
       message: text(form, "message") || undefined,
       women: isBlock ? undefined : (women ?? undefined),
       agreed: isBlock ? undefined : (readAgreed(form) ?? undefined),

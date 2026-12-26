@@ -19,8 +19,8 @@ export default function PrivacyPage() {
       </p>
       <h2>What we ask for</h2>
       <p>
-        If you send us a form, we receive your name, your email address or phone
-        number, and whatever you write. If you tell us about a stay, we also
+        If you send us a form, we receive your name, your email address, phone
+        number or both, and whatever you write. If you tell us about a stay, we also
         receive your dates, the number of women and the space you’d like.
       </p>
       <p>

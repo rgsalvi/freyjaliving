@@ -189,7 +189,7 @@ describe("booking form", () => {
     ],
     [{ name: " " }, "name"],
     [{ email: "asha@" }, "email"],
-    [{ phone: "98765 43210" }, "phone"],
+    [{ phone: "98765" }, "phone"],
     [{ womenOnly: "" }, "womenOnly"],
     [{ terms: "" }, "terms"],
   ])("refuses %o", (changes, field) => {

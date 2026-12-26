@@ -26,7 +26,8 @@ import {
   openingProblem,
   parseDate,
 } from "@/lib/enquiry";
-import { EnquiryForm, Field, FieldError, PersonFields } from "./enquiry-form";
+import { EnquiryForm, Field, FieldError } from "./enquiry-form";
+import { PersonFields } from "./person-fields";
 import { StayMap } from "./stay-map";
 
 const lengths = [

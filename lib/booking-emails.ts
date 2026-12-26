@@ -5,7 +5,7 @@ import { site, whatsappLinkWith } from "@/content/site";
 import { markEmailed, type Booking } from "./bookings";
 import { ledgerOf } from "./db";
 import { sendEmail } from "./email";
-import { render, type Design, type Part } from "./email-design";
+import { render, waysToReach, type Design, type Part } from "./email-design";
 import { nightsBetween } from "./enquiry";
 import { inbox } from "./inbox";
 import { manageUrl } from "./manage-url";
@@ -114,7 +114,7 @@ function toManager(
     rows?: [string, string][];
   },
 ) {
-  const { name, email, phone, message } = booking;
+  const { name, email, message } = booking;
   return sendEmail({
     to: managerEmail(),
     replyTo: email ?? undefined,
@@ -131,30 +131,7 @@ function toManager(
         ...(message
           ? [{ type: "quote", title: "Her message", text: message } as const]
           : []),
-        {
-          type: "rows",
-          rows: [
-            ...(phone ? [["Phone", phone] satisfies [string, string]] : []),
-            ...(email ? [["Email", email] satisfies [string, string]] : []),
-          ],
-        },
-        {
-          type: "actions",
-          links: [
-            ...(phone
-              ? [
-                  { label: "Call", href: `tel:${phone.replace(/[^+\d]/g, "")}` },
-                  {
-                    label: "WhatsApp",
-                    href: `https://wa.me/${phone.replace(/\D/g, "")}`,
-                  },
-                ]
-              : []),
-            ...(email
-              ? [{ label: "Email", href: `mailto:${encodeURIComponent(email)}` }]
-              : []),
-          ],
-        },
+        ...waysToReach(booking),
         {
           type: "button",
           link: { label: "See all bookings", href: `${deploymentUrl}${manageUrl(ledgerOf(booking))}` },
