@@ -13,6 +13,8 @@ The website for Freyja Living, built with Next.js for hosting on Vercel.
 | `ENQUIRY_TO_EMAIL`   | Optional. Sends enquiries somewhere other than the one in `lib/inbox.ts`.                                                                                                                                  |
 | `ENQUIRY_FROM_EMAIL` | The sender, such as `Freyja Living <hello@your-domain>`. The domain must be verified in Resend. Without this, Resend's test sender is used, which only delivers to the address that owns the Resend account. |
 
+To keep out spam, `instrumentation-client.ts` and `lib/human.ts` check the enquiry forms with [Vercel BotID](https://vercel.com/docs/botid), which needs no key. A page that gets an enquiry form has to be listed in `instrumentation-client.ts`, or its messages are refused. Messages that read like spam still arrive, with "Possible spam:" in the subject (`lib/spam.ts`).
+
 Every page works without these. The forms then tell visitors that their message was not sent, and offer WhatsApp and email instead.
 
 ### Domains

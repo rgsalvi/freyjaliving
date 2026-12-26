@@ -2,11 +2,14 @@
 
 import { sendEmail } from "@/lib/email";
 import {
+  earliestToday,
   enquiryEmail,
   isEmail,
   readEnquiry,
+  writtenText,
   type EnquiryErrors,
 } from "@/lib/enquiry";
+import { isAutomated } from "@/lib/human";
 import { inbox } from "@/lib/inbox";
 
 export type EnquiryState =
@@ -19,13 +22,18 @@ export async function sendEnquiry(
   _previous: EnquiryState,
   form: FormData,
 ): Promise<EnquiryState> {
-  // Hidden from people, so only automated submissions fill it in.
-  if (form.get("website")) return { status: "sent" };
+  const today = earliestToday();
+  // The "website" field is hidden from people, so only automated forms fill it in.
+  // A person could still end up here, so say that it wasn't sent.
+  if (form.get("website") || (await isAutomated())) {
+    return {
+      status: "failed",
+      message:
+        "Your message was not sent, because our spam check stopped it. If you’re a person, we’re sorry. Everything you wrote is still here, and you can send it to us directly.",
+      enquiry: writtenText(form, today),
+    };
+  }
 
-  // The earliest "today" anywhere, so no visitor's own date is refused.
-  const today = new Date(Date.now() - 12 * 60 * 60 * 1000)
-    .toISOString()
-    .slice(0, 10);
   const result = readEnquiry(form, today);
   if (!result.ok) return { status: "invalid", errors: result.errors };
 
