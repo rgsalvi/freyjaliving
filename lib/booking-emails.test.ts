@@ -159,7 +159,7 @@ describe("booking emails", () => {
     }
   });
 
-  it("shows guests the public address, and delivers to the inbox", async () => {
+  it("shows guests the public address, and sends the team’s to the inbox", async () => {
     await emailConfirmation(booking);
     await emailTeam(booking);
     const [guest, team] = sent;
@@ -167,7 +167,7 @@ describe("booking emails", () => {
       expect(version).toContain("info@freyjaliving.com");
       expect(version).not.toContain(inbox);
     }
-    expect(guest.reply_to).toBe(inbox);
+    expect(guest.reply_to).toBe("info@freyjaliving.com");
     expect(team.to).toEqual([inbox]);
   });
 
