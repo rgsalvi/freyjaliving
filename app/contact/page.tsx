@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactSymbol } from "@/components/contact-symbol";
 import { QuestionForm } from "@/components/question-form";
-import { enquiryPath, phoneText, site, whatsappLink } from "@/content/site";
+import { enquiryPath, site, whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Talk to Us",
@@ -52,24 +52,20 @@ export default function ContactPage() {
           doesn’t commit you to a stay.
         </p>
         {buttons.length > 0 && (
-          <div className="contact-ways">
-            <ul>
-              {buttons.map(({ symbol, href, label }) => (
-                <li key={symbol}>
-                  <a
-                    href={href}
-                    className="button"
-                    aria-label={label}
-                    title={label}
-                  >
-                    <ContactSymbol name={symbol} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            {/* Written out for anyone who'd like to copy them. */}
-            <p>{[phoneText, email].filter(Boolean).join(" · ")}</p>
-          </div>
+          <ul className="contact-ways">
+            {buttons.map(({ symbol, href, label }) => (
+              <li key={symbol}>
+                <a
+                  href={href}
+                  className="button"
+                  aria-label={label}
+                  title={label}
+                >
+                  <ContactSymbol name={symbol} />
+                </a>
+              </li>
+            ))}
+          </ul>
         )}
         <p>
           Already know when you’d like to come?{" "}
